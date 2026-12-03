@@ -1,3 +1,16 @@
+import type { CatalogRoot } from '@softsurgery/nsa-reference-types/interfaces/catalog.interface';
+
+export const currencyRoot: CatalogRoot = {
+  id: 'currency',
+  label: 'Currency',
+  description: 'Parent reference type for all currencies',
+  translations: {
+    en: 'Currency',
+    fr: 'Devise',
+    ar: 'العملة',
+  },
+};
+
 export const currenciesSeed = [
   {
     id: 'AFN',
@@ -5,6 +18,11 @@ export const currenciesSeed = [
     label: 'Afghan afghani',
     symbol: '؋',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Afghan afghani',
+      fr: 'afghani afghan',
+      ar: 'أفغاني',
+    },
   },
   {
     id: 'ALL',
@@ -12,6 +30,11 @@ export const currenciesSeed = [
     label: 'Albanian lek',
     symbol: 'L',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Albanian lek',
+      fr: 'lek albanais',
+      ar: 'ليك ألباني',
+    },
   },
   {
     id: 'DZD',
@@ -19,6 +42,11 @@ export const currenciesSeed = [
     label: 'Algerian dinar',
     symbol: 'د.ج',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Algerian dinar',
+      fr: 'dinar algérien',
+      ar: 'دينار جزائري',
+    },
   },
   {
     id: 'AOA',
@@ -26,6 +54,11 @@ export const currenciesSeed = [
     label: 'Angolan kwanza',
     symbol: 'Kz',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Angolan kwanza',
+      fr: 'kwanza angolais',
+      ar: 'كوانزا أنغولي',
+    },
   },
   {
     id: 'ARS',
@@ -33,6 +66,11 @@ export const currenciesSeed = [
     label: 'Argentine peso',
     symbol: '$',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Argentine peso',
+      fr: 'peso argentin',
+      ar: 'بيزو أرجنتيني',
+    },
   },
   {
     id: 'AMD',
@@ -40,6 +78,11 @@ export const currenciesSeed = [
     label: 'Armenian dram',
     symbol: '֏',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Armenian dram',
+      fr: 'dram arménien',
+      ar: 'درام أرميني',
+    },
   },
   {
     id: 'AWG',
@@ -47,6 +90,11 @@ export const currenciesSeed = [
     label: 'Aruban florin',
     symbol: 'ƒ',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Aruban florin',
+      fr: 'florin arubais',
+      ar: 'فلورن أروبي',
+    },
   },
   {
     id: 'AUD',
@@ -54,6 +102,11 @@ export const currenciesSeed = [
     label: 'Australian dollar',
     symbol: '$',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Australian dollar',
+      fr: 'dollar australien',
+      ar: 'دولار أسترالي',
+    },
   },
   {
     id: 'AZN',
@@ -61,6 +114,11 @@ export const currenciesSeed = [
     label: 'Azerbaijani manat',
     symbol: '₼',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Azerbaijani manat',
+      fr: 'manat azéri',
+      ar: 'مانات أذربيجان',
+    },
   },
   {
     id: 'BSD',
@@ -68,6 +126,11 @@ export const currenciesSeed = [
     label: 'Bahamian dollar',
     symbol: '$',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Bahamian dollar',
+      fr: 'dollar bahaméen',
+      ar: 'دولار باهامي',
+    },
   },
   {
     id: 'BHD',
@@ -75,6 +138,11 @@ export const currenciesSeed = [
     label: 'Bahraini dinar',
     symbol: '.د.ب',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Bahraini dinar',
+      fr: 'dinar bahreïni',
+      ar: 'دينار بحريني',
+    },
   },
   {
     id: 'BDT',
@@ -82,6 +150,11 @@ export const currenciesSeed = [
     label: 'Bangladeshi taka',
     symbol: '৳',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Bangladeshi taka',
+      fr: 'taka bangladeshi',
+      ar: 'تاكا بنغلاديشي',
+    },
   },
   {
     id: 'BBD',
@@ -89,6 +162,11 @@ export const currenciesSeed = [
     label: 'Barbadian dollar',
     symbol: '$',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Barbadian dollar',
+      fr: 'dollar barbadien',
+      ar: 'دولار بربادوسي',
+    },
   },
   {
     id: 'BZD',
@@ -96,6 +174,11 @@ export const currenciesSeed = [
     label: 'Belize dollar',
     symbol: '$',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Belize dollar',
+      fr: 'dollar bélizéen',
+      ar: 'دولار بليزي',
+    },
   },
   {
     id: 'BMD',
@@ -103,6 +186,11 @@ export const currenciesSeed = [
     label: 'Bermudian dollar',
     symbol: '$',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Bermudian dollar',
+      fr: 'dollar bermudien',
+      ar: 'دولار برمودي',
+    },
   },
   {
     id: 'BTN',
@@ -110,6 +198,11 @@ export const currenciesSeed = [
     label: 'Bhutanese ngultrum',
     symbol: 'Nu.',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Bhutanese ngultrum',
+      fr: 'ngultrum bouthanais',
+      ar: 'نولتوم بوتاني',
+    },
   },
   {
     id: 'BOB',
@@ -117,6 +210,11 @@ export const currenciesSeed = [
     label: 'Bolivian boliviano',
     symbol: 'Bs.',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Bolivian boliviano',
+      fr: 'boliviano bolivien',
+      ar: 'بوليفيانو بوليفي',
+    },
   },
   {
     id: 'BAM',
@@ -124,6 +222,11 @@ export const currenciesSeed = [
     label: 'Bosnia and Herzegovina convertible mark',
     symbol: 'KM',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Bosnia and Herzegovina convertible mark',
+      fr: 'mark convertible bosniaque',
+      ar: 'مارك البوسنة والهرسك قابل للتحويل',
+    },
   },
   {
     id: 'BWP',
@@ -131,6 +234,11 @@ export const currenciesSeed = [
     label: 'Botswana pula',
     symbol: 'P',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Botswana pula',
+      fr: 'pula botswanais',
+      ar: 'بولا بتسواني',
+    },
   },
   {
     id: 'BRL',
@@ -138,6 +246,11 @@ export const currenciesSeed = [
     label: 'Brazilian real',
     symbol: 'R$',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Brazilian real',
+      fr: 'réal brésilien',
+      ar: 'ريال برازيلي',
+    },
   },
   {
     id: 'GBP',
@@ -145,6 +258,11 @@ export const currenciesSeed = [
     label: 'British pound',
     symbol: '£',
     digitsAfterComma: 2,
+    translations: {
+      en: 'British pound',
+      fr: 'livre sterling',
+      ar: 'جنيه إسترليني',
+    },
   },
   {
     id: 'BND',
@@ -152,6 +270,11 @@ export const currenciesSeed = [
     label: 'Brunei dollar',
     symbol: '$',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Brunei dollar',
+      fr: 'dollar brunéien',
+      ar: 'دولار بروناي',
+    },
   },
   {
     id: 'BGN',
@@ -159,6 +282,11 @@ export const currenciesSeed = [
     label: 'Bulgarian lev',
     symbol: 'лв',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Bulgarian lev',
+      fr: 'lev bulgare',
+      ar: 'ليف بلغاري',
+    },
   },
   {
     id: 'MMK',
@@ -166,6 +294,11 @@ export const currenciesSeed = [
     label: 'Burmese kyat',
     symbol: 'Ks',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Burmese kyat',
+      fr: 'kyat myanmarais',
+      ar: 'كيات ميانمار',
+    },
   },
   {
     id: 'BIF',
@@ -173,6 +306,11 @@ export const currenciesSeed = [
     label: 'Burundian franc',
     symbol: 'Fr',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Burundian franc',
+      fr: 'franc burundais',
+      ar: 'فرنك بروندي',
+    },
   },
   {
     id: 'XPF',
@@ -180,6 +318,11 @@ export const currenciesSeed = [
     label: 'CFP franc',
     symbol: 'Fr',
     digitsAfterComma: 2,
+    translations: {
+      en: 'CFP franc',
+      fr: 'franc CFP',
+      ar: 'فرنك سي إف بي',
+    },
   },
   {
     id: 'KHR',
@@ -187,6 +330,11 @@ export const currenciesSeed = [
     label: 'Cambodian riel',
     symbol: '៛',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Cambodian riel',
+      fr: 'riel cambodgien',
+      ar: 'رييال كمبودي',
+    },
   },
   {
     id: 'CAD',
@@ -194,6 +342,11 @@ export const currenciesSeed = [
     label: 'Canadian dollar',
     symbol: '$',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Canadian dollar',
+      fr: 'dollar canadien',
+      ar: 'دولار كندي',
+    },
   },
   {
     id: 'CVE',
@@ -201,6 +354,11 @@ export const currenciesSeed = [
     label: 'Cape Verdean escudo',
     symbol: 'Esc',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Cape Verdean escudo',
+      fr: 'escudo capverdien',
+      ar: 'اسكودو الرأس الأخضر',
+    },
   },
   {
     id: 'KYD',
@@ -208,6 +366,11 @@ export const currenciesSeed = [
     label: 'Cayman Islands dollar',
     symbol: '$',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Cayman Islands dollar',
+      fr: 'dollar des îles Caïmans',
+      ar: 'دولار جزر كيمن',
+    },
   },
   {
     id: 'XAF',
@@ -215,6 +378,11 @@ export const currenciesSeed = [
     label: 'Central African CFA franc',
     symbol: 'Fr',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Central African CFA franc',
+      fr: 'franc CFA (BEAC)',
+      ar: 'فرنك وسط أفريقي',
+    },
   },
   {
     id: 'CLP',
@@ -222,6 +390,11 @@ export const currenciesSeed = [
     label: 'Chilean peso',
     symbol: '$',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Chilean peso',
+      fr: 'peso chilien',
+      ar: 'بيزو تشيلي',
+    },
   },
   {
     id: 'CNY',
@@ -229,6 +402,11 @@ export const currenciesSeed = [
     label: 'Chinese yuan',
     symbol: '¥',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Chinese yuan',
+      fr: 'yuan renminbi chinois',
+      ar: 'يوان صيني',
+    },
   },
   {
     id: 'COP',
@@ -236,6 +414,11 @@ export const currenciesSeed = [
     label: 'Colombian peso',
     symbol: '$',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Colombian peso',
+      fr: 'peso colombien',
+      ar: 'بيزو كولومبي',
+    },
   },
   {
     id: 'KMF',
@@ -243,6 +426,11 @@ export const currenciesSeed = [
     label: 'Comorian franc',
     symbol: 'Fr',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Comorian franc',
+      fr: 'franc comorien',
+      ar: 'فرنك جزر القمر',
+    },
   },
   {
     id: 'CDF',
@@ -250,6 +438,11 @@ export const currenciesSeed = [
     label: 'Congolese franc',
     symbol: 'Fr',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Congolese franc',
+      fr: 'franc congolais',
+      ar: 'فرنك كونغولي',
+    },
   },
   {
     id: 'CRC',
@@ -257,6 +450,11 @@ export const currenciesSeed = [
     label: 'Costa Rican colón',
     symbol: '₡',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Costa Rican colón',
+      fr: 'colón costaricain',
+      ar: 'كولن كوستاريكي',
+    },
   },
   {
     id: 'CUC',
@@ -264,6 +462,11 @@ export const currenciesSeed = [
     label: 'Cuban convertible peso',
     symbol: '$',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Cuban convertible peso',
+      fr: 'peso cubain convertible',
+      ar: 'بيزو كوبي قابل للتحويل',
+    },
   },
   {
     id: 'CZK',
@@ -271,6 +474,11 @@ export const currenciesSeed = [
     label: 'Czech koruna',
     symbol: 'Kč',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Czech koruna',
+      fr: 'couronne tchèque',
+      ar: 'كرونة تشيكية',
+    },
   },
   {
     id: 'DKK',
@@ -278,6 +486,11 @@ export const currenciesSeed = [
     label: 'Danish krone',
     symbol: 'kr',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Danish krone',
+      fr: 'couronne danoise',
+      ar: 'كرونة دنماركية',
+    },
   },
   {
     id: 'DJF',
@@ -285,6 +498,11 @@ export const currenciesSeed = [
     label: 'Djiboutian franc',
     symbol: 'Fr',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Djiboutian franc',
+      fr: 'franc djiboutien',
+      ar: 'فرنك جيبوتي',
+    },
   },
   {
     id: 'DOP',
@@ -292,6 +510,11 @@ export const currenciesSeed = [
     label: 'Dominican peso',
     symbol: '$',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Dominican peso',
+      fr: 'peso dominicain',
+      ar: 'بيزو الدومنيكان',
+    },
   },
   {
     id: 'XCD',
@@ -299,6 +522,11 @@ export const currenciesSeed = [
     label: 'East Caribbean dollar',
     symbol: '$',
     digitsAfterComma: 2,
+    translations: {
+      en: 'East Caribbean dollar',
+      fr: 'dollar des Caraïbes orientales',
+      ar: 'دولار شرق الكاريبي',
+    },
   },
   {
     id: 'EGP',
@@ -306,6 +534,11 @@ export const currenciesSeed = [
     label: 'Egyptian pound',
     symbol: '£',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Egyptian pound',
+      fr: 'livre égyptienne',
+      ar: 'جنيه مصري',
+    },
   },
   {
     id: 'ERN',
@@ -313,6 +546,11 @@ export const currenciesSeed = [
     label: 'Eritrean nakfa',
     symbol: 'Nfk',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Eritrean nakfa',
+      fr: 'nafka érythréen',
+      ar: 'ناكفا أريتري',
+    },
   },
   {
     id: 'ETB',
@@ -320,6 +558,11 @@ export const currenciesSeed = [
     label: 'Ethiopian birr',
     symbol: 'Br',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Ethiopian birr',
+      fr: 'birr éthiopien',
+      ar: 'بير أثيوبي',
+    },
   },
   {
     id: 'EUR',
@@ -327,6 +570,11 @@ export const currenciesSeed = [
     label: 'Euro',
     symbol: '€',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Euro',
+      fr: 'euro',
+      ar: 'يورو',
+    },
   },
   {
     id: 'FKP',
@@ -334,6 +582,11 @@ export const currenciesSeed = [
     label: 'Falkland Islands Pound',
     symbol: '£',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Falkland Islands Pound',
+      fr: 'livre des îles Malouines',
+      ar: 'جنيه جزر فوكلاند',
+    },
   },
   {
     id: 'FJD',
@@ -341,6 +594,11 @@ export const currenciesSeed = [
     label: 'Fijian dollar',
     symbol: '$',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Fijian dollar',
+      fr: 'dollar fidjien',
+      ar: 'دولار فيجي',
+    },
   },
   {
     id: 'GMD',
@@ -348,6 +606,11 @@ export const currenciesSeed = [
     label: 'Gambian dalasi',
     symbol: 'D',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Gambian dalasi',
+      fr: 'dalasi gambien',
+      ar: 'دلاسي غامبي',
+    },
   },
   {
     id: 'GEL',
@@ -355,6 +618,11 @@ export const currenciesSeed = [
     label: 'Georgian Lari',
     symbol: 'ლ',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Georgian Lari',
+      fr: 'lari géorgien',
+      ar: 'لارى جورجي',
+    },
   },
   {
     id: 'GHS',
@@ -362,6 +630,11 @@ export const currenciesSeed = [
     label: 'Ghanaian cedi',
     symbol: '₵',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Ghanaian cedi',
+      fr: 'cédi ghanéen',
+      ar: 'سيدي غانا',
+    },
   },
   {
     id: 'GIP',
@@ -369,6 +642,11 @@ export const currenciesSeed = [
     label: 'Gibraltar pound',
     symbol: '£',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Gibraltar pound',
+      fr: 'livre de Gibraltar',
+      ar: 'جنيه جبل طارق',
+    },
   },
   {
     id: 'GTQ',
@@ -376,6 +654,11 @@ export const currenciesSeed = [
     label: 'Guatemalan quetzal',
     symbol: 'Q',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Guatemalan quetzal',
+      fr: 'quetzal guatémaltèque',
+      ar: 'كوتزال غواتيمالا',
+    },
   },
   {
     id: 'GNF',
@@ -383,6 +666,11 @@ export const currenciesSeed = [
     label: 'Guinean franc',
     symbol: 'Fr',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Guinean franc',
+      fr: 'franc guinéen',
+      ar: 'فرنك غينيا',
+    },
   },
   {
     id: 'GYD',
@@ -390,6 +678,11 @@ export const currenciesSeed = [
     label: 'Guyanese dollar',
     symbol: '$',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Guyanese dollar',
+      fr: 'dollar du Guyana',
+      ar: 'دولار غيانا',
+    },
   },
   {
     id: 'HTG',
@@ -397,6 +690,11 @@ export const currenciesSeed = [
     label: 'Haitian gourde',
     symbol: 'G',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Haitian gourde',
+      fr: 'gourde haïtienne',
+      ar: 'جوردى هايتي',
+    },
   },
   {
     id: 'HNL',
@@ -404,6 +702,11 @@ export const currenciesSeed = [
     label: 'Honduran lempira',
     symbol: 'L',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Honduran lempira',
+      fr: 'lempira hondurien',
+      ar: 'ليمبيرا هنداروس',
+    },
   },
   {
     id: 'HKD',
@@ -411,6 +714,11 @@ export const currenciesSeed = [
     label: 'Hong Kong dollar',
     symbol: '$',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Hong Kong dollar',
+      fr: 'dollar de Hong Kong',
+      ar: 'دولار هونغ كونغ',
+    },
   },
   {
     id: 'HUF',
@@ -418,6 +726,11 @@ export const currenciesSeed = [
     label: 'Hungarian forint',
     symbol: 'Ft',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Hungarian forint',
+      fr: 'forint hongrois',
+      ar: 'فورينت هنغاري',
+    },
   },
   {
     id: 'ISK',
@@ -425,6 +738,11 @@ export const currenciesSeed = [
     label: 'Icelandic króna',
     symbol: 'kr',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Icelandic króna',
+      fr: 'couronne islandaise',
+      ar: 'كرونة أيسلندية',
+    },
   },
   {
     id: 'INR',
@@ -432,6 +750,11 @@ export const currenciesSeed = [
     label: 'Indian rupee',
     symbol: '₹',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Indian rupee',
+      fr: 'roupie indienne',
+      ar: 'روبية هندي',
+    },
   },
   {
     id: 'IDR',
@@ -439,6 +762,11 @@ export const currenciesSeed = [
     label: 'Indonesian rupiah',
     symbol: 'Rp',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Indonesian rupiah',
+      fr: 'roupie indonésienne',
+      ar: 'روبية إندونيسية',
+    },
   },
   {
     id: 'IRR',
@@ -446,6 +774,11 @@ export const currenciesSeed = [
     label: 'Iranian rial',
     symbol: '﷼',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Iranian rial',
+      fr: 'riyal iranien',
+      ar: 'ريال إيراني',
+    },
   },
   {
     id: 'IQD',
@@ -453,6 +786,11 @@ export const currenciesSeed = [
     label: 'Iraqi dinar',
     symbol: 'ع.د',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Iraqi dinar',
+      fr: 'dinar irakien',
+      ar: 'دينار عراقي',
+    },
   },
   {
     id: 'ILS',
@@ -460,6 +798,11 @@ export const currenciesSeed = [
     label: 'Israeli new shekel',
     symbol: '₪',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Israeli new shekel',
+      fr: 'nouveau shekel israélien',
+      ar: 'شيكل إسرائيلي جديد',
+    },
   },
   {
     id: 'JMD',
@@ -467,6 +810,11 @@ export const currenciesSeed = [
     label: 'Jamaican dollar',
     symbol: '$',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Jamaican dollar',
+      fr: 'dollar jamaïcain',
+      ar: 'دولار جامايكي',
+    },
   },
   {
     id: 'JPY',
@@ -474,6 +822,11 @@ export const currenciesSeed = [
     label: 'Japanese yen',
     symbol: '¥',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Japanese yen',
+      fr: 'yen japonais',
+      ar: 'ين ياباني',
+    },
   },
   {
     id: 'JOD',
@@ -481,6 +834,11 @@ export const currenciesSeed = [
     label: 'Jordanian dinar',
     symbol: 'د.ا',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Jordanian dinar',
+      fr: 'dinar jordanien',
+      ar: 'دينار أردني',
+    },
   },
   {
     id: 'KZT',
@@ -488,6 +846,11 @@ export const currenciesSeed = [
     label: 'Kazakhstani tenge',
     symbol: '₸',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Kazakhstani tenge',
+      fr: 'tenge kazakh',
+      ar: 'تينغ كازاخستاني',
+    },
   },
   {
     id: 'KES',
@@ -495,6 +858,11 @@ export const currenciesSeed = [
     label: 'Kenyan shilling',
     symbol: 'Sh',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Kenyan shilling',
+      fr: 'shilling kényan',
+      ar: 'شلن كينيي',
+    },
   },
   {
     id: 'KWD',
@@ -502,6 +870,11 @@ export const currenciesSeed = [
     label: 'Kuwaiti dinar',
     symbol: 'د.ك',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Kuwaiti dinar',
+      fr: 'dinar koweïtien',
+      ar: 'دينار كويتي',
+    },
   },
   {
     id: 'KGS',
@@ -509,6 +882,11 @@ export const currenciesSeed = [
     label: 'Kyrgyzstani som',
     symbol: 'с',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Kyrgyzstani som',
+      fr: 'som kirghize',
+      ar: 'سوم قيرغستاني',
+    },
   },
   {
     id: 'LAK',
@@ -516,6 +894,11 @@ export const currenciesSeed = [
     label: 'Lao kip',
     symbol: '₭',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Lao kip',
+      fr: 'kip laotien',
+      ar: 'كيب لاوسي',
+    },
   },
   {
     id: 'LBP',
@@ -523,6 +906,11 @@ export const currenciesSeed = [
     label: 'Lebanese pound',
     symbol: 'ل.ل',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Lebanese pound',
+      fr: 'livre libanaise',
+      ar: 'جنيه لبناني',
+    },
   },
   {
     id: 'LSL',
@@ -530,6 +918,11 @@ export const currenciesSeed = [
     label: 'Lesotho loti',
     symbol: 'L',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Lesotho loti',
+      fr: 'loti lesothan',
+      ar: 'لوتي ليسوتو',
+    },
   },
   {
     id: 'LRD',
@@ -537,6 +930,11 @@ export const currenciesSeed = [
     label: 'Liberian dollar',
     symbol: '$',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Liberian dollar',
+      fr: 'dollar libérien',
+      ar: 'دولار ليبيري',
+    },
   },
   {
     id: 'LYD',
@@ -544,6 +942,11 @@ export const currenciesSeed = [
     label: 'Libyan dinar',
     symbol: 'ل.د',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Libyan dinar',
+      fr: 'dinar libyen',
+      ar: 'دينار ليبي',
+    },
   },
   {
     id: 'MOP',
@@ -551,6 +954,11 @@ export const currenciesSeed = [
     label: 'Macanese pataca',
     symbol: 'P',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Macanese pataca',
+      fr: 'pataca macanaise',
+      ar: 'باتاكا ماكاوي',
+    },
   },
   {
     id: 'MKD',
@@ -558,6 +966,11 @@ export const currenciesSeed = [
     label: 'Macedonian denar',
     symbol: 'ден',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Macedonian denar',
+      fr: 'denar macédonien',
+      ar: 'دينار مقدوني',
+    },
   },
   {
     id: 'MGA',
@@ -565,6 +978,11 @@ export const currenciesSeed = [
     label: 'Malagasy ariary',
     symbol: 'Ar',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Malagasy ariary',
+      fr: 'ariary malgache',
+      ar: 'أرياري مدغشقر',
+    },
   },
   {
     id: 'MWK',
@@ -572,6 +990,11 @@ export const currenciesSeed = [
     label: 'Malawian kwacha',
     symbol: 'MK',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Malawian kwacha',
+      fr: 'kwacha malawite',
+      ar: 'كواشا مالاوي',
+    },
   },
   {
     id: 'MYR',
@@ -579,6 +1002,11 @@ export const currenciesSeed = [
     label: 'Malaysian ringgit',
     symbol: 'RM',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Malaysian ringgit',
+      fr: 'ringgit malais',
+      ar: 'رينغيت ماليزي',
+    },
   },
   {
     id: 'MVR',
@@ -586,6 +1014,11 @@ export const currenciesSeed = [
     label: 'Maldivian rufiyaa',
     symbol: '.ރ',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Maldivian rufiyaa',
+      fr: 'rufiyaa maldivienne',
+      ar: 'روفيه جزر المالديف',
+    },
   },
   {
     id: 'MRO',
@@ -593,6 +1026,11 @@ export const currenciesSeed = [
     label: 'Mauritanian ouguiya',
     symbol: 'UM',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Mauritanian ouguiya',
+      fr: 'ouguiya mauritanien (1973–2017)',
+      ar: 'أوقية موريتانية - 1973-2017',
+    },
   },
   {
     id: 'MUR',
@@ -600,6 +1038,11 @@ export const currenciesSeed = [
     label: 'Mauritian rupee',
     symbol: '₨',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Mauritian rupee',
+      fr: 'roupie mauricienne',
+      ar: 'روبية موريشيوسية',
+    },
   },
   {
     id: 'MXN',
@@ -607,6 +1050,11 @@ export const currenciesSeed = [
     label: 'Mexican peso',
     symbol: '$',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Mexican peso',
+      fr: 'peso mexicain',
+      ar: 'بيزو مكسيكي',
+    },
   },
   {
     id: 'MDL',
@@ -614,6 +1062,11 @@ export const currenciesSeed = [
     label: 'Moldovan leu',
     symbol: 'L',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Moldovan leu',
+      fr: 'leu moldave',
+      ar: 'ليو مولدوفي',
+    },
   },
   {
     id: 'MNT',
@@ -621,6 +1074,11 @@ export const currenciesSeed = [
     label: 'Mongolian tögrög',
     symbol: '₮',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Mongolian tögrög',
+      fr: 'tugrik mongol',
+      ar: 'توغروغ منغولي',
+    },
   },
   {
     id: 'MAD',
@@ -628,6 +1086,11 @@ export const currenciesSeed = [
     label: 'Moroccan dirham',
     symbol: 'د.م.',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Moroccan dirham',
+      fr: 'dirham marocain',
+      ar: 'درهم مغربي',
+    },
   },
   {
     id: 'MZN',
@@ -635,6 +1098,11 @@ export const currenciesSeed = [
     label: 'Mozambican metical',
     symbol: 'MT',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Mozambican metical',
+      fr: 'metical mozambicain',
+      ar: 'متكال موزمبيقي',
+    },
   },
   {
     id: 'NAD',
@@ -642,6 +1110,11 @@ export const currenciesSeed = [
     label: 'Namibian dollar',
     symbol: '$',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Namibian dollar',
+      fr: 'dollar namibien',
+      ar: 'دولار ناميبي',
+    },
   },
   {
     id: 'NPR',
@@ -649,6 +1122,11 @@ export const currenciesSeed = [
     label: 'Nepalese rupee',
     symbol: '₨',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Nepalese rupee',
+      fr: 'roupie népalaise',
+      ar: 'روبية نيبالي',
+    },
   },
   {
     id: 'ANG',
@@ -656,6 +1134,11 @@ export const currenciesSeed = [
     label: 'Netherlands Antillean guilder',
     symbol: 'ƒ',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Netherlands Antillean guilder',
+      fr: 'florin antillais',
+      ar: 'غيلدر أنتيلي هولندي',
+    },
   },
   {
     id: 'BYN',
@@ -663,6 +1146,11 @@ export const currenciesSeed = [
     label: 'New Belarusian ruble',
     symbol: 'Br',
     digitsAfterComma: 2,
+    translations: {
+      en: 'New Belarusian ruble',
+      fr: 'rouble biélorusse',
+      ar: 'روبل بيلاروسي',
+    },
   },
   {
     id: 'TWD',
@@ -670,6 +1158,11 @@ export const currenciesSeed = [
     label: 'New Taiwan dollar',
     symbol: '$',
     digitsAfterComma: 2,
+    translations: {
+      en: 'New Taiwan dollar',
+      fr: 'nouveau dollar taïwanais',
+      ar: 'دولار تايواني',
+    },
   },
   {
     id: 'NZD',
@@ -677,6 +1170,11 @@ export const currenciesSeed = [
     label: 'New Zealand dollar',
     symbol: '$',
     digitsAfterComma: 2,
+    translations: {
+      en: 'New Zealand dollar',
+      fr: 'dollar néo-zélandais',
+      ar: 'دولار نيوزيلندي',
+    },
   },
   {
     id: 'NIO',
@@ -684,6 +1182,11 @@ export const currenciesSeed = [
     label: 'Nicaraguan córdoba',
     symbol: 'C$',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Nicaraguan córdoba',
+      fr: 'córdoba oro nicaraguayen',
+      ar: 'قرطبة نيكاراغوا',
+    },
   },
   {
     id: 'NGN',
@@ -691,6 +1194,11 @@ export const currenciesSeed = [
     label: 'Nigerian naira',
     symbol: '₦',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Nigerian naira',
+      fr: 'naira nigérian',
+      ar: 'نايرا نيجيري',
+    },
   },
   {
     id: 'KPW',
@@ -698,6 +1206,11 @@ export const currenciesSeed = [
     label: 'North Korean won',
     symbol: '₩',
     digitsAfterComma: 2,
+    translations: {
+      en: 'North Korean won',
+      fr: 'won nord-coréen',
+      ar: 'وون كوريا الشمالية',
+    },
   },
   {
     id: 'NOK',
@@ -705,6 +1218,11 @@ export const currenciesSeed = [
     label: 'Norwegian krone',
     symbol: 'kr',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Norwegian krone',
+      fr: 'couronne norvégienne',
+      ar: 'كرونة نرويجية',
+    },
   },
   {
     id: 'OMR',
@@ -712,6 +1230,11 @@ export const currenciesSeed = [
     label: 'Omani rial',
     symbol: 'ر.ع.',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Omani rial',
+      fr: 'riyal omanais',
+      ar: 'ريال عماني',
+    },
   },
   {
     id: 'PKR',
@@ -719,6 +1242,11 @@ export const currenciesSeed = [
     label: 'Pakistani rupee',
     symbol: '₨',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Pakistani rupee',
+      fr: 'roupie pakistanaise',
+      ar: 'روبية باكستاني',
+    },
   },
   {
     id: 'PAB',
@@ -726,6 +1254,11 @@ export const currenciesSeed = [
     label: 'Panamanian balboa',
     symbol: 'B/.',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Panamanian balboa',
+      fr: 'balboa panaméen',
+      ar: 'بالبوا بنمي',
+    },
   },
   {
     id: 'PGK',
@@ -733,6 +1266,11 @@ export const currenciesSeed = [
     label: 'Papua New Guinean kina',
     symbol: 'K',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Papua New Guinean kina',
+      fr: 'kina papouan-néo-guinéen',
+      ar: 'كينا بابوا غينيا الجديدة',
+    },
   },
   {
     id: 'PYG',
@@ -740,6 +1278,11 @@ export const currenciesSeed = [
     label: 'Paraguayan guaraní',
     symbol: '₲',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Paraguayan guaraní',
+      fr: 'guaraní paraguayen',
+      ar: 'غواراني باراغواي',
+    },
   },
   {
     id: 'PEN',
@@ -747,6 +1290,11 @@ export const currenciesSeed = [
     label: 'Peruvian sol',
     symbol: 'S/.',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Peruvian sol',
+      fr: 'sol péruvien',
+      ar: 'سول بيروفي',
+    },
   },
   {
     id: 'PHP',
@@ -754,6 +1302,11 @@ export const currenciesSeed = [
     label: 'Philippine peso',
     symbol: '₱',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Philippine peso',
+      fr: 'peso philippin',
+      ar: 'بيزو فلبيني',
+    },
   },
   {
     id: 'PLN',
@@ -761,6 +1314,11 @@ export const currenciesSeed = [
     label: 'Polish złoty',
     symbol: 'zł',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Polish złoty',
+      fr: 'zloty polonais',
+      ar: 'زلوتي بولندي',
+    },
   },
   {
     id: 'QAR',
@@ -768,6 +1326,11 @@ export const currenciesSeed = [
     label: 'Qatari riyal',
     symbol: 'ر.ق',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Qatari riyal',
+      fr: 'riyal qatari',
+      ar: 'ريال قطري',
+    },
   },
   {
     id: 'RON',
@@ -775,6 +1338,11 @@ export const currenciesSeed = [
     label: 'Romanian leu',
     symbol: 'lei',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Romanian leu',
+      fr: 'leu roumain',
+      ar: 'ليو روماني',
+    },
   },
   {
     id: 'RUB',
@@ -782,6 +1350,11 @@ export const currenciesSeed = [
     label: 'Russian ruble',
     symbol: '₽',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Russian ruble',
+      fr: 'rouble russe',
+      ar: 'روبل روسي',
+    },
   },
   {
     id: 'RWF',
@@ -789,6 +1362,11 @@ export const currenciesSeed = [
     label: 'Rwandan franc',
     symbol: 'Fr',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Rwandan franc',
+      fr: 'franc rwandais',
+      ar: 'فرنك رواندي',
+    },
   },
   {
     id: 'SHP',
@@ -796,6 +1374,11 @@ export const currenciesSeed = [
     label: 'Saint Helena pound',
     symbol: '£',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Saint Helena pound',
+      fr: 'livre de Sainte-Hélène',
+      ar: 'جنيه سانت هيلين',
+    },
   },
   {
     id: 'WST',
@@ -803,6 +1386,11 @@ export const currenciesSeed = [
     label: 'Samoan tālā',
     symbol: 'T',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Samoan tālā',
+      fr: 'tala samoan',
+      ar: 'تالا ساموا',
+    },
   },
   {
     id: 'SAR',
@@ -810,6 +1398,11 @@ export const currenciesSeed = [
     label: 'Saudi riyal',
     symbol: 'ر.س',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Saudi riyal',
+      fr: 'riyal saoudien',
+      ar: 'ريال سعودي',
+    },
   },
   {
     id: 'RSD',
@@ -817,6 +1410,11 @@ export const currenciesSeed = [
     label: 'Serbian dinar',
     symbol: 'дин.',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Serbian dinar',
+      fr: 'dinar serbe',
+      ar: 'دينار صربي',
+    },
   },
   {
     id: 'SCR',
@@ -824,6 +1422,11 @@ export const currenciesSeed = [
     label: 'Seychellois rupee',
     symbol: '₨',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Seychellois rupee',
+      fr: 'roupie des Seychelles',
+      ar: 'روبية سيشيلية',
+    },
   },
   {
     id: 'SLL',
@@ -831,6 +1434,11 @@ export const currenciesSeed = [
     label: 'Sierra Leonean leone',
     symbol: 'Le',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Sierra Leonean leone',
+      fr: 'leone sierra-léonais (1964—2022)',
+      ar: 'ليون سيراليوني - 1964-2022',
+    },
   },
   {
     id: 'SGD',
@@ -838,6 +1446,11 @@ export const currenciesSeed = [
     label: 'Singapore dollar',
     symbol: '$',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Singapore dollar',
+      fr: 'dollar de Singapour',
+      ar: 'دولار سنغافوري',
+    },
   },
   {
     id: 'SBD',
@@ -845,6 +1458,11 @@ export const currenciesSeed = [
     label: 'Solomon Islands dollar',
     symbol: '$',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Solomon Islands dollar',
+      fr: 'dollar des îles Salomon',
+      ar: 'دولار جزر سليمان',
+    },
   },
   {
     id: 'SOS',
@@ -852,6 +1470,11 @@ export const currenciesSeed = [
     label: 'Somali shilling',
     symbol: 'Sh',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Somali shilling',
+      fr: 'shilling somalien',
+      ar: 'شلن صومالي',
+    },
   },
   {
     id: 'ZAR',
@@ -859,6 +1482,11 @@ export const currenciesSeed = [
     label: 'South African rand',
     symbol: 'R',
     digitsAfterComma: 2,
+    translations: {
+      en: 'South African rand',
+      fr: 'rand sud-africain',
+      ar: 'راند جنوب أفريقيا',
+    },
   },
   {
     id: 'KRW',
@@ -866,6 +1494,11 @@ export const currenciesSeed = [
     label: 'South Korean won',
     symbol: '₩',
     digitsAfterComma: 2,
+    translations: {
+      en: 'South Korean won',
+      fr: 'won sud-coréen',
+      ar: 'وون كوريا الجنوبية',
+    },
   },
   {
     id: 'SSP',
@@ -873,6 +1506,11 @@ export const currenciesSeed = [
     label: 'South Sudanese pound',
     symbol: '£',
     digitsAfterComma: 2,
+    translations: {
+      en: 'South Sudanese pound',
+      fr: 'livre sud-soudanaise',
+      ar: 'جنيه جنوب السودان',
+    },
   },
   {
     id: 'LKR',
@@ -880,6 +1518,11 @@ export const currenciesSeed = [
     label: 'Sri Lankan rupee',
     symbol: 'Rs',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Sri Lankan rupee',
+      fr: 'roupie srilankaise',
+      ar: 'روبية سريلانكية',
+    },
   },
   {
     id: 'SDG',
@@ -887,6 +1530,11 @@ export const currenciesSeed = [
     label: 'Sudanese pound',
     symbol: 'ج.س.',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Sudanese pound',
+      fr: 'livre soudanaise',
+      ar: 'جنيه سوداني',
+    },
   },
   {
     id: 'SRD',
@@ -894,6 +1542,11 @@ export const currenciesSeed = [
     label: 'Surinamese dollar',
     symbol: '$',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Surinamese dollar',
+      fr: 'dollar surinamais',
+      ar: 'دولار سورينامي',
+    },
   },
   {
     id: 'SZL',
@@ -901,6 +1554,11 @@ export const currenciesSeed = [
     label: 'Swazi lilangeni',
     symbol: 'L',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Swazi lilangeni',
+      fr: 'lilangeni swazi',
+      ar: 'ليلانجيني سوازيلندي',
+    },
   },
   {
     id: 'SEK',
@@ -908,6 +1566,11 @@ export const currenciesSeed = [
     label: 'Swedish krona',
     symbol: 'kr',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Swedish krona',
+      fr: 'couronne suédoise',
+      ar: 'كرونة سويدية',
+    },
   },
   {
     id: 'CHF',
@@ -915,6 +1578,11 @@ export const currenciesSeed = [
     label: 'Swiss franc',
     symbol: 'Fr',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Swiss franc',
+      fr: 'franc suisse',
+      ar: 'فرنك سويسري',
+    },
   },
   {
     id: 'SYP',
@@ -922,6 +1590,11 @@ export const currenciesSeed = [
     label: 'Syrian pound',
     symbol: '£',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Syrian pound',
+      fr: 'livre syrienne',
+      ar: 'ليرة سورية',
+    },
   },
   {
     id: 'STD',
@@ -929,6 +1602,11 @@ export const currenciesSeed = [
     label: 'São Tomé and Príncipe dobra',
     symbol: 'Db',
     digitsAfterComma: 2,
+    translations: {
+      en: 'São Tomé and Príncipe dobra',
+      fr: 'dobra santoméen (1977–2017)',
+      ar: 'دوبرا ساو تومي وبرينسيبي - 1977-2017',
+    },
   },
   {
     id: 'TJS',
@@ -936,6 +1614,11 @@ export const currenciesSeed = [
     label: 'Tajikistani somoni',
     symbol: 'ЅМ',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Tajikistani somoni',
+      fr: 'somoni tadjik',
+      ar: 'سوموني طاجيكستاني',
+    },
   },
   {
     id: 'TZS',
@@ -943,6 +1626,11 @@ export const currenciesSeed = [
     label: 'Tanzanian shilling',
     symbol: 'Sh',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Tanzanian shilling',
+      fr: 'shilling tanzanien',
+      ar: 'شلن تنزاني',
+    },
   },
   {
     id: 'THB',
@@ -950,6 +1638,11 @@ export const currenciesSeed = [
     label: 'Thai baht',
     symbol: '฿',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Thai baht',
+      fr: 'baht thaïlandais',
+      ar: 'باخت تايلاندي',
+    },
   },
   {
     id: 'TOP',
@@ -957,6 +1650,11 @@ export const currenciesSeed = [
     label: 'Tongan paʻanga',
     symbol: 'T$',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Tongan paʻanga',
+      fr: 'pa’anga tongan',
+      ar: 'بانغا تونغا',
+    },
   },
   {
     id: 'TTD',
@@ -964,6 +1662,11 @@ export const currenciesSeed = [
     label: 'Trinidad and Tobago dollar',
     symbol: '$',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Trinidad and Tobago dollar',
+      fr: 'dollar de Trinité-et-Tobago',
+      ar: 'دولار ترينداد وتوباغو',
+    },
   },
   {
     id: 'TND',
@@ -971,6 +1674,11 @@ export const currenciesSeed = [
     label: 'Tunisian dinar',
     symbol: 'DT',
     digitsAfterComma: 3,
+    translations: {
+      en: 'Tunisian dinar',
+      fr: 'dinar tunisien',
+      ar: 'دينار تونسي',
+    },
   },
   {
     id: 'TRY',
@@ -978,6 +1686,11 @@ export const currenciesSeed = [
     label: 'Turkish lira',
     symbol: '₺',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Turkish lira',
+      fr: 'livre turque',
+      ar: 'ليرة تركية',
+    },
   },
   {
     id: 'TMT',
@@ -985,6 +1698,11 @@ export const currenciesSeed = [
     label: 'Turkmenistan manat',
     symbol: 'm',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Turkmenistan manat',
+      fr: 'nouveau manat turkmène',
+      ar: 'مانات تركمانستان',
+    },
   },
   {
     id: 'UGX',
@@ -992,6 +1710,11 @@ export const currenciesSeed = [
     label: 'Ugandan shilling',
     symbol: 'Sh',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Ugandan shilling',
+      fr: 'shilling ougandais',
+      ar: 'شلن أوغندي',
+    },
   },
   {
     id: 'UAH',
@@ -999,6 +1722,11 @@ export const currenciesSeed = [
     label: 'Ukrainian hryvnia',
     symbol: '₴',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Ukrainian hryvnia',
+      fr: 'hryvnia ukrainienne',
+      ar: 'هريفنيا أوكراني',
+    },
   },
   {
     id: 'AED',
@@ -1006,6 +1734,11 @@ export const currenciesSeed = [
     label: 'United Arab Emirates dirham',
     symbol: 'د.إ',
     digitsAfterComma: 2,
+    translations: {
+      en: 'United Arab Emirates dirham',
+      fr: 'dirham des Émirats arabes unis',
+      ar: 'درهم إماراتي',
+    },
   },
   {
     id: 'USD',
@@ -1013,6 +1746,11 @@ export const currenciesSeed = [
     label: 'United States dollar',
     symbol: '$',
     digitsAfterComma: 2,
+    translations: {
+      en: 'United States dollar',
+      fr: 'dollar des États-Unis',
+      ar: 'دولار أمريكي',
+    },
   },
   {
     id: 'UYU',
@@ -1020,6 +1758,11 @@ export const currenciesSeed = [
     label: 'Uruguayan peso',
     symbol: '$',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Uruguayan peso',
+      fr: 'peso uruguayen',
+      ar: 'بيزو اوروغواي',
+    },
   },
   {
     id: 'VUV',
@@ -1027,6 +1770,11 @@ export const currenciesSeed = [
     label: 'Vanuatu vatu',
     symbol: 'Vt',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Vanuatu vatu',
+      fr: 'vatu vanuatuan',
+      ar: 'فاتو فانواتو',
+    },
   },
   {
     id: 'VEF',
@@ -1034,6 +1782,11 @@ export const currenciesSeed = [
     label: 'Venezuelan bolívar',
     symbol: 'Bs S',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Venezuelan bolívar',
+      fr: 'bolivar vénézuélien (2008–2018)',
+      ar: 'بوليفار فنزويلي - 2008–2018',
+    },
   },
   {
     id: 'VND',
@@ -1041,6 +1794,11 @@ export const currenciesSeed = [
     label: 'Vietnamese đồng',
     symbol: '₫',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Vietnamese đồng',
+      fr: 'dông vietnamien',
+      ar: 'دونج فيتنامي',
+    },
   },
   {
     id: 'XOF',
@@ -1048,6 +1806,11 @@ export const currenciesSeed = [
     label: 'West African CFA franc',
     symbol: 'Fr',
     digitsAfterComma: 2,
+    translations: {
+      en: 'West African CFA franc',
+      fr: 'franc CFA (BCEAO)',
+      ar: 'فرنك غرب أفريقي',
+    },
   },
   {
     id: 'YER',
@@ -1055,6 +1818,11 @@ export const currenciesSeed = [
     label: 'Yemeni rial',
     symbol: '﷼',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Yemeni rial',
+      fr: 'riyal yéménite',
+      ar: 'ريال يمني',
+    },
   },
   {
     id: 'ZMW',
@@ -1062,5 +1830,10 @@ export const currenciesSeed = [
     label: 'Zambian kwacha',
     symbol: 'ZK',
     digitsAfterComma: 2,
+    translations: {
+      en: 'Zambian kwacha',
+      fr: 'kwacha zambien',
+      ar: 'كواشا زامبي',
+    },
   },
 ];
