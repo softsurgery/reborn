@@ -55,6 +55,7 @@
     "@softsurgery/mobile-components": "workspace:*",
     "@softsurgery/mobile-form-builder": "workspace:*",
     "@softsurgery/mobile-hooks": "workspace:*",
+    "@softsurgery/mobile-lib": "workspace:*",
     "@softsurgery/mobile-ui": "workspace:*",
     "@tabler/icons-react-native": "^3.36.1",
     "@tanstack/query-async-storage-persister": "^5.101.0",
