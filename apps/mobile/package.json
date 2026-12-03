@@ -13,7 +13,7 @@
     "web": "dotenv -e .env -- expo start -c --web",
     "lint": "expo lint",
     "clean": "rm -rf .expo node_modules",
-    "postinstall": "node ../../scripts/mjs/sync-shared-deps.mjs && npx tailwindcss -i ./global.css -o ./node_modules/.cache/nativewind/global.css"
+    "postinstall": "node ../../scripts/mjs/sync-shared-deps.mjs && tailwindcss -i ./global.css -o ./node_modules/.cache/nativewind/global.css"
   },
   "dependencies": {
     "@babel/plugin-proposal-export-namespace-from": "^7.18.9",
