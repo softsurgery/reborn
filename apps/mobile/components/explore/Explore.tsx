@@ -1,4 +1,5 @@
 import React from "react";
+import { useWindowDimensions } from "react-native";
 import Animated, {
   useAnimatedStyle,
   withTiming,
@@ -13,7 +14,7 @@ import { ArrowDownNarrowWide, Bell, Search } from "lucide-react-native";
 import { useNotificationContext } from "@/contexts/NotificationContext";
 import { router } from "expo-router";
 import { useTranslation } from "i18n";
-import { createMaterialTopTabNavigator } from "expo-router/js-top-tabs";
+import { TabView, TabBar } from "react-native-tab-view";
 import { useScrollableElement } from "@/hooks/useScrollableElement";
 import { useColorPalette } from "@softsurgery/mobile-hooks";
 import { hslToHex } from "@softsurgery/mobile-hooks";
@@ -24,12 +25,11 @@ interface ExploreProps {
   className?: string;
 }
 
-// Built once — recreating the navigator on every render remounts both tabs.
-const Tab = createMaterialTopTabNavigator();
-
 export const Explore = ({ className }: ExploreProps) => {
   const { palette } = useColorPalette();
   const { t } = useTranslation("common");
+  const layout = useWindowDimensions();
+  const [tabIndex, setTabIndex] = React.useState(0);
   const [search] = React.useState("");
   const [previewJob, setPreviewJob] = React.useState<ResponseJobDto | null>(
     null,
@@ -56,6 +56,58 @@ export const Explore = ({ className }: ExploreProps) => {
       deltaThreshold: 40,
       checkScrollable: true,
     });
+
+  const routes = React.useMemo(
+    () => [
+      { key: "recent", title: "Recent" },
+      { key: "following", title: "Following" },
+    ],
+    [],
+  );
+
+  const tabOptions = React.useMemo(() => {
+    const labelStyle = {
+      fontSize: 13,
+      fontWeight: "600" as const,
+      textTransform: "none" as const,
+    };
+    return {
+      recent: { labelText: "Recent", labelStyle },
+      following: { labelText: "Following", labelStyle },
+    };
+  }, []);
+
+  const renderScene = React.useCallback(
+    ({ route }: { route: { key: string } }) => {
+      switch (route.key) {
+        case "recent":
+          return (
+            <ExploreCommon
+              className="px-3"
+              search={debouncedSearchTerm}
+              searching={searching}
+              handleScroll={handleScroll}
+              onPreviewJobChange={setPreviewJob}
+              isPreviewing={isPreviewing}
+            />
+          );
+        case "following":
+          return (
+            <ExploreFollowing
+              className="px-3"
+              search={debouncedSearchTerm}
+              searching={searching}
+              handleScroll={handleScroll}
+              onPreviewJobChange={setPreviewJob}
+              isPreviewing={isPreviewing}
+            />
+          );
+        default:
+          return null;
+      }
+    },
+    [debouncedSearchTerm, handleScroll, isPreviewing, searching],
+  );
 
   return (
     <StableSafeAreaView className={cn("flex flex-1 flex-col", className)}>
@@ -93,57 +145,35 @@ export const Explore = ({ className }: ExploreProps) => {
         className="flex-1"
         style={[contentAnimatedStyle, animatedExploreBlurStyle]}
       >
-        <Tab.Navigator
-          screenOptions={{
-            swipeEnabled: !isPreviewing,
-            tabBarScrollEnabled: false,
-            tabBarActiveTintColor: palette.foreground,
-            tabBarInactiveTintColor: palette.mutedForeground,
-            tabBarLabelStyle: {
-              fontSize: 13,
-              fontWeight: "600",
-              textTransform: "none",
-            },
-            tabBarIndicatorStyle: {
-              backgroundColor: hslToHex(palette.primary),
-              height: 2,
-              borderRadius: 2,
-            },
-            tabBarStyle: {
-              backgroundColor: "transparent",
-              elevation: 0,
-              shadowOpacity: 0,
-              borderBottomWidth: 1,
-              borderBottomColor: palette.border,
-            },
-          }}
-        >
-          <Tab.Screen name="Recent" options={{ tabBarLabel: "Recent" }}>
-            {() => (
-              <ExploreCommon
-                className="px-3"
-                search={debouncedSearchTerm}
-                searching={searching}
-                handleScroll={handleScroll}
-                onPreviewJobChange={setPreviewJob}
-                isPreviewing={isPreviewing}
-              />
-            )}
-          </Tab.Screen>
-
-          <Tab.Screen name="Following" options={{ tabBarLabel: "Following" }}>
-            {() => (
-              <ExploreFollowing
-                className="px-3"
-                search={debouncedSearchTerm}
-                searching={searching}
-                handleScroll={handleScroll}
-                onPreviewJobChange={setPreviewJob}
-                isPreviewing={isPreviewing}
-              />
-            )}
-          </Tab.Screen>
-        </Tab.Navigator>
+        <TabView
+          navigationState={{ index: tabIndex, routes }}
+          renderScene={renderScene}
+          onIndexChange={setTabIndex}
+          initialLayout={{ width: layout.width }}
+          swipeEnabled={!isPreviewing}
+          renderTabBar={(props) => (
+            <TabBar
+              {...props}
+              scrollEnabled={false}
+              options={tabOptions}
+              activeColor={palette.foreground}
+              inactiveColor={palette.mutedForeground}
+              indicatorStyle={{
+                backgroundColor: hslToHex(palette.primary),
+                height: 2,
+                borderRadius: 2,
+              }}
+              style={{
+                backgroundColor: "transparent",
+                elevation: 0,
+                shadowOpacity: 0,
+                borderBottomWidth: 1,
+                borderBottomColor: palette.border,
+              }}
+              pressColor="transparent"
+            />
+          )}
+        />
       </Animated.View>
 
       <JobPreviewModal

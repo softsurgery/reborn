@@ -1,7 +1,11 @@
 import React from "react";
 import { useTranslation } from "i18n";
-import { createMaterialTopTabNavigator } from "expo-router/js-top-tabs";
-import { NativeScrollEvent, NativeSyntheticEvent } from "react-native";
+import { TabView, TabBar } from "react-native-tab-view";
+import {
+  NativeScrollEvent,
+  NativeSyntheticEvent,
+  useWindowDimensions,
+} from "react-native";
 import {
   ResponseEducationDto,
   ResponseExperienceDto,
@@ -30,8 +34,6 @@ interface ProfileTabsProps {
   scrollToTop?: () => void;
 }
 
-const Tab = createMaterialTopTabNavigator();
-
 export const ProfileTabs = ({
   user,
   currentUser,
@@ -48,194 +50,141 @@ export const ProfileTabs = ({
   const { palette } = useColorPalette();
   const { t } = useTranslation("menu");
   const isRTL = useRTL();
+  const layout = useWindowDimensions();
+  const [tabIndex, setTabIndex] = React.useState(0);
+
+  const showJobsTab = currentUser?.id !== user?.id;
+
+  const routes = React.useMemo(() => {
+    const base = [
+      { key: "about", title: t("menu.tabs.about.title") },
+      ...(showJobsTab ? [{ key: "jobs", title: "Jobs" }] : []),
+      { key: "career", title: t("menu.tabs.career.title") },
+      { key: "gallery", title: t("menu.tabs.gallery.title") },
+    ];
+    return isRTL ? [...base].reverse() : base;
+  }, [isRTL, showJobsTab, t]);
+
+  const tabOptions = React.useMemo(() => {
+    const labelStyle = {
+      fontSize: 13,
+      fontWeight: "600" as const,
+      textTransform: "none" as const,
+    };
+    return {
+      about: { labelText: t("menu.tabs.about.title"), labelStyle },
+      jobs: { labelText: "Jobs", labelStyle },
+      career: { labelText: t("menu.tabs.career.title"), labelStyle },
+      gallery: { labelText: t("menu.tabs.gallery.title"), labelStyle },
+    };
+  }, [t]);
+
+  const handleIndexChange = React.useCallback(
+    (index: number) => {
+      setTabIndex(index);
+      scrollToTop?.();
+    },
+    [scrollToTop],
+  );
+
+  const renderScene = React.useCallback(
+    ({ route }: { route: { key: string } }) => {
+      switch (route.key) {
+        case "about":
+          return (
+            <AboutTab
+              user={user}
+              onRefresh={onRefresh}
+              refreshing={refreshing}
+              onScroll={handleScroll}
+              scrollRef={scrollRef}
+            />
+          );
+        case "jobs":
+          return showJobsTab ? (
+            <JobsTab
+              user={user}
+              onRefresh={onRefresh}
+              refreshing={refreshing}
+              onScroll={handleScroll}
+              scrollRef={scrollRef}
+            />
+          ) : null;
+        case "career":
+          return (
+            <CareerTab
+              onRefresh={onRefresh}
+              userId={user?.id}
+              editable={currentUser?.id === user?.id}
+              refreshing={refreshing}
+              experiences={experiences}
+              educations={educations}
+              skills={skills}
+              userSkills={userSkills}
+              onScroll={handleScroll}
+              scrollRef={scrollRef}
+            />
+          );
+        case "gallery":
+          return (
+            <SnippetsTab
+              onRefresh={onRefresh}
+              refreshing={refreshing}
+              onScroll={handleScroll}
+              scrollRef={scrollRef}
+            />
+          );
+        default:
+          return null;
+      }
+    },
+    [
+      currentUser?.id,
+      educations,
+      experiences,
+      handleScroll,
+      onRefresh,
+      refreshing,
+      scrollRef,
+      showJobsTab,
+      skills,
+      user,
+      userSkills,
+    ],
+  );
 
   return (
-    <Tab.Navigator
-      screenOptions={{
-        tabBarScrollEnabled: false,
-        tabBarActiveTintColor: palette.foreground,
-        tabBarInactiveTintColor: palette.mutedForeground,
-        tabBarLabelStyle: {
-          fontSize: 13,
-          fontWeight: "600",
-          textTransform: "none",
-        },
-        tabBarIndicatorStyle: {
-          backgroundColor: hslToHex(palette.primary),
-          height: 2,
-          borderRadius: 2,
-        },
-        tabBarStyle: {
-          backgroundColor: "transparent",
-          elevation: 0,
-          shadowOpacity: 0,
-          borderBottomWidth: 1,
-          borderBottomColor: palette.border,
-        },
+    <TabView
+      navigationState={{
+        index: Math.min(tabIndex, routes.length - 1),
+        routes,
       }}
-      commonOptions={{
-        sceneStyle: {
-          flex: 1,
-        },
-      }}
-      screenListeners={{
-        state: () => scrollToTop?.(),
-        tabPress: () => scrollToTop?.(),
-      }}
-    >
-      {isRTL ? (
-        <>
-          <Tab.Screen
-            name="gallery"
-            options={{
-              tabBarLabel: t("menu.tabs.gallery.title"),
-            }}
-          >
-            {() => (
-              <SnippetsTab
-                onRefresh={onRefresh}
-                refreshing={refreshing}
-                onScroll={handleScroll}
-                scrollRef={scrollRef}
-              />
-            )}
-          </Tab.Screen>
-
-          <Tab.Screen
-            name="career"
-            options={{
-              tabBarLabel: t("menu.tabs.career.title"),
-            }}
-          >
-            {() => (
-              <CareerTab
-                onRefresh={onRefresh}
-                userId={user?.id}
-                editable={currentUser?.id === user?.id}
-                refreshing={refreshing}
-                experiences={experiences}
-                educations={educations}
-                skills={skills}
-                userSkills={userSkills}
-                onScroll={handleScroll}
-                scrollRef={scrollRef}
-              />
-            )}
-          </Tab.Screen>
-
-          {currentUser?.id !== user?.id && (
-            <Tab.Screen
-              name="jobs"
-              options={{
-                tabBarLabel: "Jobs",
-              }}
-            >
-              {() => (
-                <JobsTab
-                  user={user}
-                  onRefresh={onRefresh}
-                  refreshing={refreshing}
-                  onScroll={handleScroll}
-                  scrollRef={scrollRef}
-                />
-              )}
-            </Tab.Screen>
-          )}
-
-          <Tab.Screen
-            name="about"
-            options={{
-              tabBarLabel: t("menu.tabs.about.title"),
-            }}
-          >
-            {() => (
-              <AboutTab
-                user={user}
-                onRefresh={onRefresh}
-                refreshing={refreshing}
-                onScroll={handleScroll}
-                scrollRef={scrollRef}
-              />
-            )}
-          </Tab.Screen>
-        </>
-      ) : (
-        <>
-          <Tab.Screen
-            name="about"
-            options={{
-              tabBarLabel: t("menu.tabs.about.title"),
-            }}
-          >
-            {() => (
-              <AboutTab
-                user={user}
-                onRefresh={onRefresh}
-                refreshing={refreshing}
-                onScroll={handleScroll}
-                scrollRef={scrollRef}
-              />
-            )}
-          </Tab.Screen>
-
-          {currentUser?.id !== user?.id && (
-            <Tab.Screen
-              name="jobs"
-              options={{
-                tabBarLabel: "Jobs",
-              }}
-            >
-              {() => (
-                <JobsTab
-                  user={user}
-                  onRefresh={onRefresh}
-                  refreshing={refreshing}
-                  onScroll={handleScroll}
-                  scrollRef={scrollRef}
-                />
-              )}
-            </Tab.Screen>
-          )}
-
-          <Tab.Screen
-            name="career"
-            options={{
-              tabBarLabel: t("menu.tabs.career.title"),
-            }}
-          >
-            {() => (
-              <CareerTab
-                onRefresh={onRefresh}
-                userId={user?.id}
-                editable={currentUser?.id === user?.id}
-                refreshing={refreshing}
-                experiences={experiences}
-                educations={educations}
-                skills={skills}
-                userSkills={userSkills}
-                onScroll={handleScroll}
-                scrollRef={scrollRef}
-              />
-            )}
-          </Tab.Screen>
-
-          <Tab.Screen
-            name="gallery"
-            options={{
-              tabBarLabel: t("menu.tabs.gallery.title"),
-            }}
-          >
-            {() => (
-              <SnippetsTab
-                onRefresh={onRefresh}
-                refreshing={refreshing}
-                onScroll={handleScroll}
-                scrollRef={scrollRef}
-              />
-            )}
-          </Tab.Screen>
-        </>
+      renderScene={renderScene}
+      onIndexChange={handleIndexChange}
+      initialLayout={{ width: layout.width }}
+      renderTabBar={(props) => (
+        <TabBar
+          {...props}
+          scrollEnabled={false}
+          options={tabOptions}
+          activeColor={palette.foreground}
+          inactiveColor={palette.mutedForeground}
+          indicatorStyle={{
+            backgroundColor: hslToHex(palette.primary),
+            height: 2,
+            borderRadius: 2,
+          }}
+          style={{
+            backgroundColor: "transparent",
+            elevation: 0,
+            shadowOpacity: 0,
+            borderBottomWidth: 1,
+            borderBottomColor: palette.border,
+          }}
+          onTabPress={() => scrollToTop?.()}
+          pressColor="transparent"
+        />
       )}
-    </Tab.Navigator>
+    />
   );
 };

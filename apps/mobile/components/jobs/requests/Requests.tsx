@@ -1,10 +1,10 @@
 import React from "react";
-import { View } from "react-native";
+import { useWindowDimensions, View } from "react-native";
 import { cn } from "@softsurgery/lib";
 import { RequestsList } from "./RequestList";
 import { StableSafeAreaView } from "@softsurgery/mobile-components";
 import { ApplicationHeader } from "@softsurgery/mobile-components";
-import { createMaterialTopTabNavigator } from "expo-router/js-top-tabs";
+import { TabView, TabBar } from "react-native-tab-view";
 import { useColorPalette } from "@softsurgery/mobile-hooks";
 import { AppHeaderBack } from "@softsurgery/mobile-components";
 
@@ -15,7 +15,6 @@ interface RequestsProps {
   initialTab?: TabType;
   onTabChange?: (tab: TabType) => void;
 }
-const Tab = createMaterialTopTabNavigator();
 
 export const Requests = ({
   className,
@@ -23,6 +22,63 @@ export const Requests = ({
   onTabChange,
 }: RequestsProps) => {
   const { palette } = useColorPalette();
+  const layout = useWindowDimensions();
+  const [tabIndex, setTabIndex] = React.useState(
+    initialTab === "outgoing" ? 1 : 0,
+  );
+
+  const routes = React.useMemo(
+    () => [
+      { key: "incoming", title: "Incoming Candidates" },
+      { key: "outgoing", title: "Sent Applications" },
+    ],
+    [],
+  );
+
+  const tabOptions = React.useMemo(
+    () => ({
+      incoming: {
+        labelText: "Incoming Candidates",
+        labelStyle: {
+          fontSize: 13,
+          fontWeight: "700" as const,
+          textTransform: "none" as const,
+        },
+      },
+      outgoing: {
+        labelText: "Sent Applications",
+        labelStyle: {
+          fontSize: 13,
+          fontWeight: "700" as const,
+          textTransform: "none" as const,
+        },
+      },
+    }),
+    [],
+  );
+
+  const handleIndexChange = React.useCallback(
+    (index: number) => {
+      setTabIndex(index);
+      const key = routes[index]?.key as TabType | undefined;
+      if (key) onTabChange?.(key);
+    },
+    [onTabChange, routes],
+  );
+
+  const renderScene = React.useCallback(
+    ({ route }: { route: { key: string } }) => {
+      switch (route.key) {
+        case "incoming":
+          return <RequestsList className="mx-3 my-2" variant="incoming" />;
+        case "outgoing":
+          return <RequestsList className="mx-3 my-2" variant="outgoing" />;
+        default:
+          return null;
+      }
+    },
+    [],
+  );
 
   return (
     <StableSafeAreaView className={cn("flex-1 bg-card", className)}>
@@ -42,61 +98,34 @@ export const Requests = ({
       />
 
       <View className="flex-1 bg-background">
-        <Tab.Navigator
-          initialRouteName={initialTab}
-          screenOptions={{
-            tabBarScrollEnabled: false,
-            tabBarLabelStyle: {
-              fontSize: 13,
-              fontWeight: "700",
-              textTransform: "none",
-            },
-            tabBarActiveTintColor: palette?.primary,
-            tabBarInactiveTintColor: palette?.mutedForeground,
-            tabBarIndicatorStyle: {
-              backgroundColor: palette?.primary,
-              height: 3,
-              borderRadius: 3,
-            },
-            tabBarStyle: {
-              backgroundColor: "transparent",
-              elevation: 0,
-              shadowOpacity: 0,
-              borderBottomWidth: 1,
-              borderBottomColor: palette?.border,
-            },
-          }}
-          commonOptions={{
-            sceneStyle: {
-              backgroundColor: "transparent",
-              flex: 1,
-            },
-          }}
-        >
-          <Tab.Screen
-            name="incoming"
-            options={{
-              tabBarLabel: "Incoming Candidates",
-            }}
-            listeners={{
-              tabPress: () => onTabChange?.("incoming"),
-            }}
-          >
-            {() => <RequestsList className="mx-3 my-2" variant="incoming" />}
-          </Tab.Screen>
-
-          <Tab.Screen
-            name="outgoing"
-            options={{
-              tabBarLabel: "Sent Applications",
-            }}
-            listeners={{
-              tabPress: () => onTabChange?.("outgoing"),
-            }}
-          >
-            {() => <RequestsList className="mx-3 my-2" variant="outgoing" />}
-          </Tab.Screen>
-        </Tab.Navigator>
+        <TabView
+          navigationState={{ index: tabIndex, routes }}
+          renderScene={renderScene}
+          onIndexChange={handleIndexChange}
+          initialLayout={{ width: layout.width }}
+          renderTabBar={(props) => (
+            <TabBar
+              {...props}
+              scrollEnabled={false}
+              options={tabOptions}
+              activeColor={palette?.primary}
+              inactiveColor={palette?.mutedForeground}
+              indicatorStyle={{
+                backgroundColor: palette?.primary,
+                height: 3,
+                borderRadius: 3,
+              }}
+              style={{
+                backgroundColor: "transparent",
+                elevation: 0,
+                shadowOpacity: 0,
+                borderBottomWidth: 1,
+                borderBottomColor: palette?.border,
+              }}
+              pressColor="transparent"
+            />
+          )}
+        />
       </View>
     </StableSafeAreaView>
   );

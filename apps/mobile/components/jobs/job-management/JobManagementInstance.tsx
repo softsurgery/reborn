@@ -1,15 +1,16 @@
+import React from "react";
 import { ApplicationHeader } from "@softsurgery/mobile-components";
 import { Loader } from "@softsurgery/mobile-components";
 import { StableSafeAreaView } from "@softsurgery/mobile-components";
 import { useJob } from "@/hooks/content/job/useJob";
 import { cn } from "@softsurgery/lib";
-import { createMaterialTopTabNavigator } from "expo-router/js-top-tabs";
-import { View } from "react-native";
+import { TabView, TabBar } from "react-native-tab-view";
+import { useWindowDimensions, View } from "react-native";
 import { JobStatistics } from "./JobStatistics";
 import { JobActions } from "./JobActions";
 import { JobLifecyclePortal } from "./JobLifecyclePortal";
 import { JobWorkPortal } from "./JobWorkPortal";
-import { useColorPalette } from "@softsurgery/mobile-hooks";
+import { hslToHex, useColorPalette } from "@softsurgery/mobile-hooks";
 import { AppHeaderBack } from "@softsurgery/mobile-components";
 import { RequestsList } from "@/components/jobs/requests/RequestList";
 import { useTranslation } from "i18n";
@@ -21,14 +22,14 @@ interface JobManagementInstanceProps {
   className?: string;
 }
 
-const Tab = createMaterialTopTabNavigator();
-
 export const JobManagementInstance = ({
   id,
   className,
 }: JobManagementInstanceProps) => {
   const { palette } = useColorPalette();
   const { t } = useTranslation("jobs");
+  const layout = useWindowDimensions();
+  const [tabIndex, setTabIndex] = React.useState(0);
   const { currentUser, isCurrentUserPending } = useCurrentUser();
   const { job, isJobPending } = useJob({
     id,
@@ -41,6 +42,59 @@ export const JobManagementInstance = ({
     workerId: job?.workerId,
   });
   const isOwner = role === "client";
+
+  const routes = React.useMemo(
+    () => [
+      { key: "progress", title: t("management.tabs.progress") },
+      ...(isOwner
+        ? [
+            { key: "career", title: t("management.tabs.statistics") },
+            { key: "requests", title: t("management.tabs.requests") },
+            { key: "gallery", title: t("management.tabs.actions") },
+          ]
+        : []),
+    ],
+    [isOwner, t],
+  );
+
+  const tabOptions = React.useMemo(() => {
+    const labelStyle = {
+      fontSize: 12,
+      fontWeight: "600" as const,
+      textTransform: "none" as const,
+    };
+    return {
+      progress: { labelText: t("management.tabs.progress"), labelStyle },
+      career: { labelText: t("management.tabs.statistics"), labelStyle },
+      requests: { labelText: t("management.tabs.requests"), labelStyle },
+      gallery: { labelText: t("management.tabs.actions"), labelStyle },
+    };
+  }, [t]);
+
+  const renderScene = React.useCallback(
+    ({ route }: { route: { key: string } }) => {
+      switch (route.key) {
+        case "progress":
+          return <JobLifecyclePortal id={id} />;
+        case "career":
+          return isOwner ? <JobStatistics jobId={id} /> : null;
+        case "requests":
+          return isOwner ? (
+            <RequestsList
+              variant="incoming"
+              jobId={id}
+              className="pt-2 mx-4"
+              embedded
+            />
+          ) : null;
+        case "gallery":
+          return isOwner ? <JobActions id={id} className="p-2" /> : null;
+        default:
+          return null;
+      }
+    },
+    [id, isOwner],
+  );
 
   if (isJobPending || isCurrentUserPending)
     return <Loader className="flex-1 justify-center items-center" />;
@@ -80,69 +134,27 @@ export const JobManagementInstance = ({
         ]}
       />
       <View className="flex-1 bg-background">
-        <Tab.Navigator
-          screenOptions={{
-            tabBarScrollEnabled: isOwner,
-            tabBarLabelStyle: {
-              fontSize: 12,
-              fontWeight: "600",
-              textTransform: "none",
-            },
-            tabBarIndicatorStyle: { backgroundColor: palette.primary },
-            tabBarStyle: { backgroundColor: "transparent" },
+        <TabView
+          navigationState={{
+            index: Math.min(tabIndex, routes.length - 1),
+            routes,
           }}
-          commonOptions={{
-            sceneStyle: {
-              flex: 1,
-            },
-          }}
-        >
-          <Tab.Screen
-            name="progress"
-            options={{
-              tabBarLabel: t("management.tabs.progress"),
-            }}
-          >
-            {() => <JobLifecyclePortal id={id} />}
-          </Tab.Screen>
-          {isOwner ? (
-            <Tab.Screen
-              name="career"
-              options={{
-                tabBarLabel: t("management.tabs.statistics"),
-              }}
-            >
-              {() => <JobStatistics jobId={id} />}
-            </Tab.Screen>
-          ) : null}
-          {isOwner ? (
-            <Tab.Screen
-              name="requests"
-              options={{
-                tabBarLabel: t("management.tabs.requests"),
-              }}
-            >
-              {() => (
-                <RequestsList
-                  variant="incoming"
-                  jobId={id}
-                  className="pt-2 mx-4"
-                  embedded
-                />
-              )}
-            </Tab.Screen>
-          ) : null}
-          {isOwner ? (
-            <Tab.Screen
-              name="gallery"
-              options={{
-                tabBarLabel: t("management.tabs.actions"),
-              }}
-            >
-              {() => <JobActions id={id} className="p-2" />}
-            </Tab.Screen>
-          ) : null}
-        </Tab.Navigator>
+          renderScene={renderScene}
+          onIndexChange={setTabIndex}
+          initialLayout={{ width: layout.width }}
+          renderTabBar={(props) => (
+            <TabBar
+              {...props}
+              scrollEnabled={isOwner}
+              options={tabOptions}
+              activeColor={hslToHex(palette.foreground)}
+              inactiveColor={hslToHex(palette.mutedForeground)}
+              indicatorStyle={{ backgroundColor: palette.primary }}
+              style={{ backgroundColor: "transparent" }}
+              pressColor="transparent"
+            />
+          )}
+        />
       </View>
     </StableSafeAreaView>
   );
