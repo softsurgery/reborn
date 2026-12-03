@@ -12,6 +12,7 @@ import { TransactionalAdapterTypeOrm } from '@nestjs-cls/transactional-adapter-t
 import { DataSource } from 'typeorm';
 import { JwtModule } from '@nestjs/jwt';
 import { ScheduleModule } from '@nestjs/schedule';
+import { ThrottlerModule } from '@nestjs/throttler';
 import { MailerModule } from '@nestjs-modules/mailer';
 import { resolveMX } from '@softsurgery/nsa-mail/utils/mx-resolve.util';
 import { MailModule } from '@softsurgery/nsa-mail/mail.module';
@@ -22,6 +23,12 @@ import { StorageModule } from '@softsurgery/nsa-storage/storage.module';
 
 @Module({
   imports: [
+    ThrottlerModule.forRoot([
+      {
+        ttl: 60000,
+        limit: 100,
+      },
+    ]),
     ConfigModule.forRoot({
       load: config,
       isGlobal: true,
