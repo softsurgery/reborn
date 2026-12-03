@@ -1,5 +1,5 @@
 {
-  "name": "@reborn/i18n",
+  "name": "i18n",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -19,14 +19,12 @@
   "scripts": {
     "build": "tsc",
     "check-types": "tsc --noEmit",
-    "dev": "tsc --watch"
-  },
-  "devDependencies": {
-    "typescript": "^5.5.3"
+    "dev": "tsc --watch",
+    "clean": "rm -rf node_modules .next dist build .turbo"
   },
   "dependencies": {
-    "expo-localization": "~57.0.2",
-    "i18next": "^26.4.2",
-    "react-i18next": "^17.0.15"
+    "expo-localization": "~58.0.5",
+    "i18next": "^25.6.0",
+    "react-i18next": "^16.2.3"
   }
 }

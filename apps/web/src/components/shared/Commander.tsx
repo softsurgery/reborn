@@ -9,15 +9,17 @@ import {
 } from "lucide-react";
 
 import {
-  CommandDialog,
   CommandEmpty,
   CommandGroup,
   CommandInput,
   CommandItem,
   CommandList,
+} from "@softsurgery/ui";
+import {
+  CommandDialog,
   CommandSeparator,
   CommandShortcut,
-} from "@reborn/ui";
+} from "@softsurgery/ui/components/command";
 
 export function Commander() {
   const [open, setOpen] = React.useState(false);

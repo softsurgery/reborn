@@ -1,6 +1,6 @@
 import { Paginated, QueryParams } from "@/types";
 import axios from "./axios";
-import { ResponseNotificationDto } from "@/types/notifications";
+import { ResponseNotificationDto } from "@/types";
 
 const findPaginated = async ({
   page = "1",

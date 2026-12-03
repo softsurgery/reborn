@@ -1,21 +1,16 @@
-import { cn } from "@reborn/lib";
-import { SidebarTrigger } from "@reborn/ui";
+import { cn } from "@softsurgery/lib";
+import { SidebarTrigger } from "@softsurgery/ui";
 import { ModeToggle } from "../shared/ModeToggle";
-import { LanguageSwitcher } from "../shared/LanguageSwitcher";
+import { BreadcrumbCommon, LanguageSwitcher } from "@softsurgery/components";
 import { Commander } from "../shared/Commander";
 import { UserNav } from "./UserNav";
-import { BreadcrumbCommon } from "@reborn/components";
-import { useBreadcrumb } from "@reborn/contexts";
 
 interface HeaderProps {
   className?: string;
   n?: number;
 }
 
-export const Header = ({ className, n }: HeaderProps) => {
-  const { routes, n: contextN } = useBreadcrumb();
-  const effectiveN = n !== undefined ? n : (contextN !== undefined ? contextN : 2);
-
+export const Header = ({ className }: HeaderProps) => {
   return (
     <header
       className={cn(
@@ -25,7 +20,7 @@ export const Header = ({ className, n }: HeaderProps) => {
     >
       <SidebarTrigger />
       <Commander />
-      <BreadcrumbCommon hierarchy={routes} n={effectiveN} />
+      <BreadcrumbCommon />
 
       <div className="flex justify-center items-center gap-4 ml-auto">
         <LanguageSwitcher />

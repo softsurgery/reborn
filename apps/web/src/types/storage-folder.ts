@@ -1,4 +1,4 @@
-import { DatabaseEntity } from "./utils/database-entity";
+import { DatabaseEntity } from "api-client";
 
 export interface StorageFolder extends DatabaseEntity {
   id: number;

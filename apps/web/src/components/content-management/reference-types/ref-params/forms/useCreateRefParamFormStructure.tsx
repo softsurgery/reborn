@@ -8,11 +8,10 @@ import {
   SelectOption,
   TextareaFieldProps,
   TextFieldProps,
-} from "@reborn/form-builder";
-import { JSONValue } from "@reborn/components";
+} from "@softsurgery/form-builder";
+import { JSONExtras, JSONValue } from "@softsurgery/components";
 import { ReferenceTypesStore } from "@/hooks/stores/useReferenceTypesStore";
 import React from "react";
-import { RefParamExtras } from "../../../../shared/JSONExtras";
 
 interface RefParamCreateFormStructureProps {
   referenceTypesStore?: ReferenceTypesStore;
@@ -57,7 +56,6 @@ export const useCreateRefParamFormStructure = ({
           [],
         );
       },
-      rows: 7,
     },
   };
 
@@ -71,9 +69,15 @@ export const useCreateRefParamFormStructure = ({
     error: referenceTypesStore?.refParamCreateDtoErrors?.refTypeId?.[0],
     props: {
       options: refTypesOptions,
-      value: referenceTypesStore?.refParamCreateDto.refTypeId,
+      value:
+        referenceTypesStore?.refParamCreateDto.refTypeId !== undefined
+          ? String(referenceTypesStore.refParamCreateDto.refTypeId)
+          : undefined,
       onValueChange: (value) => {
-        referenceTypesStore?.setNested("refParamCreateDto.refTypeId", value);
+        referenceTypesStore?.setNested(
+          "refParamCreateDto.refTypeId",
+          value ? Number(value) : undefined,
+        );
         referenceTypesStore?.setNested("refParamCreateDtoErrors.refTypeId", []);
       },
     },
@@ -87,7 +91,7 @@ export const useCreateRefParamFormStructure = ({
     error: referenceTypesStore?.refParamCreateDtoErrors?.extras?.[0],
     props: {
       children: (
-        <RefParamExtras
+        <JSONExtras
           value={referenceTypesStore?.refParamCreateDto.extras as JSONValue}
           onChange={(value) => {
             referenceTypesStore?.setNested("refParamCreateDto.extras", value);

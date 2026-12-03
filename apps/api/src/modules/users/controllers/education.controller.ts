@@ -12,10 +12,10 @@ import {
   UseInterceptors,
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
-import { LogInterceptor } from 'src/shared/logger/decorators/logger.interceptor';
+import { LogInterceptor } from '@softsurgery/nsa-logger/decorators/logger.interceptor';
 import { EducationService } from '../services/education.service';
-import { toDto, toDtoArray } from 'src/shared/database/utils/dtos';
-import { LogEvent } from 'src/shared/logger/decorators/log-event.decorator';
+import { toDto, toDtoArray } from '@softsurgery/nsa-database';
+import { LogEvent } from '@softsurgery/nsa-logger/decorators/log-event.decorator';
 import { EventType } from 'src/app/enums/event-type.enum';
 import { AdvancedRequest } from 'src/types';
 import { ResponseEducationDto } from '../dtos/education/response-education.dto';

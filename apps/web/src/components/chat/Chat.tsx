@@ -1,16 +1,16 @@
 import React from "react";
 import { format } from "date-fns";
-import { cn } from "@reborn/lib";
+import { cn } from "@softsurgery/lib";
 import { StablePressable } from "../shared/StablePressable";
 import { UserEntry } from "./UserEntry";
-import { Separator } from "@reborn/ui";
+import { Separator } from "@softsurgery/ui";
 import { ApplicationHeader } from "../shared/AppHeader";
 import { api } from "@/api";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { ResponseConversationDto } from "@/types";
 import { User, Bell } from "lucide-react";
 import { useUserStore } from "@/hooks/stores/useUserStore";
-import { Spinner } from "../shared/Spinner";
+import { Spinner } from "@softsurgery/components";
 
 interface ChatProps {
   className?: string;

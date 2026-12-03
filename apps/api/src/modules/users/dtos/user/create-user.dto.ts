@@ -7,8 +7,8 @@ import {
   IsString,
   Length,
 } from 'class-validator';
-import { CreateAbstractUserDto } from 'src/shared/abstract-user-management/dtos/abstract-user/create-abstract-user.dto';
-import { Gender } from 'src/shared/abstract-user-management/enums/gender.enum';
+import { CreateAbstractUserDto } from '@softsurgery/nsa-um/dtos/abstract-user/create-abstract-user.dto';
+import { Gender } from '@softsurgery/nsa-um/enums/gender.enum';
 
 export class CreateUserDto extends CreateAbstractUserDto {
   @ApiProperty({ type: String })

@@ -1,5 +1,5 @@
-import { ResponseUserDto } from "./user-management";
-import { DatabaseEntity } from "./utils/database-entity";
+import { ResponseUserDto } from "api-client";
+import { DatabaseEntity } from "api-client";
 
 export interface ResponseConversationDto extends DatabaseEntity {
   id: number;

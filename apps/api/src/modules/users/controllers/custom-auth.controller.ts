@@ -6,13 +6,13 @@ import {
   UseInterceptors,
 } from '@nestjs/common';
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
-import { LogEvent } from 'src/shared/logger/decorators/log-event.decorator';
+import { LogEvent } from '@softsurgery/nsa-logger/decorators/log-event.decorator';
 import { EventType } from 'src/app/enums/event-type.enum';
 import { AdvancedRequest } from 'src/types';
-import { LogInterceptor } from 'src/shared/logger/decorators/logger.interceptor';
-import { NotificationInterceptor } from 'src/shared/notifications/decorators/notification.interceptor';
-import { identifyUser } from 'src/shared/abstract-user-management/utils/identify-user';
-import { Public } from 'src/shared/auth/utils/public-strategy';
+import { LogInterceptor } from '@softsurgery/nsa-logger/decorators/logger.interceptor';
+import { NotificationInterceptor } from '@softsurgery/nsa-notifications/decorators/notification.interceptor';
+import { identifyUser } from '@softsurgery/nsa-um/utils/identify-user';
+import { Public } from '@softsurgery/nsa-auth/utils/public-strategy';
 import { RequestClientSpecializedSignUpDto } from '../dtos/custom-auth/request-client-specialized-signup.dto';
 import { CustomAuthService } from '../services/custom-auth.service';
 

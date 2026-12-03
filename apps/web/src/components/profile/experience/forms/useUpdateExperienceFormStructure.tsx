@@ -5,9 +5,9 @@ import {
   FormStructure,
   TextFieldProps,
   TextareaFieldProps,
-} from "@reborn/form-builder";
+} from "@softsurgery/form-builder";
 import { ExperienceStore } from "@/hooks/stores/useExperienceStore";
-import { useTranslation } from "@reborn/i18n";
+import { useTranslation } from "i18n";
 
 interface useUpdateExperienceFormStructureProps {
   experienceStore: ExperienceStore;
@@ -123,7 +123,6 @@ export const useUpdateExperienceFormStructure = ({
         experienceStore.setNested("updateDto.description", value);
         experienceStore.setNested("updateDtoErrors.description", []);
       },
-      rows: 5,
     },
   };
 

@@ -1,14 +1,14 @@
-import { DataTableCell } from "@reborn/datatable-builder";
-import { DataTableColumnHeader } from "@reborn/datatable-builder";
+import { DataTableCell } from "@softsurgery/datatable-builder";
+import { DataTableColumnHeader } from "@softsurgery/datatable-builder";
 import {
   DataTableCellVariant,
   DataTableConfig,
-} from "@reborn/datatable-builder";
-import { Trans } from "@reborn/components";
-import { ResponseNotificationDto } from "@/types/notifications";
+} from "@softsurgery/datatable-builder";
+import { Trans } from "@softsurgery/components";
+import { ResponseNotificationDto } from "@/types";
 import { ColumnDef } from "@tanstack/react-table";
 import Link from "next/link";
-import { useTranslation } from "@reborn/i18n";
+import { useTranslation } from "i18n";
 
 export const useNotificationColumns = (
   context: DataTableConfig<ResponseNotificationDto>

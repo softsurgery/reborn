@@ -3,7 +3,7 @@ import type { DatabaseEntity } from "./utils/database-entity";
 
 export enum NotificationType {
   TEST = "TEST",
-  NEW_SIGIN = "NEW_SIGIN",
+  NEW_SIGNIN = "NEW_SIGNIN",
   NEW_MESSAGE = "NEW_MESSAGE",
 }
 
@@ -12,6 +12,7 @@ export interface ResponseNotificationDto extends DatabaseEntity {
   type: NotificationType;
   userId?: string;
   user: ResponseUserDto;
+  readAt?: string | null;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   payload?: any;
 }

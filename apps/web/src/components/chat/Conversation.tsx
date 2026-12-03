@@ -8,7 +8,7 @@ import { useCurrentUser } from "@/hooks/content/User/useCurrentUser";
 import { api } from "@/api";
 import { useQuery } from "@tanstack/react-query";
 import { ResponseConversationDto, ResponseMessageDto, Upload } from "@/types";
-import { Spinner } from "../shared/Spinner";
+import { Spinner } from "@softsurgery/components";
 
 interface ConversationProps {
   id: number;

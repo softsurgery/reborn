@@ -5,8 +5,8 @@ import {
   FormStructure,
   TextFieldProps,
   TextareaFieldProps,
-} from "@reborn/form-builder";
-import { useTranslation } from "@reborn/i18n";
+} from "@softsurgery/form-builder";
+import { useTranslation } from "i18n";
 import { EducationStore } from "../../../../hooks/stores/useEducationStore";
 
 interface useUpdateEducationFormStructureProps {
@@ -123,7 +123,6 @@ export const useUpdateEducationFormStructure = ({
         educationStore.setNested("updateDto.description", value);
         educationStore.setNested("updateDtoErrors.description", []);
       },
-      rows: 5,
     },
   };
 

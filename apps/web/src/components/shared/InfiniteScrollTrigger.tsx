@@ -1,6 +1,6 @@
 import React from "react";
-import { useTranslation } from "@reborn/i18n";
-import { cn } from "@reborn/lib";
+import { useTranslation } from "i18n";
+import { cn } from "@softsurgery/lib";
 
 const getScrollParent = (node: HTMLElement | null): HTMLElement | null => {
   if (!node) return null;

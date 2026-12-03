@@ -1,5 +1,5 @@
 import { setDeepValue } from "@/lib/object.util";
-import { ResponseBugDto } from "@/types/system-reports";
+import { ResponseBugDto } from "@/types";
 import { create } from "zustand";
 
 interface BugData {

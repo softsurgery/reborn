@@ -1,6 +1,6 @@
 import { Request as ExpressRequest } from 'express';
 import { Socket } from 'socket.io';
-import { BatchNotificationInfo } from './shared/notifications/decorators/notify.decorator';
+import { BatchNotificationInfo } from '@softsurgery/nsa-notifications/decorators/notify.decorator';
 
 export interface AdvancedRequest extends ExpressRequest {
   user?: {

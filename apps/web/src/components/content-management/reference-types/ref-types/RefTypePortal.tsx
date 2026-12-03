@@ -1,20 +1,20 @@
 import React from "react";
 import { api } from "@/api";
-import { useDebounce } from "@reborn/hooks/utils";
+import { useDebounce } from "@softsurgery/lib";
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { useBreadcrumb } from "@reborn/contexts";
+import { useBreadcrumb } from "@softsurgery/contexts";
 import { toast } from "sonner";
-import { cn } from "@reborn/lib";
-import { useIntro } from "@reborn/contexts";
-import { DataTable } from "@reborn/datatable-builder";
-import { useTranslation } from "@reborn/i18n";
+import { cn } from "@softsurgery/lib";
+import { useIntro } from "@softsurgery/contexts";
+import { DataTable } from "@softsurgery/datatable-builder";
+import { useTranslation } from "i18n";
 import {
   CreateRefTypeDto,
   ResponseRefTypeDto,
   ServerErrorResponse,
   UpdateRefTypeDto,
 } from "@/types";
-import { DataTableConfig } from "@reborn/datatable-builder";
+import { DataTableConfig } from "@softsurgery/datatable-builder";
 import { useReferenceTypesStore } from "@/hooks/stores/useReferenceTypesStore";
 import { useRefTypeColumns } from "./useRefTypeColumns";
 import { useRefTypeCreateSheet } from "./modals/RefTypeCreateSheet";
@@ -151,7 +151,10 @@ export const RefTypePortal = ({ className }: RefTypePortalProps) => {
 
   const handleUpdateSubmit = () => {
     const data = referenceTypesStore.refTypeUpdateDto;
-    updateRefType({ id: referenceTypesStore.refType?.id, refType: data });
+    updateRefType({
+      id: referenceTypesStore.refType?.id?.toString(),
+      refType: data,
+    });
   };
 
   const {
@@ -180,7 +183,8 @@ export const RefTypePortal = ({ className }: RefTypePortalProps) => {
     closeDeleteRefTypeDialog,
   } = useRefTypeDeleteDialog({
     representation: referenceTypesStore.refType?.label,
-    deleteRefType: () => deleteRefType(referenceTypesStore.refType?.id),
+    deleteRefType: () =>
+      deleteRefType(referenceTypesStore.refType?.id?.toString()),
     isDeletionPending,
     resetRefType: () => referenceTypesStore.reset(),
   });

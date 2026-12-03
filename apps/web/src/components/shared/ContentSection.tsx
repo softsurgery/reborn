@@ -1,11 +1,12 @@
-import { cn } from "@reborn/lib";
-import { Separator } from "@reborn/ui";
+import type React from "react";
+import { cn } from "@softsurgery/lib";
+import { Separator } from "@softsurgery/ui";
 
 interface ContentSectionProps {
   className?: string;
   title: string;
   desc: string;
-  children: JSX.Element;
+  children: React.JSX.Element;
 }
 
 export default function ContentSection({

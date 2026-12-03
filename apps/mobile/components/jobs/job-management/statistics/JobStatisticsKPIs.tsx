@@ -5,9 +5,9 @@ import {
   MousePointerClick,
   CheckCircle2,
 } from "lucide-react-native";
-import { useColorPalette } from "@reborn/mobile-components";
-import { cn } from "@reborn/lib";
-import { useTranslation } from "@reborn/i18n";
+import { useColorPalette } from "@softsurgery/mobile-hooks";
+import { cn } from "@softsurgery/lib";
+import { useTranslation } from "i18n";
 
 interface JobStatisticsKPIsProps {
   className?: string;

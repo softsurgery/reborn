@@ -1,16 +1,16 @@
+import { mergeWhereConditions } from 'src/utils/database-query.utils';
 import { Injectable, BadRequestException } from '@nestjs/common';
 import { Transactional } from '@nestjs-cls/transactional';
 import { FundTransactionRepository } from '../repositories/fund-transaction.repository';
 import { FundTransactionEntity } from '../entities/fund-transaction.entity';
 import { TransactionType } from '../enums/transaction-type.enum';
 import { UserRepository } from 'src/modules/users/repositories/user.repository';
-import { IQueryObject } from 'src/shared/database/interfaces/database-query-options.interface';
+import { IQueryObject } from '@softsurgery/nsa-database';
 import {
-  QueryBuilder,
-  mergeWhereConditions,
-} from 'src/shared/database/utils/database-query-builder';
-import { PageDto } from 'src/shared/database/dtos/database.page.dto';
-import { PageMetaDto } from 'src/shared/database/dtos/database.page-meta.dto';
+  QueryBuilder
+} from '@softsurgery/nsa-database';
+import { PageDto } from '@softsurgery/nsa-database';
+import { PageMetaDto } from '@softsurgery/nsa-database';
 import { FindManyOptions } from 'typeorm';
 import { BalanceResponseDto } from '../dtos/balance-response.dto';
 

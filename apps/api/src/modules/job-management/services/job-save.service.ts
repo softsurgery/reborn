@@ -1,19 +1,19 @@
+import { mergeWhereConditions } from 'src/utils/database-query.utils';
 import { Transactional } from '@nestjs-cls/transactional';
 import { Injectable } from '@nestjs/common';
 import { FindManyOptions } from 'typeorm';
-import { IQueryObject } from 'src/shared/database/interfaces/database-query-options.interface';
+import { IQueryObject } from '@softsurgery/nsa-database';
 import {
-  QueryBuilder,
-  mergeWhereConditions,
-} from 'src/shared/database/utils/database-query-builder';
-import { PageDto } from 'src/shared/database/dtos/database.page.dto';
-import { PageMetaDto } from 'src/shared/database/dtos/database.page-meta.dto';
+  QueryBuilder
+} from '@softsurgery/nsa-database';
+import { PageDto } from '@softsurgery/nsa-database';
+import { PageMetaDto } from '@softsurgery/nsa-database';
 import { JobSaveEntity } from '../entities/job-save.entity';
 import { JobSaveRepository } from '../repositories/job-save.repository';
 import { JobSaveNotFoundException } from '../errors/job-save/job-save.notfound.error';
 import { CreateJobSaveDto } from '../dtos/job-save/create-job-save.dto';
-import { UserNotFoundException } from 'src/shared/abstract-user-management/errors/user/user.notfound.error';
-import { AbstractCrudService } from 'src/shared/database/services/abstract-crud.service';
+import { UserNotFoundException } from '@softsurgery/nsa-um/errors/user/user.notfound.error';
+import { AbstractCrudService } from '@softsurgery/nsa-database';
 
 @Injectable()
 export class JobSaveService extends AbstractCrudService<JobSaveEntity> {
@@ -29,11 +29,9 @@ export class JobSaveService extends AbstractCrudService<JobSaveEntity> {
       throw new UserNotFoundException();
     }
 
-    const searchFields = this.jobSaveRepository.getSearchFields();
     const queryBuilder = new QueryBuilder(
       this.jobSaveRepository.getMetadata(),
       {},
-      searchFields.length ? searchFields : undefined,
     );
 
     const queryOptions = queryBuilder.build(query);

@@ -3,8 +3,8 @@ import _axios, {
   type AxiosInstance,
   type InternalAxiosRequestConfig,
 } from "axios";
-import { delay } from "@reborn/lib";
-import { useAuthPersistStore } from "@reborn/hooks/stores";
+import { delay } from "@softsurgery/lib";
+import { useAuthPersistStore } from "@softsurgery/hooks/stores";
 
 export interface CreateAxiosConfig {
   baseURL: string;

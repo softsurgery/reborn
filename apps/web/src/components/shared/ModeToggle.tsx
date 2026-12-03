@@ -1,5 +1,5 @@
 import { useTheme } from "next-themes";
-import { ThemeSwitcher } from "./ThemeSwitcher";
+import { ThemeSwitcher } from "@softsurgery/components";
 
 export function ModeToggle() {
   const { setTheme, theme } = useTheme();

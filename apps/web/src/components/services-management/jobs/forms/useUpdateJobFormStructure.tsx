@@ -11,7 +11,7 @@ import {
   TextareaFieldProps,
   TextFieldProps,
   SwitchFieldProps,
-} from "@reborn/form-builder";
+} from "@softsurgery/form-builder";
 import { JobStore } from "@/hooks/stores/useJobStore";
 import { useUploadMutation } from "@/hooks/useUploadMutation";
 import {
@@ -22,7 +22,7 @@ import {
   ResponseRefParamDto,
 } from "@/types";
 import React from "react";
-import { useTranslation } from "@reborn/i18n";
+import { useTranslation } from "i18n";
 
 interface JobUpdateFormStructureProps {
   jobStore: JobStore;
@@ -92,7 +92,6 @@ export const useUpdateJobFormStructure = ({
     error: t(jobStore.updateDtoErrors?.description?.[0]),
     props: {
       value: jobStore.updateDto.description,
-      rows: 8,
       onChange: (value) => {
         jobStore.setNested("updateDto.description", value);
         jobStore.setNested("updateDtoErrors.description", []);
@@ -189,13 +188,11 @@ export const useUpdateJobFormStructure = ({
     error: t(jobStore.updateDtoErrors?.tags?.[0]),
     props: {
       options: jobTags,
-      value: jobTags.filter((option: SelectOption) =>
-        jobStore.updateDto?.tagIds?.includes(Number(option.value)),
-      ),
-      onChange: (value) => {
+      value: jobStore.updateDto?.tagIds?.map((id) => String(id)) || [],
+      onValueChange: (value) => {
         jobStore.setNested(
           "updateDto.tagIds",
-          value.map((v) => Number(v.value)),
+          value.map((v) => Number(v)),
         );
         jobStore.setNested("updateDtoErrors.tagIds", []);
       },

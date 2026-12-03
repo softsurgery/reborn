@@ -1,6 +1,6 @@
 import React, { useMemo } from "react";
 import { useServerImages } from "@/hooks/content/useServerImages";
-import { cn } from "@reborn/lib";
+import { cn } from "@softsurgery/lib";
 
 interface UseServerImageProps {
   id?: number | undefined;
@@ -15,7 +15,7 @@ interface UseServerImageProps {
 interface UseServerImageReturn {
   upload: string | null;
   isPending: boolean;
-  jsx: JSX.Element;
+  jsx: React.JSX.Element;
 }
 
 export const useServerImage = ({
@@ -42,7 +42,7 @@ export const useServerImage = ({
     [uploads],
   );
   const jsx = useMemo(
-    () => (jsxArray[0] ? (jsxArray[0] as JSX.Element) : <></>),
+    () => (jsxArray[0] ? (jsxArray[0] as React.JSX.Element) : <></>),
     [jsxArray],
   );
 

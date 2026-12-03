@@ -11,12 +11,12 @@ import {
   SwitchFieldProps,
   TextareaFieldProps,
   TextFieldProps,
-} from "@reborn/form-builder";
+} from "@softsurgery/form-builder";
 import { UserStore } from "@/hooks/stores/useUserStore";
 import { useUploadMutation } from "@/hooks/useUploadMutation";
 import { identifyUserAvatar } from "@/lib/user.utils";
 import { Gender } from "@/types";
-import { useTranslation } from "@reborn/i18n";
+import { useTranslation } from "i18n";
 
 interface useCreateUserFormStructureProps {
   userStore: UserStore;
@@ -321,7 +321,6 @@ export const useCreateUserFormStructure = ({
         userStore.setNested("createDto.bio", value);
         userStore.setNested("createDtoErrors.bio", []);
       },
-      rows: 5,
     },
   };
 

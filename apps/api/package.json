@@ -36,7 +36,9 @@
     "test:watch": "jest --watch",
     "test:cov": "jest --coverage",
     "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
-    "test:e2e": "jest --config ./test/jest-e2e.json"
+    "test:e2e": "jest --config ./test/jest-e2e.json",
+    "check-types": "tsc --noEmit",
+    "clean": "rm -rf node_modules .next dist build .turbo"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1145.0",
@@ -67,6 +69,22 @@
     "nestjs-command": "^3.1.5",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.1",
+    "@softsurgery/nsa-um": "workspace:*",
+    "@softsurgery/nsa-auth": "workspace:*",
+    "@softsurgery/nsa-chat": "workspace:*",
+    "@softsurgery/nsa-configurations": "workspace:*",
+    "@softsurgery/nsa-content": "workspace:*",
+    "@softsurgery/nsa-database": "workspace:*",
+    "@softsurgery/nsa-helpers": "workspace:*",
+    "@softsurgery/nsa-logger": "workspace:*",
+    "@softsurgery/nsa-mail": "workspace:*",
+    "@softsurgery/nsa-notifications": "workspace:*",
+    "@softsurgery/nsa-reference-types": "workspace:*",
+    "@softsurgery/nsa-sentry": "workspace:*",
+    "@softsurgery/nsa-sessions": "workspace:*",
+    "@softsurgery/nsa-storage": "workspace:*",
+    "@softsurgery/nsa-templates": "workspace:*",
+    "@softsurgery/nsa-workflows": "workspace:*",
     "socket.io": "^4.8.1",
     "typeorm": "^0.3.20",
     "xstate": "^5.31.0"

@@ -5,9 +5,9 @@ import {
   CardHeader,
   CardTitle,
   CardDescription,
-  CardAction,
   CardContent,
-} from "@reborn/ui";
+} from "@softsurgery/ui";
+import { CardAction } from "@softsurgery/ui/components/card";
 import { AbstractGoogleMap } from "@/components/shared/maps/AbstractGoogleMap";
 import { ResponseJobDto } from "@/types";
 

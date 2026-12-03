@@ -1,7 +1,7 @@
-import { ResponseRefParamDto } from "./reference-types";
-import { Upload } from "./upload";
-import { ResponseUserDto } from "./user-management";
-import { DatabaseEntity } from "./utils/database-entity";
+import { ResponseRefParamDto } from "api-client";
+import { Upload } from "api-client";
+import { ResponseUserDto } from "api-client";
+import { DatabaseEntity } from "api-client";
 
 export interface ResponseJobDto extends DatabaseEntity {
   id: string;

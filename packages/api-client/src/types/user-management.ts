@@ -39,6 +39,8 @@ export interface ResponseUserDto extends ResponseAbstractUserDto {
   pictureId?: number;
   coverId?: number;
   picture?: Upload;
+  region?: ResponseRefParamDto;
+  regionId?: number;
   officialDocumentId?: number;
   officialDocument?: Upload;
   driverLicenseDocumentId?: number;
@@ -55,6 +57,7 @@ export interface CreateUserDto extends CreateAbstractUserDto {
   gender?: Gender;
   isPrivate?: boolean;
   pictureId?: number;
+  regionId?: number;
   coverId?: number;
   officialDocumentId?: number;
   driverLicenseDocumentId?: number;

@@ -1,5 +1,5 @@
 import React from "react";
-import { useTranslation } from "@reborn/i18n";
+import { useTranslation } from "i18n";
 import { createMaterialTopTabNavigator } from "expo-router/js-top-tabs";
 import { NativeScrollEvent, NativeSyntheticEvent } from "react-native";
 import {
@@ -8,9 +8,9 @@ import {
   ResponseRefParamDto,
   ResponseUserDto,
 } from "@/types";
-import { useColorPalette } from "@reborn/mobile-components";
-import { hslToHex } from "@reborn/mobile-components";
-import { useRTL } from "@reborn/mobile-components";
+import { useColorPalette } from "@softsurgery/mobile-hooks";
+import { hslToHex } from "@softsurgery/mobile-hooks";
+import { useRTL } from "@softsurgery/mobile-hooks";
 import { AboutTab } from "./sections/AboutTab";
 import { JobsTab } from "./sections/JobsTab";
 import { CareerTab } from "./sections/CareerTab";

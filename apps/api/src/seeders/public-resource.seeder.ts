@@ -1,6 +1,7 @@
 import { Command } from 'nestjs-command';
 import { Injectable } from '@nestjs/common';
-import { StorageService } from 'src/shared/storage/services/storage.service';
+import { StorageService } from '@softsurgery/nsa-storage/services/storage.service';
+import { StorageFolderService } from 'src/modules/storage-folders/services/storage-folder.service';
 import { StorageFolderCatalogService } from 'src/app/services/storage-folder-catalog.service';
 import * as fs from 'fs';
 import * as path from 'path';
@@ -10,6 +11,7 @@ import { STORAGE_SYSTEMATICS } from 'src/app/constants/storage-systematics.const
 export class PublicResourceSeedCommand {
   constructor(
     private readonly storageService: StorageService,
+    private readonly storageFolderService: StorageFolderService,
     private readonly storageFolderCatalogService: StorageFolderCatalogService,
   ) {}
 
@@ -59,8 +61,13 @@ export class PublicResourceSeedCommand {
             false,
             false,
             STORAGE_SYSTEMATICS.APPLICATION_LOGO,
-            publicFolder.id,
           );
+          if (upload?.id && publicFolder?.id) {
+            await this.storageFolderService.assignFileToFolder(
+              upload.id,
+              publicFolder.id,
+            );
+          }
           console.log(
             `✅ Uploaded ${resource.filename} with slug: ${upload.slug}`,
           );

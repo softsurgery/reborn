@@ -1,6 +1,6 @@
 import type { DatabaseEntity } from "./utils";
 
-export interface ResponseRefTypeDto<T = object> extends DatabaseEntity {
+export interface ResponseRefTypeDto<T = any> extends DatabaseEntity {
   id: number;
   label: string;
   description: string;
@@ -8,19 +8,19 @@ export interface ResponseRefTypeDto<T = object> extends DatabaseEntity {
   parentId?: number;
   parent?: ResponseRefTypeDto;
   children: ResponseRefTypeDto[];
-  extras: T;
+  extras?: T;
 }
 
-export interface CreateRefTypeDto<T = object> {
+export interface CreateRefTypeDto<T = any> {
   label: string;
   description: string;
   parentId?: number;
-  extras: T;
+  extras?: T;
 }
 
-export type UpdateRefTypeDto<T = object> = Partial<CreateRefTypeDto<T>>;
+export type UpdateRefTypeDto<T = any> = Partial<CreateRefTypeDto<T>>;
 
-export interface ResponseRefParamDto<T = object> extends DatabaseEntity {
+export interface ResponseRefParamDto<T = any> extends DatabaseEntity {
   id: number;
   label: string;
   description: string;
@@ -29,11 +29,11 @@ export interface ResponseRefParamDto<T = object> extends DatabaseEntity {
   extras: T;
 }
 
-export interface CreateRefParamDto<T = object> {
+export interface CreateRefParamDto<T = any> {
   label: string;
   description: string;
   refTypeId?: number;
   extras: T;
 }
 
-export type UpdateRefParamDto<T = object> = Partial<CreateRefParamDto<T>>;
+export type UpdateRefParamDto<T = any> = Partial<CreateRefParamDto<T>>;

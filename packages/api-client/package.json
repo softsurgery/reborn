@@ -1,5 +1,5 @@
 {
-  "name": "@reborn/api-client",
+  "name": "api-client",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -17,14 +17,15 @@
   },
   "scripts": {
     "build": "tsc --noEmit",
-    "check-types": "tsc --noEmit"
+    "check-types": "tsc --noEmit",
+    "clean": "rm -rf node_modules .next dist build .turbo"
   },
   "dependencies": {
-    "@reborn/hooks": "workspace:*",
-    "@reborn/lib": "workspace:*",
+    "@softsurgery/hooks": "workspace:*",
+    "@softsurgery/lib": "workspace:*",
     "axios": "^1.12.2"
   },
-  "devDependencies": {
-    "typescript": "^5.5.3"
+  "peerDependencies": {
+    "react": "*"
   }
 }
