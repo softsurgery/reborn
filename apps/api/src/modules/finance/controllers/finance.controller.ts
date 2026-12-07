@@ -12,7 +12,7 @@ import { PointsService } from 'src/modules/finance/services/points.service';
 import { FundsService } from 'src/modules/finance/services/funds.service';
 import { UserNotFoundException } from '@softsurgery/nsa-um/errors/user/user.notfound.error';
 import { IQueryObject } from '@softsurgery/nsa-database';
-import { AdvancedRequest } from 'src/types';
+import { AdvancedRequest } from '@softsurgery/nsa-helpers/http';
 import { BalanceResponseDto } from 'src/modules/finance/dtos/balance-response.dto';
 import { ApiBearerAuth } from '@nestjs/swagger';
 import { LogInterceptor } from '@softsurgery/nsa-logger/decorators/logger.interceptor';

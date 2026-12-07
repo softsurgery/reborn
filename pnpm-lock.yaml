@@ -621,6 +621,9 @@ importers:
       '@softsurgery/mobile-ui':
         specifier: workspace:*
         version: link:../../packages/softsurgery-abstractions/mobile-ui
+      '@softsurgery/notification-materials':
+        specifier: workspace:*
+        version: link:../../packages/softsurgery-abstractions/notification-materials
       '@tabler/icons-react-native':
         specifier: ^3.36.1
         version: 3.48.0(react-native-svg@15.16.0(react-native@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(@react-native-community/cli@21.0.0(supports-color@8.1.1)(typescript@5.9.3))(@react-native/metro-config@0.74.89(@babel/core@7.29.7(supports-color@8.1.1))(@babel/preset-env@7.29.14(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0))(react@19.3.0)
@@ -633,6 +636,9 @@ importers:
       '@tanstack/react-query-persist-client':
         specifier: ^5.101.0
         version: 5.104.0(@tanstack/react-query@5.104.0(react@19.3.0))(react@19.3.0)
+      api-client:
+        specifier: workspace:*
+        version: link:../../packages/api-client
       axios:
         specifier: ^1.13.1
         version: 1.20.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
@@ -1430,6 +1436,9 @@ importers:
 
   packages/softsurgery-abstractions/contexts:
     dependencies:
+      api-client:
+        specifier: workspace:*
+        version: link:../../api-client
       nativewind:
         specifier: 4.2.7
         version: 4.2.7(04380b96baf88c152380aa70be5e1b40)
@@ -1986,6 +1995,9 @@ importers:
       '@react-native-async-storage/async-storage':
         specifier: '*'
         version: 2.2.0(react-native@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(@react-native-community/cli@21.0.0(supports-color@8.1.1)(typescript@5.9.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))
+      '@softsurgery/contexts':
+        specifier: workspace:*
+        version: link:../contexts
       '@softsurgery/hooks':
         specifier: workspace:*
         version: link:../hooks
@@ -2342,6 +2354,12 @@ importers:
       bcrypt:
         specifier: ^6.0.0
         version: 6.0.0
+      class-transformer:
+        specifier: ^0.5.1
+        version: 0.5.1
+      class-validator:
+        specifier: ^0.14.2
+        version: 0.14.4
       express:
         specifier: ^5.0.0
         version: 5.2.1(supports-color@8.1.1)
@@ -2961,12 +2979,18 @@ importers:
 
   packages/softsurgery-abstractions/um:
     dependencies:
+      '@softsurgery/contexts':
+        specifier: workspace:*
+        version: link:../contexts
       '@softsurgery/hooks':
         specifier: workspace:*
         version: link:../hooks
       '@softsurgery/lib':
         specifier: workspace:*
         version: link:../lib
+      '@tanstack/react-query':
+        specifier: ^5.56.2
+        version: 5.104.0(react@19.3.0)
       react:
         specifier: 19.3.0
         version: 19.3.0

@@ -2,7 +2,15 @@ import { hslToHex, PaletteProvider, useColorPalette } from "@softsurgery/mobile-
 import { NAV_THEME, THEME } from "@/lib/theme";
 import { useColorScheme } from "nativewind";
 import React from "react";
-import { Stack, useRootNavigationState } from "expo-router";
+import { Stack, router, useRootNavigationState } from "expo-router";
+import { createApiClient } from "api-client";
+import { ApiProvider, type ApiClient } from "api-client/hooks/context";
+import {
+  NotificationConfigProvider,
+  type NotificationConfig,
+} from "@softsurgery/notification-materials/mobile";
+import { getUploadById } from "@/api/upload";
+import { NotificationType } from "@/types";
 import { ThemeProvider } from "expo-router/react-navigation";
 import "../global.css";
 import "i18n/mobile";
@@ -16,7 +24,13 @@ import {
   useSafeAreaInsets,
 } from "react-native-safe-area-context";
 import { PersistQueryClientProvider } from "@tanstack/react-query-persist-client";
-import { usePreferencePersistStore } from "@softsurgery/hooks/stores";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import {
+  initPersistStores,
+  usePreferencePersistStore,
+} from "@softsurgery/hooks/stores";
+
+void initPersistStores(AsyncStorage);
 import * as SplashScreen from "expo-splash-screen";
 import { splashPrevented } from "@/lib/splash-screen";
 import { asyncStoragePersister, queryClient } from "@/lib/query-client";
@@ -25,6 +39,57 @@ import { resolveAppLanguage, useRTL } from "@/hooks/useRTL";
 import i18n from "i18n/mobile";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { LoaderProvider } from "@/contexts/LoaderContext";
+
+const DEFAULT_NOTIFICATION_IMAGE = require("@/assets/images/icon.png");
+
+const apiClient: ApiClient = Object.assign(
+  createApiClient({
+    baseURL: process.env.EXPO_PUBLIC_API_BASE_URL ?? "",
+    delayMs: process.env.EXPO_PUBLIC_GLOBAL_DELAY
+      ? parseInt(process.env.EXPO_PUBLIC_GLOBAL_DELAY, 10)
+      : 0,
+    refreshPath: "/client-auth/refresh-token",
+    onUnauthorized: () => {
+      router.push("/");
+    },
+  }),
+  {
+    mediaStorage: {
+      getMediaById: (uploadId: number) => getUploadById(uploadId),
+    },
+  },
+);
+
+const notificationConfig: NotificationConfig = {
+  safeAreaClassNames: {
+    safearea: "flex-1 bg-card",
+    wrapper: "flex-1",
+  },
+  applicationHeaderClassNames: {
+    wrapper: "border-b border-border pb-2",
+  },
+  fallbackImageSource: DEFAULT_NOTIFICATION_IMAGE,
+  typeImageSources: {
+    [NotificationType.NEW_SIGNIN]: DEFAULT_NOTIFICATION_IMAGE,
+    [NotificationType.TEST]: DEFAULT_NOTIFICATION_IMAGE,
+  },
+  getNotificationDestination: (notification) => {
+    switch (String(notification.type)) {
+      case NotificationType.NEW_FOLLOWER: {
+        const userId = notification.payload?.userId;
+        if (!userId) return null;
+        return {
+          pathname: "/main/account/inspect-profile",
+          params: { id: String(userId) },
+        };
+      }
+      case NotificationType.NEW_SIGNIN:
+        return { pathname: "/main/account/inspect-profile" };
+      default:
+        return null;
+    }
+  },
+};
 
 interface RootLayoutContentProps {
   colorScheme: "light" | "dark";
@@ -129,9 +194,13 @@ export default function RootLayout() {
         >
           <KeyboardProvider statusBarTranslucent>
             <SafeAreaProvider>
-              <LoaderProvider>
-                <RootLayoutContent colorScheme={colorScheme ?? "light"} />
-              </LoaderProvider>
+              <ApiProvider client={apiClient}>
+                <NotificationConfigProvider value={notificationConfig}>
+                  <LoaderProvider>
+                    <RootLayoutContent colorScheme={colorScheme ?? "light"} />
+                  </LoaderProvider>
+                </NotificationConfigProvider>
+              </ApiProvider>
             </SafeAreaProvider>
           </KeyboardProvider>
         </PersistQueryClientProvider>

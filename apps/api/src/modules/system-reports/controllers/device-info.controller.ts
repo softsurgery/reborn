@@ -20,7 +20,7 @@ import { CreateDeviceInfoDto } from '../dtos/device-info/create-device-info.dto'
 import { LogInterceptor } from '@softsurgery/nsa-logger/decorators/logger.interceptor';
 import { LogEvent } from '@softsurgery/nsa-logger/decorators/log-event.decorator';
 import { EventType } from 'src/app/enums/event-type.enum';
-import { AdvancedRequest } from 'src/types';
+import { AdvancedRequest } from '@softsurgery/nsa-helpers/http';
 
 @ApiTags('device-info')
 @ApiBearerAuth('access_token')

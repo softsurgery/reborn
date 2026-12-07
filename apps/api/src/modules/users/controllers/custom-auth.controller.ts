@@ -8,7 +8,7 @@ import {
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { LogEvent } from '@softsurgery/nsa-logger/decorators/log-event.decorator';
 import { EventType } from 'src/app/enums/event-type.enum';
-import { AdvancedRequest } from 'src/types';
+import { AdvancedRequest } from '@softsurgery/nsa-helpers/http';
 import { LogInterceptor } from '@softsurgery/nsa-logger/decorators/logger.interceptor';
 import { NotificationInterceptor } from '@softsurgery/nsa-notifications/decorators/notification.interceptor';
 import { identifyUser } from '@softsurgery/nsa-um/utils/identify-user';

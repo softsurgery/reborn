@@ -10,7 +10,7 @@ import {
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { FollowService } from '../services/follow.service';
-import { AdvancedRequest } from 'src/types';
+import { AdvancedRequest } from '@softsurgery/nsa-helpers/http';
 import { EventType } from 'src/app/enums/event-type.enum';
 import { LogEvent } from '@softsurgery/nsa-logger/decorators/log-event.decorator';
 import { Notify } from '@softsurgery/nsa-notifications/decorators/notify.decorator';

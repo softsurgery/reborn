@@ -15,7 +15,7 @@ import { getSocket } from "@/lib/socket";
 import {
   createAndroidChannel,
   requestNotificationPermissions,
-} from "@/lib/notification";
+} from "@softsurgery/notification-materials/mobile";
 import * as Notifications from "expo-notifications";
 import {
   CONVERSATION_LIST_JOIN,

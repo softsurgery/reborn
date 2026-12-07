@@ -3,7 +3,7 @@ import { useAuthPersistStore } from "@softsurgery/hooks/stores";
 import {
   createAndroidChannel,
   requestNotificationPermissions,
-} from "@/lib/notification";
+} from "@softsurgery/notification-materials/mobile";
 import { disconnectSocket, getSocket } from "@/lib/socket";
 import { sanitizeText } from "@/lib/string.lib";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";

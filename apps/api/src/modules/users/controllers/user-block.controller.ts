@@ -9,7 +9,7 @@ import {
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { LogInterceptor } from '@softsurgery/nsa-logger/decorators/logger.interceptor';
 import { UserBlockService } from '../services/user-block.service';
-import { AdvancedRequest } from 'src/types';
+import { AdvancedRequest } from '@softsurgery/nsa-helpers/http';
 import { toDto } from '@softsurgery/nsa-database';
 import { ResponseUserBlockDto } from '../dtos/user-block/response-user-block.dto';
 import { ConversationService } from '@softsurgery/nsa-chat/services/conversation.service';

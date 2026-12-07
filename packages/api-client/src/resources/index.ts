@@ -14,6 +14,7 @@ import { createRefTypeResource } from "./ref-type";
 import { createRoleResource } from "./roles";
 import { createStoreResource } from "./store";
 import { createUploadResource } from "./storage";
+import { createMediaStorageResource } from "./media-storage";
 import { createUserResource } from "./users";
 import { createBugResource } from "./bug";
 import { createFeedbackResource } from "./feedback";
@@ -36,6 +37,7 @@ export function createResources(http: AxiosInstance) {
     store: createStoreResource(http),
     contentPage: createContentPageResource(http),
     upload: createUploadResource(http),
+    mediaStorage: createMediaStorageResource(http),
     notification: createNotificationResource(http),
     follow: createFollowResource(http),
     experience: createExperienceResource(http),

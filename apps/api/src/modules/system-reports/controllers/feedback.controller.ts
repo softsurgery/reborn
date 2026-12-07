@@ -20,7 +20,7 @@ import { toDto, toDtoArray } from '@softsurgery/nsa-database';
 import { LogEvent } from '@softsurgery/nsa-logger/decorators/log-event.decorator';
 import { EventType } from 'src/app/enums/event-type.enum';
 import { CreateFeedbackDto } from '../dtos/feedback/create-feedback.dto';
-import { AdvancedRequest } from 'src/types';
+import { AdvancedRequest } from '@softsurgery/nsa-helpers/http';
 
 @ApiTags('feedback')
 @ApiBearerAuth('access_token')

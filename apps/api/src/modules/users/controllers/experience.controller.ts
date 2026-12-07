@@ -19,7 +19,7 @@ import { toDto, toDtoArray } from '@softsurgery/nsa-database';
 import { CreateExperienceDto } from '../dtos/experience/create-experience.dto';
 import { LogEvent } from '@softsurgery/nsa-logger/decorators/log-event.decorator';
 import { EventType } from 'src/app/enums/event-type.enum';
-import { AdvancedRequest } from 'src/types';
+import { AdvancedRequest } from '@softsurgery/nsa-helpers/http';
 import { UpdateExperienceDto } from '../dtos/experience/update-experience.dto';
 
 @ApiTags('experience')

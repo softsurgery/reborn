@@ -13,7 +13,7 @@ import { PageDto } from '@softsurgery/nsa-database';
 import { ApiPaginatedResponse } from '@softsurgery/nsa-database';
 import { toDtoArray } from '@softsurgery/nsa-database';
 import { LogInterceptor } from '@softsurgery/nsa-logger/decorators/logger.interceptor';
-import { AdvancedRequest } from 'src/types';
+import { AdvancedRequest } from '@softsurgery/nsa-helpers/http';
 import { ResponseJobDto } from '../dtos/job/response-job.dto';
 
 @ApiTags('current-job')
