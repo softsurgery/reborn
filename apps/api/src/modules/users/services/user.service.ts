@@ -5,7 +5,7 @@ import { UserEntity } from '../entities/user.entity';
 import { UserNotFoundException } from '@softsurgery/nsa-um/errors/user/user.notfound.error';
 import { UserUploadEntity } from '../entities/user-upload.entity';
 import { AbstractUserService } from '@softsurgery/nsa-um/services/abstract-user.service';
-import { hashPassword } from '@softsurgery/nsa-helpers/hash.utils';
+import { hashPassword } from '@softsurgery/nsa-helpers/hash';
 import { StorageService } from '@softsurgery/nsa-storage/services/storage.service';
 import { UserRepository } from '../repositories/user.repository';
 import { UpdateUserDto } from '../dtos/user/update-user.dto';
