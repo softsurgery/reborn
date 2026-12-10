@@ -40,3 +40,13 @@ export interface UpdateConfigurationParameterDto {
   id: number;
   value: string;
 }
+
+export interface PlatformVersionPolicyDto {
+  minVersion: string;
+  storeUrl: string;
+}
+
+export interface AppVersionPolicyDto {
+  ios: PlatformVersionPolicyDto;
+  android: PlatformVersionPolicyDto;
+}
