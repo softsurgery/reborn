@@ -4,7 +4,7 @@ const LocalStorageBackend = require("i18next-localstorage-backend").default;
 
 const isDev = process.env.NODE_ENV === "development";
 
-module.exports = {
+const nextI18nextConfig = {
   backend: {
     backendOptions: [
       { expirationTime: isDev ? 0 : 60 * 60 * 1000 },
@@ -40,3 +40,5 @@ module.exports = {
   use: typeof window !== "undefined" ? [ChainedBackend] : [],
   localeDetection: false,
 };
+
+export default nextI18nextConfig;
