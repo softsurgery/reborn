@@ -1,127 +1,182 @@
 @import "./fonts.css";
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@softsurgery/ui/styles/scrollbar.css";
 
-@layer base {
-  :root {
-    --background: 24 33.33% 97.06%;
-    --foreground: 0 0% 10.2%;
-    --card: 24 33.33% 97.06%;
-    --card-foreground: 0 0% 10.2%;
-    --popover: 24 33.33% 97.06%;
-    --popover-foreground: 0 0% 10.2%;
-    --primary: 0 55.78% 39.02%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 43.08 90.7% 91.57%;
-    --secondary-foreground: 39.84 100% 25.1%;
-    --muted: 22.5 21.05% 92.55%;
-    --muted-foreground: 33.33 5.45% 32.35%;
-    --accent: 48 96.49% 88.82%;
-    --accent-foreground: 0 62.82% 30.59%;
-    --destructive: 0 70% 35.29%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 37.71 63.64% 89.22%;
-    --input: 37.71 63.64% 89.22%;
-    --ring: 0 55.78% 39.02%;
-    --chart-1: 0 73.71% 41.76%;
-    --chart-2: 0 55.78% 39.02%;
-    --chart-3: 0 62.82% 30.59%;
-    --chart-4: 25.96 90.48% 37.06%;
-    --chart-5: 22.73 82.5% 31.37%;
-    --sidebar: 22.5 21.05% 92.55%;
-    --sidebar-foreground: 0 0% 10.2%;
-    --sidebar-primary: 0 55.78% 39.02%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 48 96.49% 88.82%;
-    --sidebar-accent-foreground: 0 62.82% 30.59%;
-    --sidebar-border: 37.71 63.64% 89.22%;
-    --sidebar-ring: 0 55.78% 39.02%;
-    --font-sans: Poppins, sans-serif;
-    --font-serif: Libre Baskerville, serif;
-    --font-mono: IBM Plex Mono, monospace;
-    --radius: 0.375rem;
-    --shadow-2xs: 1px 1px 16px -2px hsl(0 63% 18% / 0.06);
-    --shadow-xs: 1px 1px 16px -2px hsl(0 63% 18% / 0.06);
-    --shadow-sm: 1px 1px 16px -2px hsl(0 63% 18% / 0.12),
-      1px 1px 2px -3px hsl(0 63% 18% / 0.12);
-    --shadow: 1px 1px 16px -2px hsl(0 63% 18% / 0.12),
-      1px 1px 2px -3px hsl(0 63% 18% / 0.12);
-    --shadow-md: 1px 1px 16px -2px hsl(0 63% 18% / 0.12),
-      1px 2px 4px -3px hsl(0 63% 18% / 0.12);
-    --shadow-lg: 1px 1px 16px -2px hsl(0 63% 18% / 0.12),
-      1px 4px 6px -3px hsl(0 63% 18% / 0.12);
-    --shadow-xl: 1px 1px 16px -2px hsl(0 63% 18% / 0.12),
-      1px 8px 10px -3px hsl(0 63% 18% / 0.12);
-    --shadow-2xl: 1px 1px 16px -2px hsl(0 63% 18% / 0.3);
-  }
+@source "../../../../packages/softsurgery-abstractions/ui/src";
+@source "../../../../packages/softsurgery-abstractions/components/src";
+@source "../../../../packages/softsurgery-abstractions/form-builder/src";
+@source "../../../../packages/softsurgery-abstractions/datatable-builder/src";
+@source "../../../../packages/softsurgery-abstractions/chat-materials/src/web";
+@source "../../../../packages/softsurgery-abstractions/map-materials/src/web";
 
-  .dark {
-    --background: 24 9.8% 10%;
-    --foreground: 60 4.76% 95.88%;
-    --card: 12 6.49% 15.1%;
-    --card-foreground: 60 4.76% 95.88%;
-    --popover: 12 6.49% 15.1%;
-    --popover-foreground: 60 4.76% 95.88%;
-    --primary: 0 73.71% 41.76%;
-    --primary-foreground: 24 33.33% 97.06%;
-    --secondary: 22.73 82.5% 31.37%;
-    --secondary-foreground: 48 96.49% 88.82%;
-    --muted: 12 6.49% 15.1%;
-    --muted-foreground: 24 5.75% 82.94%;
-    --accent: 25.96 90.48% 37.06%;
-    --accent-foreground: 48 96.49% 88.82%;
-    --destructive: 0 84.24% 60.2%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 30 6.25% 25.1%;
-    --input: 30 6.25% 25.1%;
-    --ring: 0 73.71% 41.76%;
-    --chart-1: 0 90.6% 70.78%;
-    --chart-2: 0 84.24% 60.2%;
-    --chart-3: 0 72.22% 50.59%;
-    --chart-4: 43.26 96.41% 56.27%;
-    --chart-5: 37.69 92.13% 50.2%;
-    --sidebar: 24 9.8% 10%;
-    --sidebar-foreground: 60 4.76% 95.88%;
-    --sidebar-primary: 0 73.71% 41.76%;
-    --sidebar-primary-foreground: 24 33.33% 97.06%;
-    --sidebar-accent: 25.96 90.48% 37.06%;
-    --sidebar-accent-foreground: 48 96.49% 88.82%;
-    --sidebar-border: 30 6.25% 25.1%;
-    --sidebar-ring: 0 73.71% 41.76%;
-    --font-sans: Poppins, sans-serif;
-    --font-serif: Libre Baskerville, serif;
-    --font-mono: IBM Plex Mono, monospace;
-    --radius: 0.375rem;
-    --shadow-2xs: 1px 1px 16px -2px hsl(0 63% 18% / 0.06);
-    --shadow-xs: 1px 1px 16px -2px hsl(0 63% 18% / 0.06);
-    --shadow-sm: 1px 1px 16px -2px hsl(0 63% 18% / 0.12),
-      1px 1px 2px -3px hsl(0 63% 18% / 0.12);
-    --shadow: 1px 1px 16px -2px hsl(0 63% 18% / 0.12),
-      1px 1px 2px -3px hsl(0 63% 18% / 0.12);
-    --shadow-md: 1px 1px 16px -2px hsl(0 63% 18% / 0.12),
-      1px 2px 4px -3px hsl(0 63% 18% / 0.12);
-    --shadow-lg: 1px 1px 16px -2px hsl(0 63% 18% / 0.12),
-      1px 4px 6px -3px hsl(0 63% 18% / 0.12);
-    --shadow-xl: 1px 1px 16px -2px hsl(0 63% 18% / 0.12),
-      1px 8px 10px -3px hsl(0 63% 18% / 0.12);
-    --shadow-2xl: 1px 1px 16px -2px hsl(0 63% 18% / 0.3);
-  }
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: hsl(24 33.33% 97.06%);
+  --foreground: hsl(0 0% 10.2%);
+  --card: hsl(24 33.33% 97.06%);
+  --card-foreground: hsl(0 0% 10.2%);
+  --popover: hsl(24 33.33% 97.06%);
+  --popover-foreground: hsl(0 0% 10.2%);
+  --primary: hsl(0 55.78% 39.02%);
+  --primary-foreground: hsl(0 0% 100%);
+  --secondary: hsl(43.08 90.7% 91.57%);
+  --secondary-foreground: hsl(39.84 100% 25.1%);
+  --muted: hsl(22.5 21.05% 92.55%);
+  --muted-foreground: hsl(33.33 5.45% 32.35%);
+  --accent: hsl(48 96.49% 88.82%);
+  --accent-foreground: hsl(0 62.82% 30.59%);
+  --destructive: hsl(0 70% 35.29%);
+  --destructive-foreground: hsl(0 0% 100%);
+  --border: hsl(37.71 63.64% 89.22%);
+  --input: hsl(37.71 63.64% 89.22%);
+  --ring: hsl(0 55.78% 39.02%);
+  --chart-1: hsl(0 73.71% 41.76%);
+  --chart-2: hsl(0 55.78% 39.02%);
+  --chart-3: hsl(0 62.82% 30.59%);
+  --chart-4: hsl(25.96 90.48% 37.06%);
+  --chart-5: hsl(22.73 82.5% 31.37%);
+  --sidebar: hsl(22.5 21.05% 92.55%);
+  --sidebar-foreground: hsl(0 0% 10.2%);
+  --sidebar-primary: hsl(0 55.78% 39.02%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-accent: hsl(48 96.49% 88.82%);
+  --sidebar-accent-foreground: hsl(0 62.82% 30.59%);
+  --sidebar-border: hsl(37.71 63.64% 89.22%);
+  --sidebar-ring: hsl(0 55.78% 39.02%);
+  --font-sans: Poppins, sans-serif;
+  --font-serif: Libre Baskerville, serif;
+  --font-mono: IBM Plex Mono, monospace;
+  --radius: 0.375rem;
+  --shadow-2xs: 1px 1px 16px -2px hsl(0 63% 18% / 0.06);
+  --shadow-xs: 1px 1px 16px -2px hsl(0 63% 18% / 0.06);
+  --shadow-sm:
+    1px 1px 16px -2px hsl(0 63% 18% / 0.12),
+    1px 1px 2px -3px hsl(0 63% 18% / 0.12);
+  --shadow:
+    1px 1px 16px -2px hsl(0 63% 18% / 0.12),
+    1px 1px 2px -3px hsl(0 63% 18% / 0.12);
+  --shadow-md:
+    1px 1px 16px -2px hsl(0 63% 18% / 0.12),
+    1px 2px 4px -3px hsl(0 63% 18% / 0.12);
+  --shadow-lg:
+    1px 1px 16px -2px hsl(0 63% 18% / 0.12),
+    1px 4px 6px -3px hsl(0 63% 18% / 0.12);
+  --shadow-xl:
+    1px 1px 16px -2px hsl(0 63% 18% / 0.12),
+    1px 8px 10px -3px hsl(0 63% 18% / 0.12);
+  --shadow-2xl: 1px 1px 16px -2px hsl(0 63% 18% / 0.3);
 }
 
-@layer base {
-  ::-webkit-scrollbar {
-    @apply w-2 h-2;
-  }
-  /* Handle */
-  ::-webkit-scrollbar-thumb {
-    @apply bg-zinc-400 rounded-lg;
-  }
+.dark {
+  --background: hsl(24 9.8% 10%);
+  --foreground: hsl(60 4.76% 95.88%);
+  --card: hsl(12 6.49% 15.1%);
+  --card-foreground: hsl(60 4.76% 95.88%);
+  --popover: hsl(12 6.49% 15.1%);
+  --popover-foreground: hsl(60 4.76% 95.88%);
+  --primary: hsl(0 73.71% 41.76%);
+  --primary-foreground: hsl(24 33.33% 97.06%);
+  --secondary: hsl(22.73 82.5% 31.37%);
+  --secondary-foreground: hsl(48 96.49% 88.82%);
+  --muted: hsl(12 6.49% 15.1%);
+  --muted-foreground: hsl(24 5.75% 82.94%);
+  --accent: hsl(25.96 90.48% 37.06%);
+  --accent-foreground: hsl(48 96.49% 88.82%);
+  --destructive: hsl(0 84.24% 60.2%);
+  --destructive-foreground: hsl(0 0% 100%);
+  --border: hsl(30 6.25% 25.1%);
+  --input: hsl(30 6.25% 25.1%);
+  --ring: hsl(0 73.71% 41.76%);
+  --chart-1: hsl(0 90.6% 70.78%);
+  --chart-2: hsl(0 84.24% 60.2%);
+  --chart-3: hsl(0 72.22% 50.59%);
+  --chart-4: hsl(43.26 96.41% 56.27%);
+  --chart-5: hsl(37.69 92.13% 50.2%);
+  --sidebar: hsl(24 9.8% 10%);
+  --sidebar-foreground: hsl(60 4.76% 95.88%);
+  --sidebar-primary: hsl(0 73.71% 41.76%);
+  --sidebar-primary-foreground: hsl(24 33.33% 97.06%);
+  --sidebar-accent: hsl(25.96 90.48% 37.06%);
+  --sidebar-accent-foreground: hsl(48 96.49% 88.82%);
+  --sidebar-border: hsl(30 6.25% 25.1%);
+  --sidebar-ring: hsl(0 73.71% 41.76%);
+  --font-sans: Poppins, sans-serif;
+  --font-serif: Libre Baskerville, serif;
+  --font-mono: IBM Plex Mono, monospace;
+  --radius: 0.375rem;
+  --shadow-2xs: 1px 1px 16px -2px hsl(0 63% 18% / 0.06);
+  --shadow-xs: 1px 1px 16px -2px hsl(0 63% 18% / 0.06);
+  --shadow-sm:
+    1px 1px 16px -2px hsl(0 63% 18% / 0.12),
+    1px 1px 2px -3px hsl(0 63% 18% / 0.12);
+  --shadow:
+    1px 1px 16px -2px hsl(0 63% 18% / 0.12),
+    1px 1px 2px -3px hsl(0 63% 18% / 0.12);
+  --shadow-md:
+    1px 1px 16px -2px hsl(0 63% 18% / 0.12),
+    1px 2px 4px -3px hsl(0 63% 18% / 0.12);
+  --shadow-lg:
+    1px 1px 16px -2px hsl(0 63% 18% / 0.12),
+    1px 4px 6px -3px hsl(0 63% 18% / 0.12);
+  --shadow-xl:
+    1px 1px 16px -2px hsl(0 63% 18% / 0.12),
+    1px 8px 10px -3px hsl(0 63% 18% / 0.12);
+  --shadow-2xl: 1px 1px 16px -2px hsl(0 63% 18% / 0.3);
+}
 
-  /* Handle on hover */
-  ::-webkit-scrollbar-thumb:hover {
-    @apply bg-zinc-500;
-  }
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --font-serif: var(--font-serif);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --shadow-2xs: var(--shadow-2xs);
+  --shadow-xs: var(--shadow-xs);
+  --shadow-sm: var(--shadow-sm);
+  --shadow: var(--shadow);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-xl: var(--shadow-xl);
+  --shadow-2xl: var(--shadow-2xl);
 }
 
 @layer base {
@@ -130,29 +185,6 @@
   }
   body {
     @apply bg-background text-foreground;
-  }
-}
-
-@layer base {
-  ::-webkit-scrollbar {
-    @apply w-1 h-2;
-    opacity: 0; /* Initially invisible */
-    transition: opacity 1s ease; /* Smooth fade out */
-  }
-
-  /* Handle */
-  ::-webkit-scrollbar-thumb {
-    @apply bg-zinc-400 rounded-lg;
-  }
-
-  /* Handle on hover */
-  ::-webkit-scrollbar-thumb:hover {
-    @apply bg-zinc-500;
-  }
-
-  /* Scrollbar visible state */
-  .scrollbar-visible ::-webkit-scrollbar {
-    opacity: 1; /* Visible scrollbar */
   }
 }
 
@@ -189,16 +221,6 @@ input[type="number"] {
   -moz-appearance: textfield;
 }
 
-/* Chrome, Safari and Opera */
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-
-.no-scrollbar {
-  -ms-overflow-style: none; /* IE and Edge */
-  scrollbar-width: none; /* Firefox */
-}
-
 .fullscreen {
   height: 100vh;
 }
@@ -209,4 +231,3 @@ input[type="number"] {
     height: -webkit-fill-available;
   }
 }
-
