@@ -1,77 +1,95 @@
-# Reborn Mobile App V2
+# Reborn Mobile App
 
 A modern mobile application built with **React Native** and **Expo**, utilizing **Expo Router** for file-based routing and **NativeWind** for styling.
 
 ## 🚀 Features
 
 - **File-based Routing**: Powered by `expo-router`.
-- **Modern UI Components**: Using `@rn-primitives` and Radix UI-inspired components.
-- **Styling**: utility-first CSS with **NativeWind** (Tailwind CSS for React Native).
+- **Modern UI Components**: Using `@rn-primitives`, `@softsurgery/mobile-ui`, and `@softsurgery/mobile-components`.
+- **Styling**: Utility-first CSS with **NativeWind** (Tailwind CSS for React Native).
 - **State Management**: Efficient state handling with **Zustand** and **React Query**.
-- **Internationalization**: Multi-language support via `i18next`.
+- **Internationalization**: Multi-language support via `i18next` and the shared `i18n` workspace package.
 - **Real-time Communication**: Integrated with `socket.io-client` for chat and notifications.
 - **Maps & Location**: Native map integration and live geolocation tracking.
 - **Theming**: Light and dark mode support.
 
 ## 🛠 Tech Stack
 
-- **Framework**: [Expo](https://expo.dev/) (SDK 54)
+- **Framework**: [Expo](https://expo.dev/) (SDK 58)
 - **Language**: [TypeScript](https://www.typescriptlang.org/)
 - **Routing**: [Expo Router](https://docs.expo.dev/router/introduction/)
 - **Styling**: [NativeWind](https://www.nativewind.dev/) / Tailwind CSS
-- **Icons**: [Lucide React Native](https://lucide.dev/)
+- **Icons**: [Lucide React Native](https://lucide.dev/) & Tabler Icons
 - **Animations**: [React Native Reanimated](https://docs.swmansion.com/react-native-reanimated/) & [Lottie](https://github.com/lottie-react-native/lottie-react-native)
-- **Forms & Validation**: [Zod](https://zod.dev/)
+- **Forms & Validation**: [Zod](https://zod.dev/) & `@softsurgery/mobile-form-builder`
 
 ## 📂 Project Structure
 
 ```bash
-reborn-mobile-app-v2/
-├── api/          # API services & Axios configuration
+apps/mobile/
+├── api/          # API services & endpoint hooks
 ├── app/          # Expo Router pages (Screens)
 │   ├── auth/     # Authentication flow (Sign In/Up)
 │   └── main/     # Main application flow
 ├── assets/       # Images, fonts, and animations
-├── components/   # Reusable UI components
+├── components/   # App-specific UI components
+├── constants/    # App, chat, layout, and monitor bootstrap configs
 ├── contexts/     # React Context providers
 ├── hooks/        # Custom React hooks
-├── i18n/         # Localization files
 ├── lib/          # Utilities and helper functions
 ├── types/        # TypeScript type definitions
-└── constants/    # Global constants & theme config
+├── metro.config.js
+└── package.json
 ```
+
+## 📦 Shared Workspace Packages
+
+This app resolves shared monorepo packages via `workspace:*` dependencies in `package.json` and `watchFolders` / `extraNodeModules` in `metro.config.js`:
+
+- `@softsurgery/contexts`, `@softsurgery/hooks`, `@softsurgery/lib`
+- `@softsurgery/mobile-ui`, `@softsurgery/mobile-components`, `@softsurgery/mobile-form-builder`
+- `@softsurgery/mobile-hooks`, `@softsurgery/mobile-lib`, `@softsurgery/mobile-monitor`
+- `@softsurgery/notification-materials`
+- `api-client`, `i18n`
 
 ## 🚀 Getting Started
 
 ### Prerequisites
 
 - [Node.js](https://nodejs.org/) (LTS)
-- [Yarn](https://yarnpkg.com/) or npm
-- [Expo Go](https://expo.dev/client) app on your device or an emulator
+- [pnpm](https://pnpm.io/)
+- [Expo Dev Client](https://docs.expo.dev/develop/development-builds/introduction/) or an Android/iOS emulator
 
 ### Installation
 
-1. Clone the repository
-2. Install dependencies:
+1. From the monorepo root, install dependencies:
    ```bash
-   yarn install
+   pnpm install
    ```
-3. Start the development server:
+2. Start the development server:
    ```bash
-   yarn dev
+   pnpm dev:mobile
+   ```
+   Or inside `apps/mobile`:
+   ```bash
+   pnpm dev
    ```
 
 ### Available Scripts
 
-- `yarn dev`: Starts the Expo development server with cache cleared.
-- `yarn android`: Starts the app on an Android emulator/device.
-- `yarn ios`: Starts the app on an iOS simulator/device.
-- `yarn web`: Starts the app in a web browser.
-- `yarn clean`: Removes `.expo` and `node_modules`.
+- `pnpm dev`: Starts the Expo dev-client server (`expo start --dev-client`).
+- `pnpm start`: Starts the Expo development server.
+- `pnpm start:clear`: Starts the Expo dev-client server with Metro cache cleared (`-c`).
+- `pnpm android`: Builds and runs the app on Android.
+- `pnpm ios`: Builds and runs the app on iOS.
+- `pnpm web`: Starts the app in a web browser with cache cleared.
+- `pnpm lint`: Runs `expo lint`.
+- `pnpm clean`: Removes `.expo` and `node_modules`.
 
 ## 📱 Development
 
-- **Adding Components**: UI primitives are located in `components/ui/`.
+- **Adding Components**: Shared UI primitives live in `@softsurgery/mobile-ui` and `@softsurgery/mobile-components`; app-specific components live in `components/`.
+- **App Bootstrap Configs**: Global app, chat, layout, and monitor configuration hooks/constants are defined in `constants/`.
 - **Styling**: Use Tailwind classes via the `className` prop.
 - **Environment Variables**: Managed via `.env` file (see `.env.example`).
 
