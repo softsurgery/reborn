@@ -22,8 +22,14 @@
     "clean": "rm -rf node_modules .next dist build .turbo"
   },
   "dependencies": {
+    "@softsurgery/contexts": "workspace:*",
     "@softsurgery/hooks": "workspace:*",
     "@softsurgery/lib": "workspace:*",
+    "@softsurgery/mobile-lib": "workspace:*",
+    "@softsurgery/notification-materials": "workspace:*",
+    "@softsurgery/storage-consumer": "workspace:*",
+    "@softsurgery/um": "workspace:*",
+    "@softsurgery/x-materials": "workspace:*",
     "axios": "^1.12.2"
   },
   "peerDependencies": {

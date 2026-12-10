@@ -1,34 +1,15 @@
-import type { ResponseRefParamDto } from "./reference-types";
 import type { Upload } from "./upload";
-import type { DatabaseEntity } from "./utils/database-entity";
+import type {
+  CreateAbstractUserDto,
+  ResponseAbstractUserDto as BaseResponseAbstractUserDto,
+  ResponseRoleDto,
+} from "@softsurgery/um";
+import type {
+  DatabaseEntity,
+  ResponseRefParamDto,
+} from "@softsurgery/x-materials";
 
-export interface ResponseAbstractUserDto extends DatabaseEntity {
-  id: string;
-  firstName?: string;
-  lastName?: string;
-  dateOfBirth?: Date;
-  isActive?: boolean;
-  isApproved?: boolean;
-  username: string;
-  email: string;
-  emailVerified?: Date;
-  role: ResponseRoleDto;
-  roleId: string;
-}
-
-export interface CreateAbstractUserDto {
-  firstName?: string;
-  lastName?: string;
-  dateOfBirth?: Date;
-  isActive?: boolean;
-  isApproved?: boolean;
-  password?: string;
-  username: string;
-  email: string;
-  roleId?: string;
-}
-
-export type UpdateAbstractUserDto = Partial<CreateAbstractUserDto>;
+export interface ResponseAbstractUserDto extends BaseResponseAbstractUserDto<ResponseRoleDto> {}
 
 export interface ResponseUserDto extends ResponseAbstractUserDto {
   phone?: string;
@@ -68,6 +49,10 @@ export interface UpdateUserDto extends Partial<CreateUserDto> {
   uploads?: { id: number; uploadId: number }[];
 }
 
+export interface UpdateUserCoverDto {
+  coverId?: number;
+}
+
 export interface ResponseUserUploadDto extends DatabaseEntity {
   id: number;
   userId: string;
@@ -75,36 +60,6 @@ export interface ResponseUserUploadDto extends DatabaseEntity {
   uploadId: number;
   upload: Upload;
   order: number;
-}
-
-export interface ResponseRoleDto extends DatabaseEntity {
-  id: string;
-  label: string;
-  description?: string;
-  permissions: ResponseRolePermissionDto[];
-}
-
-export interface ResponseRolePermissionDto {
-  id: number;
-  role?: ResponseRoleDto;
-  roleId: string;
-  permission?: ResponsePermissionDto;
-  permissionId: string;
-}
-
-export interface CreateRoleDto {
-  label: string;
-  description?: string;
-  permissions: { permissionId: string }[];
-}
-
-export type UpdateRoleDto = Partial<CreateRoleDto>;
-
-export interface ResponsePermissionDto extends DatabaseEntity {
-  id: string;
-  label: string;
-  description?: string;
-  roles?: ResponseRolePermissionDto[];
 }
 
 export interface RequestResetTokenDto {

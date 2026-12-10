@@ -1,5 +1,6 @@
 import type { AxiosInstance } from "axios";
 import { createAuthResource } from "./auth";
+import { createAppVersionResource } from "./app-version";
 import { createConfigurationResource } from "./configuration";
 import { createContentPageResource } from "./content";
 import { createEducationResource } from "./education";
@@ -12,16 +13,18 @@ import { createRefImplResource } from "./ref-impl";
 import { createRefParamResource } from "./ref-param";
 import { createRefTypeResource } from "./ref-type";
 import { createRoleResource } from "./roles";
-import { createStoreResource } from "./store";
 import { createUploadResource } from "./storage";
 import { createMediaStorageResource } from "./media-storage";
 import { createUserResource } from "./users";
 import { createBugResource } from "./bug";
 import { createFeedbackResource } from "./feedback";
+import { createCurrentUserResource } from "./current-user";
 
 export function createResources(http: AxiosInstance) {
   return {
     auth: createAuthResource(http),
+    appVersion: createAppVersionResource(http),
+    currentUser: createCurrentUserResource(http),
     admin: {
       logger: createLoggerResource(http),
       permission: createPermissionResource(http),
@@ -34,7 +37,6 @@ export function createResources(http: AxiosInstance) {
       bugReport: createBugResource(http),
       feedback: createFeedbackResource(http),
     },
-    store: createStoreResource(http),
     contentPage: createContentPageResource(http),
     upload: createUploadResource(http),
     mediaStorage: createMediaStorageResource(http),
