@@ -1,4 +1,4 @@
-import { Separator } from "@radix-ui/react-separator";
+import { Separator } from "@softsurgery/ui";
 import { useIntro } from "@softsurgery/contexts";
 
 interface PageHeaderProps {
