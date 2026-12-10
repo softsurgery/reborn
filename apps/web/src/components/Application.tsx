@@ -1,30 +1,33 @@
 import React from "react";
 import { AppProps } from "next/app";
-import { useRouter } from "next/router";
 import { useSession } from "next-auth/react";
-import { Spinner } from "@softsurgery/components";
 import { Layout } from "./layout/Layout";
 import { cn } from "@softsurgery/lib";
 import { Toaster } from "@softsurgery/ui";
-import { useUi } from "@/contexts/UiContext";
+import { Spinner } from "@softsurgery/components";
+import { NextRouter } from "next/router";
 
 interface ApplicationProps {
   className?: string;
   Component: AppProps["Component"];
   pageProps: AppProps["pageProps"];
+  router: NextRouter;
 }
 
 const publicRoutes = ["/auth"];
 const protectedHome = "/";
 
-function Application({ className, Component, pageProps }: ApplicationProps) {
-  const router = useRouter();
+function Application({
+  className,
+  Component,
+  pageProps,
+  router,
+}: ApplicationProps) {
   const { data: session, status } = useSession();
   const [hasMounted, setHasMounted] = React.useState(false);
-  const { scrollable } = useUi();
 
   const isAuthPage = publicRoutes.some((route) =>
-    router.pathname.startsWith(route)
+    router.pathname.startsWith(route),
   );
   const isProtectedRoute = !isAuthPage;
 
@@ -59,22 +62,23 @@ function Application({ className, Component, pageProps }: ApplicationProps) {
   }
 
   return (
-    <div
-      className={cn(
-        "flex flex-col flex-1 min-h-screen",
-        !scrollable && "overflow-hidden max-h-screen",
-        className
-      )}
-    >
-      {isAuthPage ? (
-        <Component {...pageProps} />
-      ) : (
-        <Layout className="flex w-full">
+    <>
+      <div
+        className={cn(
+          `flex flex-col flex-1 overflow-hidden min-h-screen max-h-screen`,
+          className,
+        )}
+      >
+        {isAuthPage ? (
           <Component {...pageProps} />
-        </Layout>
-      )}
-      <Toaster className="m-5" />
-    </div>
+        ) : (
+          <Layout>
+            <Component {...pageProps} />
+          </Layout>
+        )}
+      </div>
+      <Toaster position="bottom-left" />
+    </>
   );
 }
 
