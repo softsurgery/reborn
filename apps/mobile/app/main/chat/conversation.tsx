@@ -1,4 +1,3 @@
-import { Conversation } from "@/components/chat/Conversation";
 import { useLocalSearchParams } from "expo-router";
 
 export default function Screen() {

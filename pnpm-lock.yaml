@@ -600,6 +600,9 @@ importers:
       '@rn-primitives/types':
         specifier: ^1.1.0
         version: 1.5.2(react-native-web@0.21.4(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-native@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(@react-native-community/cli@21.0.0(supports-color@8.1.1)(typescript@5.9.3))(@react-native/metro-config@0.74.89(@babel/core@7.29.7(supports-color@8.1.1))(@babel/preset-env@7.29.14(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+      '@softsurgery/chat-materials':
+        specifier: workspace:*
+        version: link:../../packages/softsurgery-abstractions/chat-materials
       '@softsurgery/contexts':
         specifier: workspace:*
         version: link:../../packages/softsurgery-abstractions/contexts
@@ -630,6 +633,9 @@ importers:
       '@softsurgery/notification-materials':
         specifier: workspace:*
         version: link:../../packages/softsurgery-abstractions/notification-materials
+      '@softsurgery/storage-consumer':
+        specifier: workspace:*
+        version: link:../../packages/softsurgery-abstractions/storage-consumer
       '@softsurgery/um':
         specifier: workspace:*
         version: link:../../packages/softsurgery-abstractions/um

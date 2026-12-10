@@ -1,4 +1,3 @@
-import { ConversationResourceDetails } from "@/components/chat/upload-details/ConversationsResourceDetails";
 import { useLocalSearchParams } from "expo-router";
 import React from "react";
 

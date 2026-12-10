@@ -1,6 +1,5 @@
-import { ConversationDetails } from "@/components/chat/details/ConversationDetails";
-import { useLocalSearchParams } from "expo-router";
 import React from "react";
+import { useLocalSearchParams } from "expo-router";
 
 export default function Screen() {
   const { id } = useLocalSearchParams();
