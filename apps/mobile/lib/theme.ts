@@ -1,4 +1,4 @@
-import { DarkTheme, DefaultTheme, Theme } from "expo-router";
+import { DarkTheme, DefaultTheme, Theme } from "expo-router/react-navigation";
 
 export const THEME = {
   light: {
@@ -21,6 +21,7 @@ export const THEME = {
     border: "hsl(37.7143 63.6364% 89.2157%)",
     input: "hsl(37.7143 63.6364% 89.2157%)",
     ring: "hsl(0 55.7789% 39.0196%)",
+    radius: "0.375rem",
     chart1: "hsl(0 73.7089% 41.7647%)",
     chart2: "hsl(0 55.7789% 39.0196%)",
     chart3: "hsl(0 62.8205% 30.5882%)",
@@ -56,6 +57,7 @@ export const THEME = {
     border: "hsl(30 6.25% 25.098%)",
     input: "hsl(30 6.25% 25.098%)",
     ring: "hsl(0 73.7089% 41.7647%)",
+    radius: "0.375rem",
     chart1: "hsl(0 90.604% 70.7843%)",
     chart2: "hsl(0 84.2365% 60.1961%)",
     chart3: "hsl(0 72.2222% 50.5882%)",
@@ -96,34 +98,3 @@ export const NAV_THEME: Record<"light" | "dark", Theme> = {
     },
   },
 };
-
-export function hslToHex(hslString: string): string {
-  const match = hslString.match(/hsl\(([\d.]+)\s+([\d.]+)%\s+([\d.]+)%\)/);
-  if (!match) return hslString; // Return as-is if not valid HSL
-  let h = parseFloat(match[1]) / 360;
-  let s = parseFloat(match[2]) / 100;
-  let l = parseFloat(match[3]) / 100;
-  let r, g, b;
-  if (s === 0) {
-    r = g = b = l;
-  } else {
-    const hue2rgb = (p: number, q: number, t: number) => {
-      if (t < 0) t += 1;
-      if (t > 1) t -= 1;
-      if (t < 1 / 6) return p + (q - p) * 6 * t;
-      if (t < 1 / 2) return q;
-      if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
-      return p;
-    };
-    const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
-    const p = 2 * l - q;
-    r = hue2rgb(p, q, h + 1 / 3);
-    g = hue2rgb(p, q, h);
-    b = hue2rgb(p, q, h - 1 / 3);
-  }
-  const toHex = (x: number) => {
-    const hex = Math.round(x * 255).toString(16);
-    return hex.length === 1 ? "0" + hex : hex;
-  };
-  return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
-}

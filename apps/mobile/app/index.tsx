@@ -2,7 +2,7 @@ import React from "react";
 import { router } from "expo-router";
 import { useColorScheme } from "nativewind";
 import * as Font from "expo-font";
-import { setAndroidNavigationBar } from "@softsurgery/mobile-components";
+import { setAndroidNavigationBar } from "@softsurgery/mobile-components/lib/android-navigation-bar";
 import { ActivityIndicator, Appearance, Platform } from "react-native";
 import * as SplashScreen from "expo-splash-screen";
 import { usePreferencePersistStore } from "@softsurgery/hooks/stores";

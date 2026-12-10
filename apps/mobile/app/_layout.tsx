@@ -1,210 +1,336 @@
-import { hslToHex, PaletteProvider, useColorPalette } from "@softsurgery/mobile-hooks";
-import { NAV_THEME, THEME } from "@/lib/theme";
-import { useColorScheme } from "nativewind";
-import React from "react";
-import { Stack, router, useRootNavigationState } from "expo-router";
-import { createApiClient } from "api-client";
-import { ApiProvider, type ApiClient } from "api-client/hooks/context";
+import "@/lib/persist-storage";
+import { APP_CONFIG } from "@/constants/app-config";
+import { useBootstrapMonitorConfig } from "@/constants/monitor-config";
+import { useBootstrapLayoutConfig } from "@/constants/layout-config";
+import { useBootstrapChatConfig } from "@/constants/chat-config";
 import {
-  NotificationConfigProvider,
-  type NotificationConfig,
-} from "@softsurgery/notification-materials/mobile";
-import { getUploadById } from "@/api/upload";
-import { NotificationType } from "@/types";
-import { ThemeProvider } from "expo-router/react-navigation";
-import "../global.css";
-import "i18n/mobile";
-import { Platform, View } from "react-native";
-import { cn } from "@softsurgery/lib";
-import { StatusBar } from "expo-status-bar";
-import { PortalHost } from "@rn-primitives/portal";
-import { Toaster } from "sonner-native";
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from "react-native-safe-area-context";
-import { PersistQueryClientProvider } from "@tanstack/react-query-persist-client";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import {
-  initPersistStores,
-  usePreferencePersistStore,
-} from "@softsurgery/hooks/stores";
-
-void initPersistStores(AsyncStorage);
-import * as SplashScreen from "expo-splash-screen";
+  AppConfigProvider,
+  ChatConfigProvider,
+  LayoutConfigProvider,
+  LoaderProvider,
+  MonitorConfigProvider,
+  useLayoutConfig,
+} from "@softsurgery/contexts";
 import { splashPrevented } from "@/lib/splash-screen";
-import { asyncStoragePersister, queryClient } from "@/lib/query-client";
-import { KeyboardProvider } from "react-native-keyboard-controller";
-import { resolveAppLanguage, useRTL } from "@/hooks/useRTL";
+import { NAV_THEME, THEME } from "@/lib/theme";
+import { cn } from "@softsurgery/lib";
+import { ThemeProvider } from "expo-router/react-navigation";
+import { useColorScheme } from "nativewind";
+import { PortalHost } from "@rn-primitives/portal";
+import { PersistQueryClientProvider } from "@tanstack/react-query-persist-client";
+import { focusManager } from "@tanstack/react-query";
+import { SplashScreen, Stack } from "expo-router";
+import { StatusBar } from "expo-status-bar";
+import * as Localization from "expo-localization";
+import * as SystemUI from "expo-system-ui";
+import { Image } from "expo-image";
+import React from "react";
+import {
+  ActivityIndicator,
+  AppState,
+  Platform,
+  StyleSheet,
+  View,
+} from "react-native";
+import { SafeAreaProvider } from "react-native-safe-area-context";
+import { enableScreens } from "react-native-screens";
+import "../global.css";
 import i18n from "i18n/mobile";
+import { I18nextProvider } from "react-i18next";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
-import { LoaderProvider } from "@/contexts/LoaderContext";
+import { Toaster } from "sonner-native";
+import { VideoThumbnailGeneratorHost } from "@softsurgery/mobile-components";
+import { clearVideoThumbnailMemoryCache } from "@softsurgery/mobile-components/lib/video";
+import {
+  asyncStoragePersister,
+  queryClient,
+  shouldDehydrateQuery,
+} from "@/lib/query-client";
+import { KeyboardProvider } from "react-native-keyboard-controller";
+import { ApiProvider, type ApiClient } from "@softsurgery/contexts";
+import { api } from "@/lib/api";
+import { LoaderOverlay } from "@softsurgery/contexts/LoaderOverlay";
+import { useCustomCursor, usePreferencePersistStore } from "@softsurgery/hooks";
+import {
+  useWebThemeSync,
+  useVersionPersistStore,
+} from "@softsurgery/mobile-hooks";
+import { ForceUpdateGate } from "@/components/version/ForceUpdateGate";
+import { AppMonitorOverlay } from "@/components/monitor/AppMonitorOverlay";
+import { setAndroidNavigationBar } from "@softsurgery/mobile-components/lib/android-navigation-bar";
+import {
+  clearImageMemoryCache,
+  configureScreenOrientation,
+  isAndroidEdgeToEdgeNativelyEnabled,
+} from "@softsurgery/mobile-lib";
+import {
+  hslToHex,
+  PaletteProvider,
+  useApplicationVersionCheck,
+  useColorPalette,
+  useQueryParam,
+} from "@softsurgery/mobile-hooks";
 
-const DEFAULT_NOTIFICATION_IMAGE = require("@/assets/images/icon.png");
+const ANDROID_EDGE_TO_EDGE_NATIVE = isAndroidEdgeToEdgeNativelyEnabled();
 
-const apiClient: ApiClient = Object.assign(
-  createApiClient({
-    baseURL: process.env.EXPO_PUBLIC_API_BASE_URL ?? "",
-    delayMs: process.env.EXPO_PUBLIC_GLOBAL_DELAY
-      ? parseInt(process.env.EXPO_PUBLIC_GLOBAL_DELAY, 10)
-      : 0,
-    refreshPath: "/client-auth/refresh-token",
-    onUnauthorized: () => {
-      router.push("/");
-    },
-  }),
-  {
-    mediaStorage: {
-      getMediaById: (uploadId: number) => getUploadById(uploadId),
-    },
-  },
-);
-
-const notificationConfig: NotificationConfig = {
-  safeAreaClassNames: {
-    safearea: "flex-1 bg-card",
-    wrapper: "flex-1",
-  },
-  applicationHeaderClassNames: {
-    wrapper: "border-b border-border pb-2",
-  },
-  fallbackImageSource: DEFAULT_NOTIFICATION_IMAGE,
-  typeImageSources: {
-    [NotificationType.NEW_SIGNIN]: DEFAULT_NOTIFICATION_IMAGE,
-    [NotificationType.TEST]: DEFAULT_NOTIFICATION_IMAGE,
-  },
-  getNotificationDestination: (notification) => {
-    switch (String(notification.type)) {
-      case NotificationType.NEW_FOLLOWER: {
-        const userId = notification.payload?.userId;
-        if (!userId) return null;
-        return {
-          pathname: "/main/account/inspect-profile",
-          params: { id: String(userId) },
-        };
-      }
-      case NotificationType.NEW_SIGNIN:
-        return { pathname: "/main/account/inspect-profile" };
-      default:
-        return null;
-    }
-  },
-};
+if (Platform.OS === "web") {
+  enableScreens(true);
+}
 
 interface RootLayoutContentProps {
-  colorScheme: "light" | "dark";
+  isPreferenceReady: boolean;
+  isVersionReady: boolean;
 }
 
-function RootLayoutContent({ colorScheme }: RootLayoutContentProps) {
-  const insets = useSafeAreaInsets();
-  const isRTL = useRTL();
-  const { palette } = useColorPalette();
+function RootLayoutContent({
+  isPreferenceReady,
+  isVersionReady,
+}: RootLayoutContentProps) {
+  const { colorScheme, palette } = useColorPalette();
+  const { setColorScheme } = useColorScheme();
+  const { hasAppBackground, appBackgroundImages } = useLayoutConfig();
+  const forcedTheme = useQueryParam<"light" | "dark" | "system">("theme");
+  const forcedLanguage = useQueryParam<"en" | "fr" | "ar" | "system">("lang");
+  useWebThemeSync(colorScheme);
 
-  const [ready, setReady] = React.useState(false);
-
-  // Wait for navigation context to load
-  const navigationState = useRootNavigationState();
-  React.useEffect(() => {
-    if (navigationState) {
-      setReady(true);
-    }
-  }, [navigationState]);
-
-  if (!ready) return null;
-
-  return (
-    <ThemeProvider value={NAV_THEME[colorScheme ?? "light"]}>
-      <GestureHandlerRootView style={{ flex: 1, direction: "ltr" }}>
-        <View
-          className={cn("flex-1 light dark:dark bg-background")}
-          style={{
-            direction: "ltr",
-            paddingBottom: Platform.OS === "ios" ? 0 : insets.bottom,
-          }}
-        >
-          <StatusBar style={colorScheme === "dark" ? "light" : "dark"} />
-          <Stack
-            screenOptions={{
-              headerShown: false,
-              animation: isRTL ? "slide_from_left" : "slide_from_right",
-              // @ts-ignore: customAnimationOnGesture is supported by react-native-screens on iOS
-              customAnimationOnGesture: true,
-              fullScreenGestureEnabled: true,
-              contentStyle: {
-                flex: 1,
-                backgroundColor: hslToHex(palette.background),
-              },
-              headerStyle: {
-                backgroundColor: hslToHex(palette.card),
-              },
-              headerTintColor: hslToHex(palette.foreground),
-              headerTitleStyle: {
-                fontFamily: "Poppins-SemiBold",
-                fontSize: 18,
-                color: hslToHex(palette.foreground),
-              },
-            }}
-          />
-          <Toaster
-            duration={1000}
-            style={{
-              backgroundColor: hslToHex(palette.card),
-            }}
-          />
-          <PortalHost />
-        </View>
-      </GestureHandlerRootView>
-    </ThemeProvider>
+  const applyLanguage = React.useCallback(
+    (nextLanguage: "en" | "fr" | "ar" | "system") => {
+      usePreferencePersistStore.getState().setLanguage(nextLanguage);
+      const resolvedLang =
+        nextLanguage === "system"
+          ? (Localization.getLocales()[0]?.languageCode as
+              "en" | "fr" | "ar") || "en"
+          : nextLanguage;
+      void i18n.changeLanguage(resolvedLang);
+    },
+    [],
   );
-}
-
-export default function RootLayout() {
-  const { colorScheme } = useColorScheme();
-  const isPreferenceReady = usePreferencePersistStore((state) => state.isReady);
-  const language = usePreferencePersistStore((state) => state.language);
-
-  const resolvedLanguage = resolveAppLanguage(language);
-
-  if (isPreferenceReady && i18n.language !== resolvedLanguage) {
-    void i18n.changeLanguage(resolvedLanguage);
-  }
 
   React.useEffect(() => {
-    if (!isPreferenceReady) return;
+    if (!isPreferenceReady || !forcedTheme) return;
+    setColorScheme(forcedTheme);
+    usePreferencePersistStore.getState().setTheme(forcedTheme);
+  }, [isPreferenceReady, forcedTheme, setColorScheme]);
+
+  React.useEffect(() => {
+    if (!isPreferenceReady || !forcedLanguage) return;
+    applyLanguage(forcedLanguage);
+  }, [isPreferenceReady, forcedLanguage, applyLanguage]);
+
+  React.useEffect(() => {
+    if (Platform.OS !== "web" || typeof window === "undefined") return;
+
+    const handleMessage = (event: MessageEvent) => {
+      if (event.data?.type === "instanct:set-theme") {
+        const nextTheme = event.data.theme;
+        if (
+          nextTheme === "light" ||
+          nextTheme === "dark" ||
+          nextTheme === "system"
+        ) {
+          setColorScheme(nextTheme);
+          usePreferencePersistStore.getState().setTheme(nextTheme);
+        }
+      } else if (event.data?.type === "instanct:set-language") {
+        const nextLanguage = event.data.language;
+        if (
+          nextLanguage === "en" ||
+          nextLanguage === "fr" ||
+          nextLanguage === "ar" ||
+          nextLanguage === "system"
+        ) {
+          applyLanguage(nextLanguage);
+        }
+      }
+    };
+
+    window.addEventListener("message", handleMessage);
+    return () => window.removeEventListener("message", handleMessage);
+  }, [setColorScheme, applyLanguage]);
+  const { isChecking, hasConfirmedMandatoryUpdate } =
+    useApplicationVersionCheck();
+
+  React.useEffect(() => {
+    if (!isPreferenceReady || !isVersionReady || isChecking) return;
 
     void (async () => {
       try {
         await splashPrevented;
         await SplashScreen.hideAsync();
-      } catch {}
+      } catch {
+        // Splash may already be hidden (e.g. dev fast refresh).
+      }
     })();
-  }, [isPreferenceReady]);
+  }, [isPreferenceReady, isVersionReady, isChecking]);
 
-  if (!isPreferenceReady) return null;
+  React.useEffect(() => {
+    void SystemUI.setBackgroundColorAsync(hslToHex(palette.background)).catch(
+      () => {},
+    );
+    setAndroidNavigationBar(colorScheme === "dark" ? "dark" : "light");
+  }, [colorScheme, palette.background]);
+
+  useCustomCursor({
+    shape: "circle",
+    color: hslToHex(palette.foreground),
+    enabled:
+      Platform.OS === "web" &&
+      typeof window !== "undefined" &&
+      window.self !== window.top,
+    injectGlobalStyle: true,
+  });
+
+  React.useEffect(() => {
+    focusManager.setFocused(AppState.currentState === "active");
+    const subscription = AppState.addEventListener("change", (nextState) => {
+      focusManager.setFocused(nextState === "active");
+      if (nextState === "background") {
+        clearVideoThumbnailMemoryCache();
+        void clearImageMemoryCache();
+      }
+    });
+    const memorySubscription = AppState.addEventListener(
+      "memoryWarning",
+      () => {
+        clearVideoThumbnailMemoryCache();
+        void clearImageMemoryCache();
+        queryClient.removeQueries({ type: "inactive" });
+      },
+    );
+    return () => {
+      subscription.remove();
+      memorySubscription.remove();
+    };
+  }, []);
 
   return (
-    <PaletteProvider theme={THEME}>
-      <ThemeProvider value={NAV_THEME[colorScheme ?? "light"]}>
-        <PersistQueryClientProvider
-          client={queryClient}
-          persistOptions={{
-            persister: asyncStoragePersister,
-            maxAge: 1000 * 60 * 60 * 24,
-          }}
-        >
-          <KeyboardProvider statusBarTranslucent>
-            <SafeAreaProvider>
-              <ApiProvider client={apiClient}>
-                <NotificationConfigProvider value={notificationConfig}>
-                  <LoaderProvider>
-                    <RootLayoutContent colorScheme={colorScheme ?? "light"} />
-                  </LoaderProvider>
-                </NotificationConfigProvider>
-              </ApiProvider>
-            </SafeAreaProvider>
-          </KeyboardProvider>
-        </PersistQueryClientProvider>
-      </ThemeProvider>
-    </PaletteProvider>
+    <KeyboardProvider
+      {...(!ANDROID_EDGE_TO_EDGE_NATIVE
+        ? { statusBarTranslucent: true, navigationBarTranslucent: true }
+        : {})}
+    >
+      <GestureHandlerRootView style={{ flex: 1 }}>
+        <View className={cn("flex-1 light dark:dark bg-background")}>
+          {hasAppBackground && appBackgroundImages ? (
+            <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+              <Image
+                source={
+                  colorScheme === "dark"
+                    ? appBackgroundImages.dark
+                    : appBackgroundImages.light
+                }
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  opacity: colorScheme === "dark" ? 0.3 : 1,
+                }}
+                contentFit="cover"
+                contentPosition="bottom"
+                cachePolicy={APP_CONFIG.media.imageCachePolicy}
+              />
+            </View>
+          ) : null}
+          <StatusBar style={colorScheme === "dark" ? "light" : "dark"} />
+          {isChecking ? (
+            <View className="flex-1 items-center justify-center">
+              <ActivityIndicator size="large" />
+            </View>
+          ) : !hasConfirmedMandatoryUpdate ? (
+            <Stack
+              screenOptions={{
+                headerShown: false,
+                contentStyle: {
+                  flex: 1,
+                  backgroundColor: "transparent",
+                },
+                keyboardHandlingEnabled: true,
+                headerStyle: {
+                  backgroundColor: palette.background,
+                },
+                headerTintColor: palette.foreground,
+                headerTitleStyle: {
+                  fontSize: 20,
+                  color: palette.foreground,
+                },
+              }}
+            />
+          ) : null}
+          <Toaster
+            duration={1000}
+            style={{
+              backgroundColor: palette.card,
+            }}
+          />
+          <PortalHost />
+          <VideoThumbnailGeneratorHost />
+          <ForceUpdateGate />
+          <AppMonitorOverlay />
+        </View>
+      </GestureHandlerRootView>
+    </KeyboardProvider>
   );
 }
+
+function RootLayout() {
+  const { colorScheme } = useColorScheme();
+  const isPreferenceReady = usePreferencePersistStore((state) => state.isReady);
+  const isVersionReady = useVersionPersistStore((state) => state.isReady);
+  const monitorConfig = useBootstrapMonitorConfig();
+  const layoutConfig = useBootstrapLayoutConfig();
+  const chatConfig = useBootstrapChatConfig();
+  const navTheme = React.useMemo(() => {
+    const baseTheme = NAV_THEME[colorScheme ?? "light"];
+    return {
+      ...baseTheme,
+      colors: {
+        ...baseTheme.colors,
+        background: "transparent",
+      },
+    };
+  }, [colorScheme]);
+
+  React.useEffect(() => {
+    void configureScreenOrientation(APP_CONFIG.orientation);
+  }, []);
+
+  return (
+    <I18nextProvider i18n={i18n}>
+      <ApiProvider value={api as unknown as ApiClient}>
+        <PaletteProvider theme={THEME}>
+          <ThemeProvider value={navTheme}>
+            <PersistQueryClientProvider
+              client={queryClient}
+              persistOptions={{
+                persister: asyncStoragePersister,
+                maxAge: 1000 * 60 * 60 * 24,
+                dehydrateOptions: {
+                  shouldDehydrateQuery,
+                },
+              }}
+            >
+              <SafeAreaProvider>
+                <AppConfigProvider value={APP_CONFIG}>
+                  <MonitorConfigProvider value={monitorConfig}>
+                    <LayoutConfigProvider value={layoutConfig}>
+                      <ChatConfigProvider value={chatConfig}>
+                        <LoaderProvider>
+                          <RootLayoutContent
+                            isPreferenceReady={isPreferenceReady}
+                            isVersionReady={isVersionReady}
+                          />
+                          <LoaderOverlay />
+                        </LoaderProvider>
+                      </ChatConfigProvider>
+                    </LayoutConfigProvider>
+                  </MonitorConfigProvider>
+                </AppConfigProvider>
+              </SafeAreaProvider>
+            </PersistQueryClientProvider>
+          </ThemeProvider>
+        </PaletteProvider>
+      </ApiProvider>
+    </I18nextProvider>
+  );
+}
+
+export default RootLayout;
