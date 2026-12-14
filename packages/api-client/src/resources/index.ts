@@ -19,12 +19,14 @@ import { createUserResource } from "./users";
 import { createBugResource } from "./bug";
 import { createFeedbackResource } from "./feedback";
 import { createCurrentUserResource } from "./current-user";
+import { createChatResource } from "./chat";
 
 export function createResources(http: AxiosInstance) {
   return {
     auth: createAuthResource(http),
     appVersion: createAppVersionResource(http),
     currentUser: createCurrentUserResource(http),
+    chat: createChatResource(http),
     admin: {
       logger: createLoggerResource(http),
       permission: createPermissionResource(http),
