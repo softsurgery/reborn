@@ -133,9 +133,9 @@ export const ForceUpdateGate = () => {
       >
         <Card className="w-full max-w-sm rounded-3xl border border-border/80 bg-card p-6 shadow-lg">
           <View className="items-center">
-            {/* Instanct Logo */}
+            {/* Reborn Logo */}
             <Image
-              source={require("~/assets/images/logo.png")}
+              source={require("~/assets/images/icon.png")}
               style={{ width: 60, height: 60 }}
               contentFit="contain"
             />
