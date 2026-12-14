@@ -1,0 +1,10 @@
+reborngig.live
+www.reborngig.live
+app.reborngig.live
+api.reborngig.live
+app-dev.reborngig.live
+api-dev.reborngig.live
+landing-dev.reborngig.live
+mobile-dev.reborngig.live
+client.reborngig.live
+client-dev.reborngig.live
