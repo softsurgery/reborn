@@ -8,6 +8,7 @@ import { router } from "expo-router";
 import { useTranslation } from "i18n";
 import { AcceptTerms } from "./AcceptTerms";
 import { useSSO } from "api-client";
+import { useRTL } from "@softsurgery/mobile-hooks";
 
 export interface SSOButtonsProps {
   className?: string;
@@ -16,8 +17,19 @@ export interface SSOButtonsProps {
   acceptTermsRequired?: boolean;
 }
 
-const IconSlot = ({ children }: { children: React.ReactNode }) => (
-  <View className="absolute left-5 z-10 flex h-full justify-center items-center">
+const IconSlot = ({
+  children,
+  isRTL,
+}: {
+  children: React.ReactNode;
+  isRTL: boolean;
+}) => (
+  <View
+    className={cn(
+      "absolute z-10 flex h-full justify-center items-center",
+      isRTL ? "right-5" : "left-5",
+    )}
+  >
     {children}
   </View>
 );
@@ -29,6 +41,7 @@ export const SSOButtons = ({
   acceptTermsRequired = false,
 }: SSOButtonsProps) => {
   const { t } = useTranslation("auth");
+  const isRTL = useRTL();
   const { colorScheme } = useColorScheme();
   const [acceptedTerms, setAcceptedTerms] = React.useState(false);
 
@@ -57,7 +70,7 @@ export const SSOButtons = ({
           className="relative flex flex-row items-center justify-center rounded-xl h-14"
           onPress={signInWithApple}
         >
-          <IconSlot>
+          <IconSlot isRTL={isRTL}>
             <Image
               style={{ width: 24, height: 24 }}
               source={
@@ -81,7 +94,7 @@ export const SSOButtons = ({
         className="relative flex flex-row items-center justify-center rounded-xl h-14"
         onPress={signInWithGoogle}
       >
-        <IconSlot>
+        <IconSlot isRTL={isRTL}>
           <Image
             style={{ width: 24, height: 24 }}
             source={require("~/assets/images/google.png")}
@@ -100,7 +113,7 @@ export const SSOButtons = ({
         className="relative flex flex-row items-center justify-center rounded-xl h-14"
         onPress={signInWithLinkedIn}
       >
-        <IconSlot>
+        <IconSlot isRTL={isRTL}>
           <Image
             style={{ width: 24, height: 24 }}
             source={require("~/assets/images/linkedIn.png")}

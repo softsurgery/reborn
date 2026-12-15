@@ -12,6 +12,7 @@ import { SSOButtons } from "./SSOButtons";
 import { Rocket, Zap, ShieldCheck, Languages } from "lucide-react-native";
 import {
   useColorPalette,
+  useRTL,
   useScreenOrientation,
 } from "@softsurgery/mobile-hooks";
 import { ThemeToggle } from "@softsurgery/mobile-components";
@@ -46,6 +47,7 @@ export default function OnBoarding({ className }: OnBoardingProps) {
   const { safeAreaClassNames } = useLayoutConfig();
   const { t } = useTranslation("auth");
   const { palette, colorScheme } = useColorPalette();
+  const isRTL = useRTL();
   const { width, height } = useWindowDimensions();
   const { isLandscape } = useScreenOrientation();
   const ref = React.useRef<ICarouselInstance>(null);
@@ -76,8 +78,18 @@ export default function OnBoarding({ className }: OnBoardingProps) {
         showsVerticalScrollIndicator={false}
       >
         <View className="flex-1 flex flex-col justify-between py-4">
-          <View className="flex flex-row items-center justify-between">
-            <View className="flex flex-row gap-3 px-6 items-center">
+          <View
+            className={cn(
+              "flex items-center justify-between",
+              isRTL ? "flex-row-reverse" : "flex-row",
+            )}
+          >
+            <View
+              className={cn(
+                "flex gap-3 px-6 items-center",
+                isRTL ? "flex-row-reverse" : "flex-row",
+              )}
+            >
               <Image
                 source={require("@/assets/images/reborn.png")}
                 style={{
@@ -96,7 +108,12 @@ export default function OnBoarding({ className }: OnBoardingProps) {
                 Reborn
               </Text>
             </View>
-            <View className="flex flex-row items-center mr-4">
+            <View
+              className={cn(
+                "flex items-center",
+                isRTL ? "flex-row-reverse ml-4" : "flex-row mr-4",
+              )}
+            >
               <LanguageSwitcher
                 customTrigger={
                   <View className="mx-2">

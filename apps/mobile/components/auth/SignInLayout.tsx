@@ -21,6 +21,7 @@ import { toast } from "sonner-native";
 import { useTranslation } from "i18n";
 import { useLayoutConfig } from "@softsurgery/contexts";
 import { useAuthStore } from "api-client";
+import { useRTL } from "@softsurgery/mobile-hooks";
 
 interface SigninProps {
   className?: string;
@@ -30,6 +31,7 @@ export const SigninLayout = ({ className }: SigninProps) => {
   const { safeAreaClassNames, applicationHeaderClassNames } = useLayoutConfig();
   const api = useApi();
   const { t } = useTranslation("auth");
+  const isRTL = useRTL();
   const authStore = useAuthStore();
   const resetAuthStore = useAuthStore((s) => s.reset);
 
@@ -101,7 +103,12 @@ export const SigninLayout = ({ className }: SigninProps) => {
             <View className="flex flex-col gap-2 w-fit">
               <FormBuilder structure={signInFormStructure} />
 
-              <Text className="text-base font-bold ml-auto my-1">
+              <Text
+                className={cn(
+                  "text-base font-bold my-1",
+                  isRTL ? "mr-auto" : "ml-auto",
+                )}
+              >
                 {t("auth.signIn.forgotPassword")}
               </Text>
 
@@ -122,7 +129,12 @@ export const SigninLayout = ({ className }: SigninProps) => {
               <SSOButtons isSignInPending={isSignInPending} />
             </View>
 
-            <View className="flex flex-row gap-1 items-center justify-center mb-10">
+            <View
+              className={cn(
+                "flex gap-1 items-center justify-center mb-10",
+                isRTL ? "flex-row-reverse" : "flex-row",
+              )}
+            >
               <Text className="text-base">{t("auth.signIn.noAccount")}</Text>
               <Text
                 className="text-base font-bold"

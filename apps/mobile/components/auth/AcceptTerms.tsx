@@ -1,9 +1,9 @@
 import { cn } from "@softsurgery/lib";
 import { router } from "expo-router";
 import { View } from "react-native";
-import { Checkbox } from "@softsurgery/mobile-ui";
-import { Text } from "@softsurgery/mobile-ui";
+import { Text, Checkbox } from "@softsurgery/mobile-ui";
 import { useTranslation } from "i18n";
+import { useRTL } from "@softsurgery/mobile-hooks";
 
 interface AcceptTermsProps {
   className?: string;
@@ -19,14 +19,26 @@ export const AcceptTerms = ({
   disabled,
 }: AcceptTermsProps) => {
   const { t } = useTranslation("auth");
+  const isRTL = useRTL();
   return (
-    <View className={cn("flex flex-row items-center gap-2.5", className)}>
+    <View
+      className={cn(
+        "flex items-center gap-2.5",
+        isRTL ? "flex-row-reverse" : "flex-row",
+        className,
+      )}
+    >
       <Checkbox
         checked={checked}
         onCheckedChange={onCheckedChange}
         disabled={disabled}
       />
-      <Text className="flex-1 text-sm text-muted-foreground">
+      <Text
+        className={cn(
+          "flex-1 text-sm text-muted-foreground",
+          isRTL && "text-right",
+        )}
+      >
         {t("onBoarding.terms.iAccept")}{" "}
         <Text
           className="text-sm text-foreground underline"
