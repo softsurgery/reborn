@@ -16,7 +16,7 @@ import { FormBuilder } from "@softsurgery/mobile-form-builder";
 import { useJobApplyFormStructure } from "./useJobApplyFormStructure";
 import { useJobApplyStore } from "@/stores/useJobApplyStore";
 import { StableKeyboardAwareScrollView } from "@softsurgery/mobile-components";
-import { useKeyboardVisible } from "@softsurgery/mobile-components";
+import { useKeyboardVisible } from "@softsurgery/mobile-hooks";
 import { cn } from "@softsurgery/lib";
 import { RequestJobEntry } from "../details/RequestJobEntry";
 import { ServerErrorResponse } from "@/types";
