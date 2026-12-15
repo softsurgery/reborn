@@ -8,7 +8,7 @@ import { StableSafeAreaView } from "@softsurgery/mobile-components";
 import { cn } from "@softsurgery/lib";
 import { FollowingTab } from "./FollowingTab";
 import { FollowersTab } from "./FollowersTab";
-import { useColorPalette } from "@softsurgery/mobile-hooks";
+import { useColorPalette, useScreenOrientation } from "@softsurgery/mobile-hooks";
 import { useTranslation } from "i18n";
 
 interface SocialPortalProps {
@@ -18,6 +18,7 @@ interface SocialPortalProps {
 export const SocialPortal = ({ className }: SocialPortalProps) => {
   const { t } = useTranslation("menu");
   const { palette } = useColorPalette();
+  const { isLandscape } = useScreenOrientation();
   const layout = useWindowDimensions();
   const { id, tab } = useLocalSearchParams();
 
@@ -79,9 +80,13 @@ export const SocialPortal = ({ className }: SocialPortalProps) => {
           initialLayout={{ width: layout.width }}
           renderTabBar={(props) => (
             <TabBar
+              key={isLandscape ? "landscape" : "portrait"}
               {...props}
               scrollEnabled={false}
               options={tabOptions}
+              tabStyle={{
+                paddingVertical: isLandscape ? 4 : 8,
+              }}
               indicatorStyle={{
                 backgroundColor: palette?.primary,
               }}

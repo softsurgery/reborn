@@ -12,9 +12,7 @@ import {
   ResponseRefParamDto,
   ResponseUserDto,
 } from "@/types";
-import { useColorPalette } from "@softsurgery/mobile-hooks";
-import { hslToHex } from "@softsurgery/mobile-hooks";
-import { useRTL } from "@softsurgery/mobile-hooks";
+import { useColorPalette, hslToHex, useRTL, useScreenOrientation } from "@softsurgery/mobile-hooks";
 import { AboutTab } from "./sections/AboutTab";
 import { JobsTab } from "./sections/JobsTab";
 import { CareerTab } from "./sections/CareerTab";
@@ -32,6 +30,7 @@ interface ProfileTabsProps {
   handleScroll?: (e: NativeSyntheticEvent<NativeScrollEvent>) => void;
   scrollRef?: React.RefObject<any>;
   scrollToTop?: () => void;
+  initialWidth?: number;
 }
 
 export const ProfileTabs = ({
@@ -46,10 +45,12 @@ export const ProfileTabs = ({
   handleScroll,
   scrollRef,
   scrollToTop,
+  initialWidth,
 }: ProfileTabsProps) => {
   const { palette } = useColorPalette();
   const { t } = useTranslation("menu");
   const isRTL = useRTL();
+  const { isLandscape } = useScreenOrientation();
   const layout = useWindowDimensions();
   const [tabIndex, setTabIndex] = React.useState(0);
 
@@ -67,7 +68,7 @@ export const ProfileTabs = ({
 
   const tabOptions = React.useMemo(() => {
     const labelStyle = {
-      fontSize: 13,
+      fontSize: isLandscape ? 12 : 13,
       fontWeight: "600" as const,
       textTransform: "none" as const,
     };
@@ -161,12 +162,17 @@ export const ProfileTabs = ({
       }}
       renderScene={renderScene}
       onIndexChange={handleIndexChange}
-      initialLayout={{ width: layout.width }}
+      initialLayout={{ width: initialWidth ?? layout.width }}
       renderTabBar={(props) => (
         <TabBar
+          key={isLandscape ? "landscape" : "portrait"}
           {...props}
           scrollEnabled={false}
           options={tabOptions}
+          tabStyle={{
+            flex: 1,
+            paddingVertical: isLandscape ? 4 : 8,
+          }}
           activeColor={palette.foreground}
           inactiveColor={palette.mutedForeground}
           indicatorStyle={{

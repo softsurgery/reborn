@@ -5,7 +5,7 @@ import { RequestsList } from "./RequestList";
 import { StableSafeAreaView } from "@softsurgery/mobile-components";
 import { ApplicationHeader } from "@softsurgery/mobile-components";
 import { TabView, TabBar } from "react-native-tab-view";
-import { useColorPalette } from "@softsurgery/mobile-hooks";
+import { useColorPalette, useScreenOrientation } from "@softsurgery/mobile-hooks";
 import { AppHeaderBack } from "@softsurgery/mobile-components";
 
 type TabType = "incoming" | "outgoing";
@@ -22,6 +22,7 @@ export const Requests = ({
   onTabChange,
 }: RequestsProps) => {
   const { palette } = useColorPalette();
+  const { isLandscape } = useScreenOrientation();
   const layout = useWindowDimensions();
   const [tabIndex, setTabIndex] = React.useState(
     initialTab === "outgoing" ? 1 : 0,
@@ -105,9 +106,13 @@ export const Requests = ({
           initialLayout={{ width: layout.width }}
           renderTabBar={(props) => (
             <TabBar
+              key={isLandscape ? "landscape" : "portrait"}
               {...props}
               scrollEnabled={false}
               options={tabOptions}
+              tabStyle={{
+                paddingVertical: isLandscape ? 4 : 8,
+              }}
               activeColor={palette?.primary}
               inactiveColor={palette?.mutedForeground}
               indicatorStyle={{
