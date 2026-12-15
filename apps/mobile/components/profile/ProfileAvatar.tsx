@@ -1,46 +1,42 @@
 import React, { useRef, useMemo } from "react";
 import { ActionSheetRef } from "react-native-actions-sheet";
+import {
+  ThreeDotsActionSheet,
+  PhotoPreview,
+  PhotoPreviewRef,
+} from "@softsurgery/mobile-components";
 import * as Haptics from "expo-haptics";
-import { Keyboard } from "react-native";
-import Animated, { ZoomIn } from "react-native-reanimated";
-import { AnimatedPressable } from "../shared/AnimatedPressable";
+import { Keyboard, Pressable } from "react-native";
 import { Eye, Camera } from "lucide-react-native";
-import { PhotoPreview, PhotoPreviewRef } from "@softsurgery/mobile-components";
-import { api } from "@/api";
+import { useUploadMutation } from "@softsurgery/storage-consumer";
+import { useApi } from "@softsurgery/contexts";
+import { useRNServerImages } from "@softsurgery/storage-consumer/mobile";
+import { type ReactNativeUploadFile } from "@softsurgery/storage-consumer/mobile";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import * as ImagePicker from "expo-image-picker";
-import { useTranslation } from "i18n";
+import { useTranslation } from "react-i18next";
 import { toast } from "sonner-native";
-import {
-  ResponseUserDto,
-  Upload,
-  UpdateUserDto,
-  ServerErrorResponse,
-} from "@/types";
-import { useLoader } from "@/contexts/LoaderContext";
-import { useServerImages } from "@/hooks/content/useServerImages";
-import { identifyUserAvatar } from "@softsurgery/lib";
-import { useUploadMutation } from "@/hooks/content/useUploadMutation";
-import { ThreeDotsActionSheet } from "@softsurgery/mobile-components";
-import { cn } from "@softsurgery/lib";
+import { ResponseUserDto, Upload, UpdateUserDto } from "api-client";
+import type { ServerErrorResponse } from "@softsurgery/x-materials";
+import { useIsPickingPicture } from "@softsurgery/mobile-hooks";
+import { identifyUserAvatar } from "@softsurgery/um";
 
 interface ProfileAvatarProps {
-  className?: string;
   user: ResponseUserDto;
   currentUser: ResponseUserDto | null;
   onRefresh: () => void;
+  size?: number;
 }
 
 export const ProfileAvatar = ({
-  className,
   user,
   currentUser,
   onRefresh,
+  size = 100,
 }: ProfileAvatarProps) => {
+  const api = useApi();
   const { t } = useTranslation("menu");
   const queryClient = useQueryClient();
-  const [isPickingPicture, setIsPickingPicture] = React.useState(false);
-  const { setLoading } = useLoader();
 
   const sheetRef = useRef<ActionSheetRef>(null);
   const previewRef = useRef<PhotoPreviewRef>(null);
@@ -50,12 +46,12 @@ export const ProfileAvatar = ({
   const fallback = useMemo(() => identifyUserAvatar(user), [user]);
 
   const { uploads: profilePictureUploads, jsxArray: profilePictures } =
-    useServerImages({
+    useRNServerImages({
       ids: [user?.pictureId],
       fallbacks: [fallback],
       className: "rounded-full",
       wrapperClassName: "border border-border bg-background rounded-full",
-      size: { width: 100, height: 100 },
+      imageOptions: { width: size, height: size },
     });
   const profilePictureSource = profilePictureUploads?.[0];
 
@@ -78,7 +74,7 @@ export const ProfileAvatar = ({
   const { mutate: updateProfilePicture, isPending: isUpdatePending } =
     useMutation({
       mutationFn: (updateDto: UpdateUserDto) =>
-        api.client.updateCurrent(updateDto),
+        api.currentUser.update(updateDto),
       onSuccess: () => {
         queryClient.invalidateQueries({ queryKey: ["user", currentUser?.id] });
         queryClient.invalidateQueries({ queryKey: ["current-user"] });
@@ -100,16 +96,12 @@ export const ProfileAvatar = ({
       },
     });
 
-  React.useEffect(() => {
-    setLoading(isUploadPending || isUpdatePending || isPickingPicture);
-  }, [isUploadPending, isUpdatePending, isPickingPicture, setLoading]);
-
-  React.useEffect(() => {
-    return () => setLoading(false);
-  }, [setLoading]);
+  const { onPickStart, onPickEnd } = useIsPickingPicture(
+    isUploadPending || isUpdatePending,
+  );
 
   const handlePickPicture = async () => {
-    setIsPickingPicture(true);
+    onPickStart();
     try {
       const result = await ImagePicker.launchImageLibraryAsync({
         mediaTypes: ["images"],
@@ -121,17 +113,17 @@ export const ProfileAvatar = ({
       if (result.canceled) return;
 
       const asset = result.assets[0];
-      const fileLike = {
+      const fileLike: ReactNativeUploadFile = {
         uri: asset.uri,
-        name: asset.uri.split("/").pop() || "avatar.jpg",
+        name: asset.fileName || asset.uri.split("/").pop() || "avatar.jpg",
         type: asset.mimeType || "image/jpeg",
-      } as unknown as File;
+      };
 
       uploadProfilePicture({
         files: [fileLike],
       });
     } finally {
-      setIsPickingPicture(false);
+      onPickEnd();
     }
   };
 
@@ -147,15 +139,16 @@ export const ProfileAvatar = ({
   };
 
   return (
-    <Animated.View
-      entering={ZoomIn.duration(350).delay(100)}
-      className={cn("relative", className)}
-    >
-      <AnimatedPressable scaleTo={0.92} opacityTo={0.85} onPress={handlePress}>
+    <>
+      <Pressable className="active:opacity-85" onPress={handlePress}>
         {profilePictures[0]}
-      </AnimatedPressable>
+      </Pressable>
 
-      <PhotoPreview ref={previewRef} source={profilePictureSource} />
+      <PhotoPreview
+        ref={previewRef}
+        uploadId={user?.pictureId}
+        source={user?.pictureId ? undefined : profilePictureSource}
+      />
 
       <ThreeDotsActionSheet
         ref={sheetRef}
@@ -182,6 +175,6 @@ export const ProfileAvatar = ({
           },
         ]}
       />
-    </Animated.View>
+    </>
   );
 };

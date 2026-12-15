@@ -1,14 +1,13 @@
 import React from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { router } from "expo-router";
-import { useStartConversation } from "@/hooks/content/chat/useStartConversation";
 import { View } from "react-native";
 import { api } from "@/api";
 import { useFollowSystem } from "@/hooks/content/useFollowSystem";
 import { useCurrentUser } from "@/hooks/content/user/useCurrentUser";
 import { useIdentifiedUser } from "@/hooks/content/user/useIdentifiedUser";
 import { useSocialStat } from "@/hooks/content/user/useSocialStat";
-import { identifyUser, identifyUserAvatar } from "@softsurgery/lib";
+import { identifyUser, identifyUserAvatar } from "@softsurgery/um";
 import { ServerErrorResponse, UpdateUserDto } from "@/types";
 import { Text } from "@softsurgery/mobile-ui";
 import { cn } from "@softsurgery/lib";
@@ -27,8 +26,9 @@ import { ProfileStat } from "./ProfileStat";
 import { ProfileTabs } from "./ProfileTabs";
 import { useScrollableElement } from "@/hooks/useScrollableElement";
 import Animated, { FadeInUp } from "react-native-reanimated";
-import { useLoader } from "@/contexts/LoaderContext";
 import { useRTL } from "@softsurgery/mobile-hooks";
+import { useLoader } from "@softsurgery/contexts";
+import { useStartConversation } from "@softsurgery/chat-materials/mobile";
 
 interface InspectBaseProfileProps {
   className?: string;
@@ -91,9 +91,7 @@ export const InspectBaseProfile = ({
       },
     });
 
-  const { startConversation } = useStartConversation({
-    onMutate: () => setLoading(true),
-    onSettled: () => setLoading(false),
+  const { startConversation, isStartingConversation } = useStartConversation({
     onSuccess: (conversation) => {
       router.push({
         pathname: "/main/chat/conversation",

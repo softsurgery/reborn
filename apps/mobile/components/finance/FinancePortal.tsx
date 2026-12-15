@@ -21,7 +21,6 @@ import { StableSafeAreaView } from "@softsurgery/mobile-components";
 import { ApplicationHeader } from "@softsurgery/mobile-components";
 import { router } from "expo-router";
 import { useQueryClient } from "@tanstack/react-query";
-import { useNotificationContext } from "@/contexts/NotificationContext";
 import { useColorPalette } from "@softsurgery/mobile-hooks";
 import { Text } from "@softsurgery/mobile-ui";
 import { TransactionList } from "./transaction/TransactionList";
@@ -29,11 +28,12 @@ import { useBalance } from "@/hooks/content/finance/useBalance";
 import { useFinanceAuth } from "@/hooks/content/finance/useFinanceAuth";
 import { useFinanceStore } from "@/hooks/stores/useFinanceStore";
 import { useTranslation } from "i18n";
-import { triggerHaptic } from "@softsurgery/mobile-components";
 import { Icon } from "@softsurgery/mobile-ui";
 import { useRTL } from "@softsurgery/mobile-hooks";
 import { useScrollableElement } from "@/hooks/useScrollableElement";
 import { useDynamicListLimit } from "@/hooks/useDynamicListLimit";
+import { useNotificationContext } from "@softsurgery/notification-materials/mobile";
+import { triggerHaptic } from "@softsurgery/mobile-lib";
 
 interface FinancePortalProps {
   className?: string;

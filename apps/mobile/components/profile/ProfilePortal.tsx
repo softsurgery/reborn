@@ -1,16 +1,16 @@
 import React from "react";
-import { Bell, FlaskConical, Settings, User } from "lucide-react-native";
+import { Bell, FlaskConical, Settings } from "lucide-react-native";
 import { ApplicationHeader } from "@softsurgery/mobile-components";
 import { router } from "expo-router";
 import { StableSafeAreaView } from "@softsurgery/mobile-components";
 import { cn } from "@softsurgery/lib";
-import { useNotificationContext } from "@/contexts/NotificationContext";
 import { useTranslation } from "i18n";
 import { useCurrentUser } from "@/hooks/content/user/useCurrentUser";
 import { View } from "react-native";
 import { InspectBaseProfile } from "./BaseProfile";
 import { useColorPalette } from "@softsurgery/mobile-hooks";
 import { hslToHex } from "@softsurgery/mobile-hooks";
+import { useNotificationContext } from "@softsurgery/notification-materials/mobile";
 
 interface ProfilePortalProps {
   className?: string;

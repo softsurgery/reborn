@@ -12,9 +12,7 @@ import { Icon } from "@softsurgery/mobile-ui";
 import { Separator } from "@softsurgery/mobile-ui";
 import { Skeleton } from "@softsurgery/mobile-ui";
 import { Text } from "@softsurgery/mobile-ui";
-import { useNotificationContext } from "@/contexts/NotificationContext";
 import { useCurrentUser } from "@/hooks/content/user/useCurrentUser";
-import { identifyUser } from "@softsurgery/lib";
 import { cn } from "@softsurgery/lib";
 import { JobRequestStatus, ResponseJobRequestDto } from "@/types";
 import { QuickActions } from "./QuickActions";
@@ -23,6 +21,8 @@ import { StatCard } from "./StatCard";
 import { useScrollableElement } from "@/hooks/useScrollableElement";
 import { useColorPalette } from "@softsurgery/mobile-hooks";
 import { useRTL } from "@softsurgery/mobile-hooks";
+import { useNotificationContext } from "@softsurgery/notification-materials/mobile";
+import { identifyUser } from "@softsurgery/um";
 
 interface HomeProps {
   className?: string;

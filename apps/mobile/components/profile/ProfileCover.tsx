@@ -18,13 +18,13 @@ import {
   UpdateUserCoverDto,
   ServerErrorResponse,
 } from "@/types";
-import { useLoader } from "@/contexts/LoaderContext";
 import { useServerImages } from "@/hooks/content/useServerImages";
 import { Image, ImageSource } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
 import { useUploadMutation } from "@/hooks/content/useUploadMutation";
 import { ThreeDotsActionSheet } from "@softsurgery/mobile-components";
 import { useLuminance } from "@/hooks/useLuminance";
+import { useLoader } from "@softsurgery/contexts";
 
 interface ProfileCoverProps {
   user: ResponseUserDto;
