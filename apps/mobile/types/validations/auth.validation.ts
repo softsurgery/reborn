@@ -3,23 +3,23 @@ import { z } from "zod";
 export const requestSignInDtoSchema = z.object({
   email: z
     .string({
-      error: "Email is required.",
+      error: "auth.signIn.validation.emailRequired",
     })
     .min(3, {
-      message: "Email must be at least 3 characters long.",
+      message: "auth.signIn.validation.emailMin",
     })
     .max(255, {
-      message: "Email must be at most 255 characters long.",
+      message: "auth.signIn.validation.emailMax",
     }),
   password: z
     .string({
-      error: "Password is required.",
+      error: "auth.signIn.validation.passwordRequired",
     })
     .min(8, {
-      error: "Password must be at least 8 characters long.",
+      error: "auth.signIn.validation.passwordMin",
     })
     .max(32, {
-      error: "Password must be at most 32 characters long.",
+      error: "auth.signIn.validation.passwordMax",
     }),
 });
 
@@ -27,50 +27,50 @@ export const requestSignUpDtoSchema = z
   .object({
     firstName: z
       .string({
-        error: "First name is required.",
+        error: "auth.signUp.validation.firstNameRequired",
       })
-      .min(3, { message: "First name must be at least 3 characters long." })
-      .max(50, { message: "First name must be at most 50 characters long." }),
+      .min(3, { message: "auth.signUp.validation.firstNameMin" })
+      .max(50, { message: "auth.signUp.validation.firstNameMax" }),
     lastName: z
       .string({
-        error: "Last name is required.",
+        error: "auth.signUp.validation.lastNameRequired",
       })
-      .min(3, { message: "Last name must be at least 3 characters long." })
-      .max(50, { message: "Last name must be at most 50 characters long." }),
+      .min(3, { message: "auth.signUp.validation.lastNameMin" })
+      .max(50, { message: "auth.signUp.validation.lastNameMax" }),
     email: z
       .string({
-        error: "Email is required.",
+        error: "auth.signUp.validation.emailRequired",
       })
-      .min(3, { message: "Email must be at least 3 characters long." })
-      .max(255, { message: "Email must be at most 255 characters long." })
-      .email({ message: "Email must be a valid email address." }),
+      .min(3, { message: "auth.signUp.validation.emailMin" })
+      .max(255, { message: "auth.signUp.validation.emailMax" })
+      .email({ message: "auth.signUp.validation.emailInvalid" }),
 
     username: z
       .string({
-        error: "Username is required.",
+        error: "auth.signUp.validation.usernameRequired",
       })
-      .min(3, { message: "Username must be at least 3 characters long." })
-      .max(50, { message: "Username must be at most 50 characters long." }),
+      .min(3, { message: "auth.signUp.validation.usernameMin" })
+      .max(50, { message: "auth.signUp.validation.usernameMax" }),
 
     password: z
       .string({
-        error: "Password is required.",
+        error: "auth.signUp.validation.passwordRequired",
       })
-      .min(8, { message: "Password must be at least 8 characters long." })
-      .max(32, { message: "Password must be at most 32 characters long." }),
+      .min(8, { message: "auth.signUp.validation.passwordMin" })
+      .max(32, { message: "auth.signUp.validation.passwordMax" }),
 
     confirmPassword: z
       .string({
-        error: "Confirm password is required.",
+        error: "auth.signUp.validation.confirmPasswordRequired",
       })
       .min(8, {
-        message: "Confirm password must be at least 8 characters long.",
+        message: "auth.signUp.validation.confirmPasswordMin",
       })
       .max(32, {
-        message: "Confirm password must be at most 32 characters long.",
+        message: "auth.signUp.validation.confirmPasswordMax",
       }),
   })
   .refine((data) => data.password === data.confirmPassword, {
     path: ["confirmPassword"],
-    message: "Passwords must match.",
+    message: "auth.signUp.validation.passwordsMatch",
   });

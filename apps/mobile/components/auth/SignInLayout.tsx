@@ -18,7 +18,7 @@ import { FormBuilder } from "@softsurgery/mobile-form-builder";
 import { useSignInFormStructure } from "./useSigninFormStructure";
 import { SSOButtons } from "./SSOButtons";
 import { toast } from "sonner-native";
-import { useTranslation } from "react-i18next";
+import { useTranslation } from "i18n";
 import { useLayoutConfig } from "@softsurgery/contexts";
 import { useAuthStore } from "api-client";
 

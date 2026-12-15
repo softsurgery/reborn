@@ -1,4 +1,4 @@
-import { useTranslation } from "react-i18next";
+import { useTranslation } from "i18n";
 import {
   EmailFieldProps,
   Field,
@@ -26,7 +26,9 @@ export const useSignInFormStructure = ({
     placeholder: t("auth.signIn.placeholders.email"),
     variant: FieldVariant.EMAIL,
     className: "w-full",
-    error: t(store.signInRequestErrors.email?.[0]),
+    error: store.signInRequestErrors.email?.[0]
+      ? t(store.signInRequestErrors.email[0])
+      : undefined,
     props: {
       value: store.signInRequest.email,
       onChangeText: (value: string) => {
@@ -43,7 +45,10 @@ export const useSignInFormStructure = ({
     label: t("auth.signIn.labels.password"),
     description: t("auth.signIn.descriptions.password"),
     variant: FieldVariant.PASSWORD,
-    error: t(store.signInRequestErrors.password?.[0]),
+    placeholder: t("auth.signIn.placeholders.password"),
+    error: store.signInRequestErrors.password?.[0]
+      ? t(store.signInRequestErrors.password[0])
+      : undefined,
     props: {
       value: store.signInRequest.password,
       onChangeText: (text: string) => {

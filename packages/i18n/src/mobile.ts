@@ -34,6 +34,10 @@ import enJobs from "./locales/en/jobs.json";
 import frJobs from "./locales/fr/jobs.json";
 import arJobs from "./locales/ar/jobs.json";
 
+import enAuth from "./locales/en/auth.json";
+import frAuth from "./locales/fr/auth.json";
+import arAuth from "./locales/ar/auth.json";
+
 const resources = {
   en: {
     common: enCommon,
@@ -44,6 +48,7 @@ const resources = {
     home: enHome,
     chat: enChat,
     jobs: enJobs,
+    auth: enAuth,
   },
   fr: {
     common: frCommon,
@@ -54,6 +59,7 @@ const resources = {
     home: frHome,
     chat: frChat,
     jobs: frJobs,
+    auth: frAuth,
   },
   ar: {
     common: arCommon,
@@ -64,21 +70,30 @@ const resources = {
     home: arHome,
     chat: arChat,
     jobs: arJobs,
+    auth: arAuth,
   },
 };
 
 const locales = Localization.getLocales();
 const languageCode =
-  locales[0]?.languageCode ||
-  locales[0]?.languageTag?.split("-")[0] ||
-  "en";
+  locales[0]?.languageCode || locales[0]?.languageTag?.split("-")[0] || "en";
 
 i18n.use(initReactI18next).init({
   compatibilityJSON: "v4",
   resources,
   lng: languageCode,
   fallbackLng: "en",
-  ns: ["common", "notifications", "settings", "menu", "home", "finance", "chat", "jobs"],
+  ns: [
+    "common",
+    "notifications",
+    "settings",
+    "menu",
+    "home",
+    "finance",
+    "chat",
+    "jobs",
+    "auth",
+  ],
   defaultNS: "common",
   interpolation: { escapeValue: false },
 });

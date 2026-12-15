@@ -1,4 +1,5 @@
 import { cn } from "@softsurgery/lib";
+import { useTranslation } from "i18n";
 import {
   EmailFieldProps,
   Field,
@@ -35,18 +36,22 @@ export const useSignUpFormStructure = ({
   emailValidation: { emailError, isEmailTaken, isCheckingEmail },
   isPending,
 }: useSignUpFormStructureProps) => {
+  const { t } = useTranslation("auth");
+
   // firstName
   const firstnameField: Field = {
     id: "firstName",
-    label: "Firstname",
-    description: "Tell us your first name.",
-    placeholder: "Please enter your first name",
+    label: t("auth.signUp.labels.firstName"),
+    description: t("auth.signUp.descriptions.firstName"),
+    placeholder: t("auth.signUp.placeholders.firstName"),
     variant: FieldVariant.TEXT,
     className:
       store.signUpRequest.firstName && !store.signUpRequestErrors.firstName?.[0]
         ? "border border-green-500"
         : "",
-    error: store.signUpRequestErrors?.firstName?.[0],
+    error: store.signUpRequestErrors?.firstName?.[0]
+      ? t(store.signUpRequestErrors.firstName[0])
+      : undefined,
     props: {
       value: store.signUpRequest.firstName,
       onChangeText: (text: string) => {
@@ -60,15 +65,17 @@ export const useSignUpFormStructure = ({
   // lastName
   const lastnameField: Field = {
     id: "lastName",
-    label: "Lastname",
-    description: "Tell us your last name.",
-    placeholder: "Please enter your last name",
+    label: t("auth.signUp.labels.lastName"),
+    description: t("auth.signUp.descriptions.lastName"),
+    placeholder: t("auth.signUp.placeholders.lastName"),
     variant: FieldVariant.TEXT,
     className:
       store.signUpRequest.lastName && !store.signUpRequestErrors.lastName?.[0]
         ? "border border-green-500"
         : "",
-    error: store.signUpRequestErrors?.lastName?.[0],
+    error: store.signUpRequestErrors?.lastName?.[0]
+      ? t(store.signUpRequestErrors.lastName[0])
+      : undefined,
     props: {
       value: store.signUpRequest.lastName,
       onChangeText: (text: string) => {
@@ -81,12 +88,12 @@ export const useSignUpFormStructure = ({
 
   // email
   const emailFieldDescription = !store.signUpRequest.email
-    ? "This will be used for logging in and account recovery"
+    ? t("auth.signUp.descriptions.emailDefault")
     : isCheckingEmail
-      ? "Checking availability..."
+      ? t("auth.signUp.descriptions.emailChecking")
       : isEmailTaken
-        ? "E-mail already taken"
-        : "This e-mail is available";
+        ? t("auth.signUp.descriptions.emailTaken")
+        : t("auth.signUp.descriptions.emailAvailable");
 
   const emailFieldClassName = cn(
     !emailError &&
@@ -100,14 +107,15 @@ export const useSignUpFormStructure = ({
 
   const emailFieldError =
     store.signUpRequest.email.length > 0
-      ? emailError || (isEmailTaken ? "E-mail is already taken" : "")
+      ? (emailError ? t(emailError) : "") ||
+        (isEmailTaken ? t("auth.signUp.errors.emailTaken") : "")
       : "";
 
   const emailField: Field = {
     id: "email",
-    label: "E-mail",
+    label: t("auth.signUp.labels.email"),
     description: emailFieldDescription,
-    placeholder: "Please enter your e-mail",
+    placeholder: t("auth.signUp.placeholders.email"),
     variant: FieldVariant.EMAIL,
     className: emailFieldClassName,
     error: emailFieldError,
@@ -123,12 +131,12 @@ export const useSignUpFormStructure = ({
 
   // username
   const usernameFieldDescription = !store.signUpRequest.username
-    ? "Choose a unique username for your profile"
+    ? t("auth.signUp.descriptions.usernameDefault")
     : isCheckingUsername
-      ? "Checking availability..."
+      ? t("auth.signUp.descriptions.usernameChecking")
       : isUsernameTaken
-        ? "Username already taken"
-        : "This username is available";
+        ? t("auth.signUp.descriptions.usernameTaken")
+        : t("auth.signUp.descriptions.usernameAvailable");
 
   const usernameFieldClassName = cn(
     "w-full",
@@ -140,14 +148,15 @@ export const useSignUpFormStructure = ({
 
   const usernameFieldError =
     store.signUpRequest.username.length > 0
-      ? usernameError || (isUsernameTaken ? "Username is already taken" : "")
+      ? (usernameError ? t(usernameError) : "") ||
+        (isUsernameTaken ? t("auth.signUp.errors.usernameTaken") : "")
       : "";
 
   const usernameField: Field<TextFieldProps> = {
     id: "username",
-    label: "Username",
+    label: t("auth.signUp.labels.username"),
     description: usernameFieldDescription,
-    placeholder: "Please enter your username",
+    placeholder: t("auth.signUp.placeholders.username"),
     variant: FieldVariant.TEXT,
     className: usernameFieldClassName,
     error: usernameFieldError,
@@ -164,15 +173,17 @@ export const useSignUpFormStructure = ({
   // password
   const passwordField: Field = {
     id: "password",
-    label: "Password",
-    description: "Enter your password",
-    placeholder: "Please enter your password (8+ characters)",
+    label: t("auth.signUp.labels.password"),
+    description: t("auth.signUp.descriptions.password"),
+    placeholder: t("auth.signUp.placeholders.password"),
     variant: FieldVariant.PASSWORD,
     className:
       store.signUpRequest.password && !store.signUpRequestErrors.password?.[0]
         ? "border border-green-500"
         : "",
-    error: store.signUpRequestErrors?.password?.[0],
+    error: store.signUpRequestErrors?.password?.[0]
+      ? t(store.signUpRequestErrors.password[0])
+      : undefined,
     props: {
       value: store.signUpRequest.password,
       onChangeText: (text: string) => {
@@ -186,16 +197,18 @@ export const useSignUpFormStructure = ({
   // confirmPassword
   const confirmPasswordField: Field = {
     id: "confirmPassword",
-    label: "Confirm Password",
-    description: "Re-enter your password",
-    placeholder: "Please confirm your password",
+    label: t("auth.signUp.labels.confirmPassword"),
+    description: t("auth.signUp.descriptions.confirmPassword"),
+    placeholder: t("auth.signUp.placeholders.confirmPassword"),
     variant: FieldVariant.PASSWORD,
     className:
       store.utilities.confirmPassword &&
       !store.signUpRequestErrors.confirmPassword?.[0]
         ? "border border-green-500"
         : "",
-    error: store.signUpRequestErrors?.confirmPassword?.[0],
+    error: store.signUpRequestErrors?.confirmPassword?.[0]
+      ? t(store.signUpRequestErrors.confirmPassword[0])
+      : undefined,
     props: {
       value: store.utilities.confirmPassword,
       onChangeText: (text: string) => {

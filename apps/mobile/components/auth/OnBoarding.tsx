@@ -18,25 +18,22 @@ import { ThemeToggle } from "@softsurgery/mobile-components";
 import { LanguageSwitcher } from "@softsurgery/mobile-components";
 import { Text, Icon } from "@softsurgery/mobile-ui";
 import { useLayoutConfig } from "@softsurgery/contexts";
-import { useTranslation } from "react-i18next";
+import { useTranslation } from "i18n";
 
 const ONBOARDING_DATA = [
   {
-    title: "Welcome to Reborn",
-    description:
-      "Experience the next generation of connectivity with our cutting-edge platform tailored just for you.",
+    titleKey: "onBoarding.slides.welcome.title",
+    descriptionKey: "onBoarding.slides.welcome.description",
     icon: Rocket,
   },
   {
-    title: "Seamless Integration",
-    description:
-      "Sync your data effortlessly and enjoy a flawless experience across all your devices, anywhere, anytime.",
+    titleKey: "onBoarding.slides.integration.title",
+    descriptionKey: "onBoarding.slides.integration.description",
     icon: Zap,
   },
   {
-    title: "Secure & Private",
-    description:
-      "Your privacy is our top priority. We employ industry-leading security to keep your information safe.",
+    titleKey: "onBoarding.slides.security.title",
+    descriptionKey: "onBoarding.slides.security.description",
     icon: ShieldCheck,
   },
 ];
@@ -47,7 +44,7 @@ interface OnBoardingProps {
 
 export default function OnBoarding({ className }: OnBoardingProps) {
   const { safeAreaClassNames } = useLayoutConfig();
-  const { t } = useTranslation("explore");
+  const { t } = useTranslation("auth");
   const { palette, colorScheme } = useColorPalette();
   const { width, height } = useWindowDimensions();
   const { isLandscape } = useScreenOrientation();
@@ -145,7 +142,7 @@ export default function OnBoarding({ className }: OnBoardingProps) {
                         isLandscape ? "text-xl mb-1" : "text-3xl mb-4",
                       )}
                     >
-                      {item.title}
+                      {t(item.titleKey)}
                     </Text>
                     <Text
                       className={cn(
@@ -153,7 +150,7 @@ export default function OnBoarding({ className }: OnBoardingProps) {
                         isLandscape ? "text-xs" : "text-base",
                       )}
                     >
-                      {item.description}
+                      {t(item.descriptionKey)}
                     </Text>
                   </View>
                 );

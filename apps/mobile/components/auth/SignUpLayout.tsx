@@ -17,12 +17,14 @@ import { useUploadMutation } from "@/hooks/content/useUploadMutation";
 import { useSignUpFormStructure } from "./useSignUpFormStructure";
 import { useScreenOrientation } from "@softsurgery/mobile-hooks";
 import { useAuthStore, useAuthValidation } from "api-client";
+import { useTranslation } from "i18n";
 
 interface SignupLayoutProps {
   className?: string;
 }
 
 export const SignupLayout = ({ className }: SignupLayoutProps) => {
+  const { t } = useTranslation("auth");
   const authStore = useAuthStore();
   const { isLandscape } = useScreenOrientation();
 
@@ -35,7 +37,7 @@ export const SignupLayout = ({ className }: SignupLayoutProps) => {
     },
     onError: (error: ServerErrorResponse) => {
       toast.error(
-        error.response?.data?.message || "Failed to upload image",
+        error.response?.data?.message || t("auth.signUp.toasts.uploadError"),
         {},
       );
     },
@@ -60,12 +62,12 @@ export const SignupLayout = ({ className }: SignupLayoutProps) => {
   const { mutate: signUp, isPending: isSignUpPending } = useMutation({
     mutationFn: async () => api.auth.signUp(authStore.signUpRequest),
     onSuccess: () => {
-      toast.success("Account created successfully! Please sign in.");
+      toast.success(t("auth.signUp.toasts.success"));
       router.push("/auth/sign-in");
     },
     onError: (error: ServerErrorResponse) => {
       const message =
-        error.response?.data?.message || "Failed to create account";
+        error.response?.data?.message || t("auth.signUp.toasts.error");
       toast.error(message);
     },
   });
@@ -106,9 +108,8 @@ export const SignupLayout = ({ className }: SignupLayoutProps) => {
             }}
             steps={[
               {
-                title: "Introduce Yourself",
-                description:
-                  "Start by providing the basic details about yourself.",
+                title: t("auth.signUp.steps.personalInfo.title"),
+                description: t("auth.signUp.steps.personalInfo.description"),
                 component: <FormBuilder structure={signUpFormStructure} />,
                 validation: step1Validation,
               },
@@ -123,7 +124,7 @@ export const SignupLayout = ({ className }: SignupLayoutProps) => {
             closingActions={[
               {
                 id: "create-account",
-                label: "Create My Account",
+                label: t("auth.signUp.actions.createAccount"),
                 onPress: () => signUp(),
                 disabled: isSignUpPending,
               },

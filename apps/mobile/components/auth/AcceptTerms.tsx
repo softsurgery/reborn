@@ -27,22 +27,19 @@ export const AcceptTerms = ({
         disabled={disabled}
       />
       <Text className="flex-1 text-sm text-muted-foreground">
-        {/* {t("onBoarding.terms.iAccept")} */}I accept the{" "}
+        {t("onBoarding.terms.iAccept")}{" "}
         <Text
           className="text-sm text-foreground underline"
           onPress={() => router.push("/auth/legal?type=terms")}
         >
-          {/* {t("onBoarding.terms.termsOfUse")} */}
-          Terms of Use
+          {t("onBoarding.terms.termsOfUse")}
         </Text>{" "}
-        {/* {t("onBoarding.terms.and")}  */}
-        and{" "}
+        {t("onBoarding.terms.and")}{" "}
         <Text
           className="text-sm text-foreground underline"
           onPress={() => router.push("/auth/legal?type=privacy")}
         >
-          {/* {t("onBoarding.terms.privacyPolicy")} */}
-          Privacy Policy
+          {t("onBoarding.terms.privacyPolicy")}
         </Text>
         .
       </Text>

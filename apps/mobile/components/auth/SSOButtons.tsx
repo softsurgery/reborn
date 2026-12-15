@@ -5,7 +5,7 @@ import { cn } from "@softsurgery/lib";
 import { DividedText } from "@softsurgery/mobile-components";
 import { Button, Text } from "@softsurgery/mobile-ui";
 import { router } from "expo-router";
-import { useTranslation } from "react-i18next";
+import { useTranslation } from "i18n";
 import { AcceptTerms } from "./AcceptTerms";
 import { useSSO } from "api-client";
 
@@ -28,7 +28,7 @@ export const SSOButtons = ({
   isSignInPending = false,
   acceptTermsRequired = false,
 }: SSOButtonsProps) => {
-  const { t } = useTranslation("explore");
+  const { t } = useTranslation("auth");
   const { colorScheme } = useColorScheme();
   const [acceptedTerms, setAcceptedTerms] = React.useState(false);
 
