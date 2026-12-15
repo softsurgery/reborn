@@ -82,10 +82,6 @@ export const TransactionList = ({
 
   const isLoading = isLoadingTx && isLoadingFundTx;
 
-  if (isLoading) {
-    return <ActivityIndicator size="large" className="mt-8" />;
-  }
-
   const renderItem = React.useCallback(
     ({ item }: any) => (
       <TransactionListItem className={cn(classNames?.item)} item={item} />
@@ -106,6 +102,10 @@ export const TransactionList = ({
     ),
     [t]
   );
+
+  if (isLoading) {
+    return <ActivityIndicator size="large" className="mt-8" />;
+  }
 
   return (
     <View className={cn(classNames?.wrapper)}>
