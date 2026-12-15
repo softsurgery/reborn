@@ -5,7 +5,7 @@ import * as Haptics from "expo-haptics";
 import { Briefcase, ChevronRight } from "lucide-react-native";
 import { Text } from "@softsurgery/mobile-ui";
 import { Icon } from "@softsurgery/mobile-ui";
-import { useServerImages } from "@/hooks/content/useServerImages";
+import { useRNServerImages } from "@softsurgery/storage-consumer/mobile";
 import { ResponseJobDto } from "@/types";
 import { cn } from "@softsurgery/lib";
 
@@ -28,10 +28,10 @@ export const RequestJobEntry = ({
 
   const {
     jsxArray: [coverJsx],
-  } = useServerImages({
+  } = useRNServerImages({
     ids: [coverUploadId],
-    enabled: !!coverUploadId,
-    size: { width: 56, height: 56 },
+    imageOptions: { width: 56, height: 56 },
+    wrapperClassName: "rounded-xl",
     className: "rounded-xl w-full h-full",
   });
 

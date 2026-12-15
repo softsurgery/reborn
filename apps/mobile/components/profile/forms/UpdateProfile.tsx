@@ -29,7 +29,7 @@ import {
 } from "@softsurgery/mobile-components";
 import { toast } from "sonner-native";
 import { useTranslation } from "i18n";
-import { useServerImages } from "@/hooks/content/useServerImages";
+import { useRNServerImages } from "@softsurgery/storage-consumer/mobile";
 
 interface UpdateProfileProps {
   className?: string;
@@ -133,10 +133,10 @@ export const UpdateProfile = ({ className }: UpdateProfileProps) => {
     };
   }, [currentUser]);
 
-  const { uploads: profileUploads } = useServerImages({
+  const { uploads: profileUploads } = useRNServerImages({
     ids: [currentUser?.pictureId],
     fallbacks: [fallback],
-    size: { width: 100, height: 100 },
+    imageOptions: { width: 100, height: 100 },
   });
 
   React.useEffect(() => {

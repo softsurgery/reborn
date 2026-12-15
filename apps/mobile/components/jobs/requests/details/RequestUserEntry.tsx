@@ -5,10 +5,10 @@ import * as Haptics from "expo-haptics";
 import { ChevronRight } from "lucide-react-native";
 import { Text } from "@softsurgery/mobile-ui";
 import { Icon } from "@softsurgery/mobile-ui";
-import { identifyUser, identifyUserAvatar } from "@softsurgery/lib";
-import { useServerImages } from "@/hooks/content/useServerImages";
+import { useRNServerImages } from "@softsurgery/storage-consumer/mobile";
 import { ResponseUserDto } from "@/types";
 import { cn } from "@softsurgery/lib";
+import { identifyUser, identifyUserAvatar } from "@softsurgery/um";
 
 interface RequestUserEntryProps {
   user?: ResponseUserDto;
@@ -23,9 +23,9 @@ export const RequestUserEntry = ({
 }: RequestUserEntryProps) => {
   const {
     jsxArray: [profilePicture],
-  } = useServerImages({
+  } = useRNServerImages({
     ids: [user?.pictureId],
-    size: { width: 48, height: 48 },
+    imageOptions: { width: 48, height: 48 },
     fallbacks: [identifyUserAvatar(user)],
     className: "rounded-full border border-border",
   });

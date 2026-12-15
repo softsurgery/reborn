@@ -21,7 +21,7 @@ import { useIsJobSaved } from "@/hooks/content/job/useIsJobSaved";
 import { Button } from "@softsurgery/mobile-ui";
 import { Icon } from "@softsurgery/mobile-ui";
 import { Badge } from "@softsurgery/mobile-ui";
-import { useServerImages } from "@/hooks/content/useServerImages";
+import { useRNServerImages } from "@softsurgery/storage-consumer/mobile";
 import { useColorPalette } from "@softsurgery/mobile-hooks";
 import { useRTL } from "@softsurgery/mobile-hooks";
 import {
@@ -86,17 +86,14 @@ export const JobCard = ({
 
   const {
     uploads: [upload],
-    isPending: isUploadPending,
-  } = useServerImages({
+  } = useRNServerImages({
     ids: [coverId],
-    enabled: !!coverId,
   });
 
   const {
     uploads: [authorPicture],
-  } = useServerImages({
+  } = useRNServerImages({
     ids: [job.postedBy?.pictureId],
-    enabled: !!job.postedBy?.pictureId,
   });
 
   React.useEffect(() => {
@@ -144,9 +141,7 @@ export const JobCard = ({
           style={{ width: THUMBNAIL_SIZE, height: THUMBNAIL_SIZE }}
           className="overflow-hidden rounded-xl bg-muted"
         >
-          {coverId && isUploadPending ? (
-            <Skeleton className="h-full w-full" />
-          ) : coverId && upload ? (
+          {coverId && upload ? (
             <Image
               source={upload as ImageSource}
               style={{ width: "100%", height: "100%" }}

@@ -12,7 +12,7 @@ import {
 import { useFollowSystem } from "@/hooks/content/useFollowSystem";
 import { cn } from "@softsurgery/lib";
 import { ResponseUserDto, ServerErrorResponse } from "@/types";
-import { useServerImages } from "@/hooks/content/useServerImages";
+import { useRNServerImages } from "@softsurgery/storage-consumer/mobile";
 import { toast } from "sonner-native";
 import { useColorPalette } from "@softsurgery/mobile-hooks";
 
@@ -83,10 +83,10 @@ export const UserEntry = ({
 
   const {
     jsxArray: [profilePicture],
-  } = useServerImages({
+  } = useRNServerImages({
     ids: [user?.pictureId],
     fallbacks: [identifyUserAvatar(user)],
-    size: { width: 50, height: 50 },
+    imageOptions: { width: 50, height: 50 },
     className: "rounded-full",
   });
 

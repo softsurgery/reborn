@@ -8,7 +8,7 @@ import { Text } from "@softsurgery/mobile-ui";
 import { identifyUser, identifyUserAvatar } from "@softsurgery/um";
 import { cn } from "@softsurgery/lib";
 import { useColorPalette } from "@softsurgery/mobile-hooks";
-import { useServerImages } from "@/hooks/content/useServerImages";
+import { useRNServerImages } from "@softsurgery/storage-consumer/mobile";
 import { ResponseJobDto, ResponseJobMetadataDto } from "@/types";
 
 interface JobClientInformationProps {
@@ -28,12 +28,11 @@ export const JobClientInformation = ({
 
   const {
     jsxArray: [clientAvatar],
-  } = useServerImages({
-    ids: [job?.postedBy?.pictureId],
+  } = useRNServerImages({
+    ids: [!profilePicture && job?.postedBy ? job.postedBy.pictureId : undefined],
     className: "rounded-full",
     fallbacks: [identifyUserAvatar(job?.postedBy)],
-    size: { width: 40, height: 40 },
-    enabled: !profilePicture && !!job?.postedBy,
+    imageOptions: { width: 40, height: 40 },
   });
 
   const avatarToRender = profilePicture ?? clientAvatar;

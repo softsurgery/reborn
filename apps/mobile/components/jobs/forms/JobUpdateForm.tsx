@@ -28,7 +28,7 @@ import { useUploadMutation } from "@/hooks/content/useUploadMutation";
 import { UpdateGenericUploadDto, Upload } from "@/types/upload";
 import { useJob } from "@/hooks/content/job/useJob";
 import { useUpdateJobFormStructure } from "./useUpdateJobFormStructure";
-import { useServerImages } from "@/hooks/content/useServerImages";
+import { useRNServerImages } from "@softsurgery/storage-consumer/mobile";
 import { extractImageFiles } from "@/lib/uploads";
 import { useBalance } from "@/hooks/content/finance/useBalance";
 import { BudgetWarning } from "./BudgetWarning";
@@ -49,7 +49,7 @@ export const JobUpdateForm = ({ className, id }: JobUpdateFormProps) => {
     isPending: isLocationPending,
   } = useLiveGeolocation();
   const jobStore = useJobStore();
-  
+
   const { data: balanceData, isPending: isBalancePending } = useBalance();
 
   const { job, isJobPending } = useJob({
@@ -65,9 +65,8 @@ export const JobUpdateForm = ({ className, id }: JobUpdateFormProps) => {
     [job?.uploads],
   );
 
-  const { uploads, isPending: isImagesPending } = useServerImages({
+  const { uploads } = useRNServerImages({
     ids: uploadIds,
-    enabled: uploadIds.length > 0,
   });
 
   const extractedImages = React.useMemo(
@@ -78,11 +77,11 @@ export const JobUpdateForm = ({ className, id }: JobUpdateFormProps) => {
   const hydratedJobId = React.useRef<string | null>(null);
 
   React.useEffect(() => {
-    if (!job?.id || isImagesPending) return;
+    if (!job?.id) return;
     if (hydratedJobId.current === job.id) return;
     jobStore.set("images", extractedImages);
     hydratedJobId.current = job.id;
-  }, [job?.id, extractedImages, isImagesPending]);
+  }, [job?.id, extractedImages]);
 
   React.useEffect(() => {
     if (job) {
@@ -113,7 +112,12 @@ export const JobUpdateForm = ({ className, id }: JobUpdateFormProps) => {
           .then((results) => {
             if (results && results.length > 0) {
               const place = results[0];
-              const parts = [place.street, place.city, place.region, place.country]
+              const parts = [
+                place.street,
+                place.city,
+                place.region,
+                place.country,
+              ]
                 .filter(Boolean)
                 .filter((part, index, self) => self.indexOf(part) === index);
               if (parts.length > 0) {

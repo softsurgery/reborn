@@ -15,7 +15,7 @@ import {
 } from "lucide-react-native";
 import { Text } from "@softsurgery/mobile-ui";
 import { Icon } from "@softsurgery/mobile-ui";
-import { useServerImages } from "@/hooks/content/useServerImages";
+import { useRNServerImages } from "@softsurgery/storage-consumer/mobile";
 import {
   identifyUser,
   identifyUserAvatar,
@@ -51,9 +51,8 @@ export const ProfileQuickMenuActionSheet = forwardRef<
     [currentUser],
   );
 
-  const { uploads } = useServerImages({
+  const { uploads } = useRNServerImages({
     ids: [currentUser?.pictureId],
-    enabled: !!currentUser?.pictureId,
   });
   const upload = uploads?.[0];
 

@@ -19,11 +19,9 @@ import {
 } from "lucide-react-native";
 import * as Haptics from "expo-haptics";
 import { ActionSheetRef } from "react-native-actions-sheet";
-import { cn } from "@softsurgery/lib";
-import { identifyUser, identifyUserAvatar } from "@softsurgery/lib";
-import { useServerImages } from "@/hooks/content/useServerImages";
+import { cn, dateUtils } from "@softsurgery/lib";
+import { useRNServerImages } from "@softsurgery/storage-consumer/mobile";
 import { JobRequestStatus, ResponseJobRequestDto } from "@/types";
-import { timeAgo } from "@softsurgery/mobile-components";
 import { useColorPalette } from "@softsurgery/mobile-hooks";
 import {
   Avatar,
@@ -33,6 +31,7 @@ import {
 import { ThreeDotsActionSheet } from "@softsurgery/mobile-components";
 import { useJobRequestActions } from "@/hooks/content/job/useJobRequestActions";
 import { WithdrawJobRequestActionSheet } from "./details/action-sheets/WithdrawJobRequestActionSheet";
+import { identifyUser, identifyUserAvatar } from "@softsurgery/um";
 
 interface OutgoingRequestEntryProps {
   className?: string;
@@ -60,9 +59,8 @@ export const OutgoingRequestEntry = ({
   // Client picture URL
   const {
     uploads: [clientPicture],
-  } = useServerImages({
+  } = useRNServerImages({
     ids: [clientUser?.pictureId],
-    enabled: !!clientUser?.pictureId,
   });
 
   // Job cover upload image
@@ -73,10 +71,9 @@ export const OutgoingRequestEntry = ({
   const coverUploadId = orderedUploads?.[0]?.uploadId;
   const {
     jsxArray: [coverJsx],
-  } = useServerImages({
+  } = useRNServerImages({
     ids: [coverUploadId],
-    enabled: !!coverUploadId,
-    size: { width: 60, height: 60 },
+    imageOptions: { width: 60, height: 60 },
     className: "rounded-full w-full h-full",
   });
 
@@ -141,7 +138,7 @@ export const OutgoingRequestEntry = ({
           icon: CopyX,
           variant: "destructive" as const,
           onPress: () => cancelSheetRef.current?.show(),
-        }
+        },
       );
     } else if (request.status === JobRequestStatus.Approved) {
       opts.push({
@@ -296,7 +293,9 @@ export const OutgoingRequestEntry = ({
           {/* Time Sent & Status */}
           <View className="flex flex-row items-center gap-2 mt-1">
             <Text className="text-xs font-medium text-muted-foreground">
-              {request.createdAt ? timeAgo(request.createdAt) : "Recently"}
+              {request.createdAt
+                ? dateUtils.timeAgo(request.createdAt)
+                : "Recently"}
             </Text>
           </View>
         </View>

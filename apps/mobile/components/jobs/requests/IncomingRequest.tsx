@@ -17,10 +17,8 @@ import {
 } from "lucide-react-native";
 import * as Haptics from "expo-haptics";
 import { ActionSheetRef } from "react-native-actions-sheet";
-import { cn } from "@softsurgery/lib";
-import { identifyUser, identifyUserAvatar } from "@softsurgery/lib";
-import { useServerImages } from "@/hooks/content/useServerImages";
-import { timeAgo } from "@softsurgery/mobile-components";
+import { cn, dateUtils } from "@softsurgery/lib";
+import { useRNServerImages } from "@softsurgery/storage-consumer/mobile";
 import { JobRequestStatus, ResponseJobRequestDto } from "@/types";
 import { useColorPalette } from "@softsurgery/mobile-hooks";
 import {
@@ -33,6 +31,7 @@ import { useJobRequestActions } from "@/hooks/content/job/useJobRequestActions";
 import { ApproveJobRequestActionSheet } from "./details/action-sheets/ApproveJobRequestActionSheet";
 import { DeclineJobRequestActionSheet } from "./details/action-sheets/DeclineJobRequestActionSheet";
 import { useTranslation } from "i18n";
+import { identifyUser, identifyUserAvatar } from "@softsurgery/um";
 
 interface IncomingRequestEntryProps {
   className?: string;
@@ -71,9 +70,8 @@ export const IncomingRequestEntry = ({
   // Candidate picture URL
   const {
     uploads: [candidatePicture],
-  } = useServerImages({
+  } = useRNServerImages({
     ids: [request.user?.pictureId],
-    enabled: !!request.user?.pictureId,
   });
 
   // Job cover upload image
@@ -84,10 +82,9 @@ export const IncomingRequestEntry = ({
   const coverUploadId = orderedUploads?.[0]?.uploadId;
   const {
     jsxArray: [coverJsx],
-  } = useServerImages({
+  } = useRNServerImages({
     ids: [coverUploadId],
-    enabled: !!coverUploadId,
-    size: { width: 60, height: 60 },
+    imageOptions: { width: 60, height: 60 },
     className: "rounded-full w-full h-full",
   });
 
@@ -353,7 +350,7 @@ export const IncomingRequestEntry = ({
           <View className="flex flex-row items-center gap-2 mt-1">
             <Text className="text-xs font-medium text-muted-foreground">
               {request.createdAt
-                ? timeAgo(request.createdAt)
+                ? dateUtils.timeAgo(request.createdAt)
                 : t("management.requests.recently")}
             </Text>
           </View>

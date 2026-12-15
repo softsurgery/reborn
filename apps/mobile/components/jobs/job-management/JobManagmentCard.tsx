@@ -1,7 +1,7 @@
 import React from "react";
 import { ThreeDotsActionSheet } from "@softsurgery/mobile-components";
 import { Text } from "@softsurgery/mobile-ui";
-import { useServerImages } from "@/hooks/content/useServerImages";
+import { useRNServerImages } from "@softsurgery/storage-consumer/mobile";
 import { cn } from "@softsurgery/lib";
 import {
   JobEvents,
@@ -134,10 +134,8 @@ export const JobManagementCard = ({
 
   const {
     uploads: [coverUpload],
-    isPending: isUploadPending,
-  } = useServerImages({
+  } = useRNServerImages({
     ids: [coverId],
-    enabled: !!coverId,
   });
 
   const primaryActionLabel =
@@ -325,9 +323,7 @@ export const JobManagementCard = ({
         )}
       >
         <View className="w-[76px] h-[76px] overflow-hidden rounded-xl bg-muted/60 shrink-0 border border-border/30">
-          {coverId && isUploadPending ? (
-            <Skeleton className="h-full w-full" />
-          ) : coverId && coverUpload ? (
+          {coverId && coverUpload ? (
             <Image
               source={coverUpload as ImageSource}
               className="w-full h-full"

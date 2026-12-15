@@ -26,7 +26,7 @@ import { Text } from "@softsurgery/mobile-ui";
 import { Badge } from "@softsurgery/mobile-ui";
 import { JobEvents, JobPricingType, JobStatus, ResponseJobDto } from "@/types";
 import { useColorPalette } from "@softsurgery/mobile-hooks";
-import { useServerImages } from "@/hooks/content/useServerImages";
+import { useRNServerImages } from "@softsurgery/storage-consumer/mobile";
 import { timeAgo } from "@softsurgery/mobile-components";
 import { router } from "expo-router";
 import * as Haptics from "expo-haptics";
@@ -131,9 +131,10 @@ export const MyJobPreviewModal = ({
   const coverId = orderedUploads?.[0]?.uploadId;
   const extraPhotos = Math.max((orderedUploads?.length ?? 0) - 1, 0);
 
-  const { uploads: [upload] } = useServerImages({
+  const {
+    uploads: [upload],
+  } = useRNServerImages({
     ids: [coverId],
-    enabled: !!coverId,
   });
 
   const progress = useSharedValue(0);

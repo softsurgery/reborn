@@ -11,7 +11,7 @@ import {
   AvatarImage,
 } from "@softsurgery/mobile-components";
 import { Text } from "@softsurgery/mobile-ui";
-import { useServerImages } from "@/hooks/content/useServerImages";
+import { useRNServerImages } from "@softsurgery/storage-consumer/mobile";
 import { useColorPalette } from "@softsurgery/mobile-hooks";
 import { cn, dateUtils } from "@softsurgery/lib";
 import {
@@ -81,9 +81,8 @@ export const JobHero = ({
       .map((u) => u.uploadId);
   }, [job?.uploads]);
 
-  const { uploads: heroImages } = useServerImages({
+  const { uploads: heroImages } = useRNServerImages({
     ids: uploadIds,
-    enabled: uploadIds.length > 0,
   });
 
   const hasImages =
@@ -91,9 +90,8 @@ export const JobHero = ({
 
   const {
     uploads: [authorPicture],
-  } = useServerImages({
+  } = useRNServerImages({
     ids: [job?.postedBy?.pictureId],
-    enabled: !!job?.postedBy?.pictureId,
   });
 
   // `label` is the currency's full name; the code and precision live in extras.

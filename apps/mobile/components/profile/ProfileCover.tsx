@@ -21,7 +21,7 @@ import {
   UpdateUserCoverDto,
   ServerErrorResponse,
 } from "@/types";
-import { useServerImages } from "@/hooks/content/useServerImages";
+import { useRNServerImages } from "@softsurgery/storage-consumer/mobile";
 import { Image, ImageSource } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
 import { useUploadMutation } from "@/hooks/content/useUploadMutation";
@@ -52,11 +52,11 @@ export const ProfileCover = ({
 
   const isCurrentUser = currentUser?.id === user?.id;
 
-  const { uploads: coverUploads } = useServerImages({
+  const { uploads: coverUploads } = useRNServerImages({
     ids: [user?.coverId],
     fallbacks: [""],
     wrapperClassName: "",
-    size: { width: 100, height: 100 },
+    imageOptions: { width: 100, height: 100 },
   });
   const coverSource = coverUploads?.[0];
 

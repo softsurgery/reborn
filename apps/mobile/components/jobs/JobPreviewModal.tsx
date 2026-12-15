@@ -22,7 +22,7 @@ import {
 import { Text } from "@softsurgery/mobile-ui";
 import { JobPricingType, ResponseJobDto } from "@/types";
 import { useColorPalette } from "@softsurgery/mobile-hooks";
-import { useServerImages } from "@/hooks/content/useServerImages";
+import { useRNServerImages } from "@softsurgery/storage-consumer/mobile";
 import { identifyUser, identifyUserAvatar } from "@softsurgery/lib";
 import { timeAgo } from "@softsurgery/mobile-components";
 import {
@@ -73,16 +73,14 @@ export const JobPreviewModal = ({
 
   const {
     uploads: [upload],
-  } = useServerImages({
+  } = useRNServerImages({
     ids: [coverId],
-    enabled: !!coverId,
   });
 
   const {
     uploads: [authorPicture],
-  } = useServerImages({
+  } = useRNServerImages({
     ids: [job?.postedBy?.pictureId],
-    enabled: !!job?.postedBy?.pictureId,
   });
 
   const progress = useSharedValue(0);
