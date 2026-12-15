@@ -4,11 +4,11 @@ import { ImageSource } from "expo-image";
 import { UseQueryResult } from "@tanstack/react-query";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { BadgeCheck, ShieldOff, Star, Users } from "lucide-react-native";
-import { ImageCarousel } from "@/components/shared/image-carousel/ImageCarouselWithModal";
 import {
   Avatar,
   AvatarFallback,
   AvatarImage,
+  ImageCarousel,
 } from "@softsurgery/mobile-components";
 import { Text } from "@softsurgery/mobile-ui";
 import { useRNServerImages } from "@softsurgery/storage-consumer/mobile";
