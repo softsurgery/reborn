@@ -23,4 +23,5 @@ export {
   type MediaStorageResource,
   type MediaStorageViewOptions,
 } from "./resources/media-storage";
+export * from "./hooks";
 export * from "./types";

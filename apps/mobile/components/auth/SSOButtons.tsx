@@ -1,17 +1,19 @@
 import { useColorScheme } from "nativewind";
 import { Image, Platform, View } from "react-native";
+import React from "react";
 import { cn } from "@softsurgery/lib";
 import { DividedText } from "@softsurgery/mobile-components";
-import { Button } from "@softsurgery/mobile-ui";
-import { Text } from "@softsurgery/mobile-ui";
-import { useSSO } from "@/hooks/useSSO";
+import { Button, Text } from "@softsurgery/mobile-ui";
 import { router } from "expo-router";
+import { useTranslation } from "react-i18next";
+import { AcceptTerms } from "./AcceptTerms";
+import { useSSO } from "api-client";
 
 export interface SSOButtonsProps {
   className?: string;
   classic?: boolean;
   isSignInPending?: boolean;
-  acceptedTerms?: boolean;
+  acceptTermsRequired?: boolean;
 }
 
 const IconSlot = ({ children }: { children: React.ReactNode }) => (
@@ -24,9 +26,12 @@ export const SSOButtons = ({
   className,
   classic = false,
   isSignInPending = false,
-  acceptedTerms = true,
+  acceptTermsRequired = false,
 }: SSOButtonsProps) => {
+  const { t } = useTranslation("explore");
   const { colorScheme } = useColorScheme();
+  const [acceptedTerms, setAcceptedTerms] = React.useState(false);
+
   const {
     isPending: isSSOPending,
     signInWithGoogle,
@@ -37,7 +42,8 @@ export const SSOButtons = ({
     isAppleReady,
   } = useSSO();
 
-  const isDisabled = isSignInPending || isSSOPending || !acceptedTerms;
+  const isDisabled =
+    isSignInPending || isSSOPending || !(acceptedTerms || !acceptTermsRequired);
 
   return (
     <View
@@ -53,17 +59,17 @@ export const SSOButtons = ({
         >
           <IconSlot>
             <Image
-              className="w-6 h-6"
+              style={{ width: 24, height: 24 }}
               source={
                 colorScheme === "dark"
-                  ? require("@/assets/images/apple-dark.png")
-                  : require("@/assets/images/apple.png")
+                  ? require("~/assets/images/apple-dark.png")
+                  : require("~/assets/images/apple.png")
               }
             />
           </IconSlot>
 
           <Text className="text-lg font-bold text-foreground">
-            Continue with Apple
+            {t("onBoarding.actions.apple")}
           </Text>
         </Button>
       )}
@@ -77,13 +83,13 @@ export const SSOButtons = ({
       >
         <IconSlot>
           <Image
-            className="w-6 h-6"
-            source={require("@/assets/images/google.png")}
+            style={{ width: 24, height: 24 }}
+            source={require("~/assets/images/google.png")}
           />
         </IconSlot>
 
         <Text className="text-lg font-bold text-foreground">
-          Continue with Google
+          {t("onBoarding.actions.google")}
         </Text>
       </Button>
 
@@ -96,19 +102,27 @@ export const SSOButtons = ({
       >
         <IconSlot>
           <Image
-            className="w-6 h-6"
-            source={require("@/assets/images/linkedIn.png")}
+            style={{ width: 24, height: 24 }}
+            source={require("~/assets/images/linkedIn.png")}
           />
         </IconSlot>
 
         <Text className="text-lg font-bold text-foreground">
-          Continue with LinkedIn
+          {t("onBoarding.actions.linkedIn")}
         </Text>
       </Button>
 
+      {acceptTermsRequired && (
+        <AcceptTerms
+          className="mt-4"
+          checked={acceptedTerms}
+          onCheckedChange={setAcceptedTerms}
+        />
+      )}
+
       {classic && (
-        <>
-          <DividedText text="OR" />
+        <React.Fragment>
+          <DividedText text={t("onBoarding.or")} />
 
           <Button
             disabled={isDisabled}
@@ -117,10 +131,10 @@ export const SSOButtons = ({
             onPress={() => router.push("/auth/sign-in")}
           >
             <Text className="text-lg font-bold text-primary-foreground">
-              Continue with Email
+              {t("onBoarding.actions.email")}
             </Text>
           </Button>
-        </>
+        </React.Fragment>
       )}
     </View>
   );

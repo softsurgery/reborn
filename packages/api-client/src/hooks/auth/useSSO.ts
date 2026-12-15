@@ -1,11 +1,16 @@
-import { useCallback } from "react";
+import React from "react";
 import * as AuthSession from "expo-auth-session";
 import * as WebBrowser from "expo-web-browser";
+import * as AppleAuthentication from "expo-apple-authentication";
 import { useMutation } from "@tanstack/react-query";
+import { useAuthStore } from "./useAuthStore";
 import { router } from "expo-router";
 import { toast } from "sonner-native";
-import { api } from "@/api";
-import { OAuthProvider, ServerErrorResponse } from "@/types";
+import { useApi } from "@softsurgery/contexts";
+import {
+  OAuthProvider,
+  type ServerErrorResponse,
+} from "@softsurgery/x-materials";
 import { Platform } from "react-native";
 
 // Ensure web browser redirect is handled properly
@@ -36,12 +41,26 @@ const linkedInDiscovery: AuthSession.DiscoveryDocument = {
 };
 
 // ─── Apple OAuth Configuration ─────────────────────────────────────────
+const APPLE_CLIENT_ID =
+  process.env.EXPO_PUBLIC_APPLE_CLIENT_ID || "com.instanct.instanctma";
+
 const appleDiscovery: AuthSession.DiscoveryDocument = {
   authorizationEndpoint: "https://appleid.apple.com/auth/authorize",
   tokenEndpoint: "https://appleid.apple.com/auth/token",
 };
 
 export function useSSO() {
+  const api = useApi();
+  const [isAppleAvailable, setIsAppleAvailable] = React.useState(false);
+
+  React.useEffect(() => {
+    if (Platform.OS === "ios") {
+      AppleAuthentication.isAvailableAsync()
+        .then(setIsAppleAvailable)
+        .catch(() => setIsAppleAvailable(false));
+    }
+  }, []);
+
   // We need two redirect URIs:
   // 1. backendRedirectUri: Sent to OAuth providers so they redirect to our backend server.
   // 2. deepLinkUri: The app's deep link, which WebBrowser waits for to close automatically.
@@ -72,10 +91,10 @@ export function useSSO() {
     linkedInDiscovery,
   );
 
-  // ── Apple Auth Request (iOS only) ──────────────────────────────────
+  // ── Apple Auth Request (iOS fallback) ──────────────────────────────
   const [appleRequest, , applePromptAsync] = AuthSession.useAuthRequest(
     {
-      clientId: "com.softsurgery.instanctmobileapp",
+      clientId: APPLE_CLIENT_ID,
       redirectUri: deepLinkUri,
       scopes: ["name", "email"],
       responseType: AuthSession.ResponseType.IdToken,
@@ -90,20 +109,36 @@ export function useSSO() {
       idToken,
       codeVerifier,
       redirectUri,
+      firstName,
+      lastName,
     }: {
       provider: OAuthProvider;
       idToken: string;
       codeVerifier?: string;
       redirectUri?: string;
+      firstName?: string;
+      lastName?: string;
     }) => {
-      return api.auth.ssoSignIn({
+      return api.clientAuth.ssoSignIn({
         provider,
         idToken,
         codeVerifier,
         redirectUri,
+        firstName,
+        lastName,
+        deferCreation: true,
       });
     },
-    onSuccess: () => {
+    onSuccess: (data) => {
+      if (data.isNewUser && data.pendingProfile) {
+        useAuthStore.getState().set("ssoDraft", {
+          ...data.pendingProfile,
+          industries: [],
+          acceptedTerms: false,
+        });
+        router.push("/auth/sso-complete");
+        return;
+      }
       router.replace("/");
     },
     onError: (error: ServerErrorResponse) => {
@@ -115,7 +150,7 @@ export function useSSO() {
   });
 
   // Helper to modify the auth URL to point to the backend
-  const getModifiedUrl = useCallback(
+  const getModifiedUrl = React.useCallback(
     async (
       request: AuthSession.AuthRequest | null,
       discovery: AuthSession.DiscoveryDocument,
@@ -145,7 +180,7 @@ export function useSSO() {
   );
 
   // ── Google Sign-In ─────────────────────────────────────────────────
-  const signInWithGoogle = useCallback(async () => {
+  const signInWithGoogle = React.useCallback(async () => {
     try {
       if (!googleRequest) return;
       const modifiedAuthUrl = await getModifiedUrl(
@@ -183,7 +218,7 @@ export function useSSO() {
   ]);
 
   // ── LinkedIn Sign-In ───────────────────────────────────────────────
-  const signInWithLinkedIn = useCallback(async () => {
+  const signInWithLinkedIn = React.useCallback(async () => {
     try {
       if (!linkedInRequest) return;
       const modifiedAuthUrl = await getModifiedUrl(
@@ -216,10 +251,34 @@ export function useSSO() {
   ]);
 
   // ── Apple Sign-In (iOS only) ───────────────────────────────────────
-  const signInWithApple = useCallback(async () => {
+  const signInWithApple = React.useCallback(async () => {
     if (Platform.OS !== "ios") return;
 
     try {
+      const isAvailable = await AppleAuthentication.isAvailableAsync();
+      if (isAvailable) {
+        const credential = await AppleAuthentication.signInAsync({
+          requestedScopes: [
+            AppleAuthentication.AppleAuthenticationScope.FULL_NAME,
+            AppleAuthentication.AppleAuthenticationScope.EMAIL,
+          ],
+        });
+
+        if (credential.identityToken) {
+          performSSOSignIn({
+            provider: OAuthProvider.APPLE,
+            idToken: credential.identityToken,
+            redirectUri: backendRedirectUri,
+            firstName: credential.fullName?.givenName?.trim() || undefined,
+            lastName: credential.fullName?.familyName?.trim() || undefined,
+          });
+        } else {
+          toast.error("Failed to obtain Apple credentials.");
+        }
+        return;
+      }
+
+      // Fallback for environments where native Apple auth isn't available
       if (!appleRequest) return;
       const modifiedAuthUrl = await getModifiedUrl(
         appleRequest,
@@ -242,7 +301,11 @@ export function useSSO() {
       } else if (result.type === "error") {
         toast.error(result.error?.message || "Apple sign-in was cancelled.");
       }
-    } catch {
+    } catch (error: any) {
+      if (error?.code === "ERR_REQUEST_CANCELED") {
+        // User cancelled the native Apple sign-in sheet
+        return;
+      }
       toast.error("An unexpected error occurred with Apple sign-in.");
     }
   }, [
@@ -261,6 +324,6 @@ export function useSSO() {
     // Expose request readiness for disabling buttons
     isGoogleReady: !!googleRequest,
     isLinkedInReady: !!linkedInRequest,
-    isAppleReady: !!appleRequest && Platform.OS === "ios",
+    isAppleReady: Platform.OS === "ios" && (isAppleAvailable || !!appleRequest),
   };
 }

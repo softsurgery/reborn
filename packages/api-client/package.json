@@ -34,6 +34,9 @@
     "axios": "^1.12.2"
   },
   "peerDependencies": {
-    "react": "*"
+    "react": "*",
+    "expo-apple-authentication": "*",
+    "expo-auth-session": "*",
+    "expo-application": "*"
   }
 }
