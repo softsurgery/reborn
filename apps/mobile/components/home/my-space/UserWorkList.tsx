@@ -14,18 +14,18 @@ import {
 import { Search, Briefcase } from "lucide-react-native";
 import { ResponseJobDto, JobStatus } from "@/types";
 import { cn } from "@softsurgery/lib";
-import { ApplicationHeader } from "@softsurgery/mobile-components";
-import { StableSafeAreaView } from "@softsurgery/mobile-components";
-import { MarkedInput } from "@softsurgery/mobile-components";
+import {
+  ApplicationHeader,
+  StableSafeAreaView,
+  MarkedInput,
+  Loader,
+  AppHeaderBack,
+} from "@softsurgery/mobile-components";
 import { useInfiniteJobs } from "@/hooks/content/job/useInfiniteJobs";
 import { useCurrentUser } from "@softsurgery/um";
-import { Loader } from "@softsurgery/mobile-components";
 import { JobManagementCard } from "@/components/jobs/job-management/JobManagmentCard";
-import { Icon } from "@softsurgery/mobile-ui";
-import { Text } from "@softsurgery/mobile-ui";
-import { AppHeaderBack } from "@softsurgery/mobile-components";
-import { useStickyElement } from "@/hooks/useStickyElement";
-import { useColorPalette } from "@softsurgery/mobile-hooks";
+import { Icon, Text } from "@softsurgery/mobile-ui";
+import { useStickyElement, useColorPalette } from "@softsurgery/mobile-hooks";
 import { MyJobPreviewModal } from "@/components/jobs/job-management/MyJobPreviewModal";
 import { useTranslation } from "i18n";
 
@@ -63,7 +63,7 @@ export const UserWorkList = ({
   }, [isPreviewing]);
 
   const [searchBarHeight, setSearchBarHeight] = React.useState(110);
-  const { handleScroll, stickyHeaderStyle } = useStickyElement(0);
+  const { handleScroll, animatedStickyStyle } = useStickyElement({ offset: 0 });
 
   const FILTER_OPTIONS: FilterOption[] = [
     { label: t("management.work.filters.all"), value: "all" },
@@ -138,7 +138,7 @@ export const UserWorkList = ({
       >
         <Animated.View
           className="absolute left-0 right-0 z-20 bg-background/90 mx-3 flex flex-col gap-4 py-4"
-          style={stickyHeaderStyle}
+          style={animatedStickyStyle}
           onLayout={(e) => setSearchBarHeight(e.nativeEvent.layout.height)}
         >
           {/* Search Input */}
@@ -148,7 +148,7 @@ export const UserWorkList = ({
               value={search}
               onChangeText={setSearch}
               placeholder={t("management.work.searchPlaceholder")}
-              enableClear
+              // enableClear
             />
           </View>
 

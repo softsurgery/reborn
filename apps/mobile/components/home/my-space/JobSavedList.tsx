@@ -11,14 +11,13 @@ import { useInfiniteSavedJobs } from "@/hooks/content/job/useInfiniteSavedJobs";
 import { JobCard } from "../../jobs/JobCard";
 import { StableSafeAreaView } from "@softsurgery/mobile-components";
 import { ApplicationHeader } from "@softsurgery/mobile-components";
-import { useColorPalette } from "@softsurgery/mobile-hooks";
+import { useColorPalette, useStickyElement } from "@softsurgery/mobile-hooks";
 import { Search } from "lucide-react-native";
 import { format, isToday, isYesterday, parseISO } from "date-fns";
 import { JobCardSkeleton } from "@/components/jobs/JobCardSkeleton";
 import { MarkedInput } from "@softsurgery/mobile-components";
 import { useDebounce } from "@softsurgery/lib";
 import { AppHeaderBack } from "@softsurgery/mobile-components";
-import { useStickyElement } from "@/hooks/useStickyElement";
 
 type FlattenedItem =
   | { type: "header"; title: string; id: string }
@@ -46,7 +45,7 @@ export const JobSavedList = ({ className }: JobSavedListProps) => {
   const isPending = isSavedJobsPending || searching;
 
   const [searchBarHeight, setSearchBarHeight] = React.useState(70);
-  const { handleScroll, stickyHeaderStyle } = useStickyElement(0);
+  const { handleScroll, animatedStickyStyle } = useStickyElement({ offset: 0 });
 
   const renderItem = React.useCallback(({ item }: { item: FlattenedItem }) => {
     if (item.type === "header") {
@@ -120,7 +119,7 @@ export const JobSavedList = ({ className }: JobSavedListProps) => {
       <View className={cn("flex-1 bg-background px-3 relative")}>
         <Animated.View
           className="absolute left-0 right-0 z-20 bg-background/90 px-3 pt-4 pb-2"
-          style={stickyHeaderStyle}
+          style={animatedStickyStyle}
           onLayout={(e: any) => setSearchBarHeight(e.nativeEvent.layout.height)}
         >
           <MarkedInput
@@ -129,7 +128,7 @@ export const JobSavedList = ({ className }: JobSavedListProps) => {
             value={searchValue}
             onChangeText={setSearchValue}
             autoCapitalize="none"
-            enableClear
+            // enableClear
           />
         </Animated.View>
 

@@ -25,13 +25,15 @@ import { JobManagementCard } from "@/components/jobs/job-management/JobManagment
 import { Icon } from "@softsurgery/mobile-ui";
 import { Text } from "@softsurgery/mobile-ui";
 import { AppHeaderBack } from "@softsurgery/mobile-components";
-import { useStickyElement } from "@/hooks/useStickyElement";
-import { useColorPalette } from "@softsurgery/mobile-hooks";
+import {
+  useStickyElement,
+  useColorPalette,
+  useRTL,
+} from "@softsurgery/mobile-hooks";
 import { JobCreateActionBanner } from "./JobCreateActionBanner";
 import { MyJobPreviewModal } from "@/components/jobs/job-management/MyJobPreviewModal";
 import { Separator } from "@softsurgery/mobile-ui";
 import { useTranslation } from "i18n";
-import { useRTL } from "@softsurgery/mobile-hooks";
 
 interface UserJobsListProps {
   className?: string;
@@ -82,7 +84,9 @@ export const UserJobsList = ({
 
   const [bannerHeight, setBannerHeight] = React.useState(100);
   const [searchBarHeight, setSearchBarHeight] = React.useState(110);
-  const { handleScroll, stickyHeaderStyle } = useStickyElement(bannerHeight);
+  const { handleScroll, animatedStickyStyle } = useStickyElement({
+    offset: bannerHeight,
+  });
 
   const filterExpression = React.useMemo(() => {
     if (!currentUser?.id) return "";
@@ -146,7 +150,7 @@ export const UserJobsList = ({
       >
         <Animated.View
           className="absolute left-0 right-0 z-20 bg-background/90 mx-3 flex flex-col gap-4 py-4"
-          style={stickyHeaderStyle}
+          style={animatedStickyStyle}
           onLayout={(e) => setSearchBarHeight(e.nativeEvent.layout.height)}
         >
           {/* Search Input */}
@@ -156,8 +160,8 @@ export const UserJobsList = ({
               value={search}
               onChangeText={setSearch}
               placeholder={t("userJobs.searchPlaceholder")}
-              enableClear
-              reverseIcon={isRTL}
+              // reverseIcon={isRTL}
+              // enableClear
             />
           </View>
 

@@ -9,13 +9,11 @@ import { IncomingRequestEntry } from "./IncomingRequest";
 import { IncomingRequestSkeleton } from "./IncomingRequestSkeleton";
 import { OutgoingRequestEntry } from "./OutgoingRequest";
 import { OutgoingRequestSkeleton } from "./OutgoingRequestSkeleton";
-import { Text } from "@softsurgery/mobile-ui";
-import { Icon } from "@softsurgery/mobile-ui";
+import { Text, Icon } from "@softsurgery/mobile-ui";
 import { MarkedInput } from "@softsurgery/mobile-components";
 import { useDebounce } from "@softsurgery/lib";
 import { useInfiniteJobRequests } from "@/hooks/content/job/useInfiniteJobRequests";
-import { useStickyElement } from "@/hooks/useStickyElement";
-import { useColorPalette } from "@softsurgery/mobile-hooks";
+import { useStickyElement, useColorPalette } from "@softsurgery/mobile-hooks";
 import { InfiniteListFooter } from "@/components/shared/InfiniteListFooter";
 import { useTranslation } from "i18n";
 
@@ -38,7 +36,7 @@ export const RequestsList = ({
   const [searchValue, setSearchValue] = React.useState("");
   const { value: search, loading: searching } = useDebounce(searchValue, 300);
   const [searchBarHeight, setSearchBarHeight] = React.useState(60);
-  const { handleScroll, stickyHeaderStyle } = useStickyElement(0);
+  const { handleScroll, animatedStickyStyle } = useStickyElement({ offset: 0 });
   const { palette } = useColorPalette();
 
   const {
@@ -130,7 +128,7 @@ export const RequestsList = ({
       {/* Animated Sticky Transparent Search Bar */}
       <Animated.View
         className="absolute left-0 right-0 z-20 bg-background/90 py-2.5"
-        style={stickyHeaderStyle}
+        style={animatedStickyStyle}
         onLayout={(e) => setSearchBarHeight(e.nativeEvent.layout.height)}
       >
         <MarkedInput
@@ -142,7 +140,7 @@ export const RequestsList = ({
               : t("management.requests.searchOutgoing")
           }
           icon={Search}
-          enableClear
+          // enableClear
         />
       </Animated.View>
 
