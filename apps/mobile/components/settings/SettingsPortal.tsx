@@ -6,18 +6,18 @@ import { LogOut, Trash2 } from "lucide-react-native";
 import { useTranslation } from "i18n";
 import { cn } from "@softsurgery/lib";
 import { useAuthPersistStore } from "@softsurgery/hooks/stores";
-import { useCurrentUser } from "@/hooks/content/user/useCurrentUser";
+import { useCurrentUser } from "@softsurgery/um";
 import { useRTL } from "@softsurgery/mobile-hooks";
-import { ApplicationHeader } from "@softsurgery/mobile-components";
-import { StableSafeAreaView } from "@softsurgery/mobile-components";
-import { StableScrollView } from "@softsurgery/mobile-components";
-import { Badge } from "@softsurgery/mobile-ui";
-import { Button } from "@softsurgery/mobile-ui";
-import { Icon } from "@softsurgery/mobile-ui";
-import { Separator } from "@softsurgery/mobile-ui";
-import { Text } from "@softsurgery/mobile-ui";
+import {
+  ApplicationHeader,
+  StableSafeAreaView,
+} from "@softsurgery/mobile-components";
+import {
+  StableScrollView,
+  AppHeaderBack,
+} from "@softsurgery/mobile-components";
+import { Badge, Button, Icon, Separator, Text } from "@softsurgery/mobile-ui";
 import { SettingRow, SettingRowProps } from "./SettingsRow";
-import { AppHeaderBack } from "@softsurgery/mobile-components";
 import { identifyUser } from "@softsurgery/um";
 
 interface SettingsPortalProps {

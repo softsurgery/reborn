@@ -15,9 +15,12 @@ import {
 } from "lucide-react-native";
 import { Text } from "@softsurgery/mobile-ui";
 import { Icon } from "@softsurgery/mobile-ui";
-import { useCurrentUser } from "@/hooks/content/user/useCurrentUser";
 import { useServerImages } from "@/hooks/content/useServerImages";
-import { identifyUser, identifyUserAvatar } from "@softsurgery/um";
+import {
+  identifyUser,
+  identifyUserAvatar,
+  useCurrentUser,
+} from "@softsurgery/um";
 import { useColorPalette } from "@softsurgery/mobile-hooks";
 import {
   Avatar,

@@ -4,7 +4,7 @@ import { ChatHeaderLeft } from "./conversation/ChatHeaderLeft";
 import { ChatHeaderRight } from "./conversation/ChatHeaderRight";
 import { ChatBubble } from "./conversation/ChatBubble";
 import { ConversationInput } from "./conversation/ConversationInput";
-import { useCurrentUser } from "@/hooks/content/User/useCurrentUser";
+import { useCurrentUser } from "@softsurgery/um";
 import { api } from "@/api";
 import { useQuery } from "@tanstack/react-query";
 import { ResponseConversationDto, ResponseMessageDto, Upload } from "@/types";

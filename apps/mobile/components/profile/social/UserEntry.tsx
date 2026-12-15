@@ -2,15 +2,17 @@ import { Pressable, View } from "react-native";
 import { useQueryClient } from "@tanstack/react-query";
 import { Star, UserCheck, UserPlus } from "lucide-react-native";
 import { router } from "expo-router";
-import { Text } from "@softsurgery/mobile-ui";
+import { Text, Icon } from "@softsurgery/mobile-ui";
 import { UserStore } from "@/hooks/stores/useUserStore";
-import { useCurrentUser } from "@/hooks/content/user/useCurrentUser";
+import {
+  identifyUser,
+  identifyUserAvatar,
+  useCurrentUser,
+} from "@softsurgery/um";
 import { useFollowSystem } from "@/hooks/content/useFollowSystem";
-import { identifyUser, identifyUserAvatar } from "@softsurgery/lib";
 import { cn } from "@softsurgery/lib";
 import { ResponseUserDto, ServerErrorResponse } from "@/types";
 import { useServerImages } from "@/hooks/content/useServerImages";
-import { Icon } from "@softsurgery/mobile-ui";
 import { toast } from "sonner-native";
 import { useColorPalette } from "@softsurgery/mobile-hooks";
 

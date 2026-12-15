@@ -20,7 +20,7 @@ import { StableSafeAreaView } from "@softsurgery/mobile-components";
 import { Text } from "@softsurgery/mobile-ui";
 import { Button } from "@softsurgery/mobile-ui";
 import { Icon } from "@softsurgery/mobile-ui";
-import { useCurrentUser } from "@/hooks/content/user/useCurrentUser";
+import { useCurrentUser } from "@softsurgery/um";
 import { JobRequestStatus } from "@/types";
 import { cn } from "@softsurgery/lib";
 import { AppHeaderBack } from "@softsurgery/mobile-components";

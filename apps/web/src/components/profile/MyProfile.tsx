@@ -1,5 +1,5 @@
 import React from "react";
-import { useCurrentUser } from "@/hooks/content/User/useCurrentUser";
+import { useCurrentUser } from "@softsurgery/um";
 import { BaseProfile } from "./BaseProfile";
 import { useUserStore } from "@/hooks/stores/useUserStore";
 import { useTranslation } from "i18n";

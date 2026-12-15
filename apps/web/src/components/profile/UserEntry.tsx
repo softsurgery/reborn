@@ -15,7 +15,9 @@ interface UserEntryProps {
 export const UserEntry = ({ className, user, closeDialog }: UserEntryProps) => {
   const router = useRouter();
 
-  const { uploads: [profilePicture] } = useServerImages({
+  const {
+    uploads: [profilePicture],
+  } = useServerImages({
     ids: [user?.pictureId],
     enabled: !!user?.pictureId,
   });

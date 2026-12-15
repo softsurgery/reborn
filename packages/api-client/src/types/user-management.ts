@@ -27,8 +27,6 @@ export interface ResponseUserDto extends ResponseAbstractUserDto {
   driverLicenseDocumentId?: number;
   driverLicenseDocument?: Upload;
   uploads: ResponseUserUploadDto[];
-  industries: ResponseRefParamDto[];
-  objectives: ResponseRefParamDto[];
 }
 
 export interface CreateUserDto extends CreateAbstractUserDto {

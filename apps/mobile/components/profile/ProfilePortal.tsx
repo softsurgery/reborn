@@ -5,12 +5,15 @@ import { router } from "expo-router";
 import { StableSafeAreaView } from "@softsurgery/mobile-components";
 import { cn } from "@softsurgery/lib";
 import { useTranslation } from "i18n";
-import { useCurrentUser } from "@/hooks/content/user/useCurrentUser";
 import { View } from "react-native";
 import { InspectBaseProfile } from "./BaseProfile";
-import { useColorPalette } from "@softsurgery/mobile-hooks";
-import { hslToHex } from "@softsurgery/mobile-hooks";
+import {
+  useColorPalette,
+  hslToHex,
+  useScreenOrientation,
+} from "@softsurgery/mobile-hooks";
 import { useNotificationContext } from "@softsurgery/notification-materials/mobile";
+import { useCurrentUser } from "@softsurgery/um";
 
 interface ProfilePortalProps {
   className?: string;
@@ -18,6 +21,7 @@ interface ProfilePortalProps {
 
 export const ProfilePortal = ({ className }: ProfilePortalProps) => {
   const { palette } = useColorPalette();
+  const { isLandscape } = useScreenOrientation();
   const { t } = useTranslation("common");
   const { currentUser } = useCurrentUser();
 
@@ -29,6 +33,7 @@ export const ProfilePortal = ({ className }: ProfilePortalProps) => {
         id={currentUser?.id as string}
         coverExtra={
           <StableSafeAreaView
+            edges={isLandscape ? ["left"] : ["left", "right"]}
             className="absolute top-0 left-0 right-0 z-30"
             pointerEvents="box-none"
           >

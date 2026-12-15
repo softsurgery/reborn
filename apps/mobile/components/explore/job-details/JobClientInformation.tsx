@@ -1,11 +1,11 @@
+import React from "react";
 import { format } from "date-fns";
 import { router } from "expo-router";
 import { ChevronRight, MapPin, Star } from "lucide-react-native";
-import React, { JSX } from "react";
 import { View } from "react-native";
-import { StablePressable } from "@softsurgery/mobile-components";
+import { Pressable } from "react-native";
 import { Text } from "@softsurgery/mobile-ui";
-import { identifyUser, identifyUserAvatar } from "@softsurgery/lib";
+import { identifyUser, identifyUserAvatar } from "@softsurgery/um";
 import { cn } from "@softsurgery/lib";
 import { useColorPalette } from "@softsurgery/mobile-hooks";
 import { useServerImages } from "@/hooks/content/useServerImages";
@@ -55,7 +55,7 @@ export const JobClientInformation = ({
     hireRatePercent > 0 ? `${hireRatePercent}% hire rate` : null;
 
   return (
-    <StablePressable
+    <Pressable
       className={cn("bg-card px-5 py-5 active:bg-muted/40", className)}
       onPress={() => {
         if (job?.postedBy?.id) {
@@ -135,6 +135,6 @@ export const JobClientInformation = ({
           ) : null}
         </View>
       </View>
-    </StablePressable>
+    </Pressable>
   );
 };

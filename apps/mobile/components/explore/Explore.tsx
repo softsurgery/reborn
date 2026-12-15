@@ -15,8 +15,7 @@ import { router } from "expo-router";
 import { useTranslation } from "i18n";
 import { TabView, TabBar } from "react-native-tab-view";
 import { useScrollableElement } from "@/hooks/useScrollableElement";
-import { useColorPalette } from "@softsurgery/mobile-hooks";
-import { hslToHex } from "@softsurgery/mobile-hooks";
+import { useColorPalette, hslToHex, useScreenOrientation } from "@softsurgery/mobile-hooks";
 import { ResponseJobDto } from "@/types";
 import { JobPreviewModal } from "../jobs/JobPreviewModal";
 import { useNotificationContext } from "@softsurgery/notification-materials/mobile";
@@ -27,6 +26,7 @@ interface ExploreProps {
 
 export const Explore = ({ className }: ExploreProps) => {
   const { palette } = useColorPalette();
+  const { isLandscape } = useScreenOrientation();
   const { t } = useTranslation("common");
   const layout = useWindowDimensions();
   const [tabIndex, setTabIndex] = React.useState(0);
@@ -153,9 +153,13 @@ export const Explore = ({ className }: ExploreProps) => {
           swipeEnabled={!isPreviewing}
           renderTabBar={(props) => (
             <TabBar
+              key={isLandscape ? "landscape" : "portrait"}
               {...props}
               scrollEnabled={false}
               options={tabOptions}
+              tabStyle={{
+                paddingVertical: isLandscape ? 4 : 8,
+              }}
               activeColor={palette.foreground}
               inactiveColor={palette.mutedForeground}
               indicatorStyle={{

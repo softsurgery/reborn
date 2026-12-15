@@ -1,12 +1,15 @@
 import React from "react";
 import { ActionSheetRef } from "react-native-actions-sheet";
 import * as Haptics from "expo-haptics";
-import { Keyboard, View } from "react-native";
-import { FadeIn } from "react-native-reanimated";
-import { AnimatedPressable } from "../shared/AnimatedPressable";
+import { Keyboard, Pressable, View } from "react-native";
 import { cn } from "@softsurgery/lib";
 import { Eye, Camera } from "lucide-react-native";
-import { PhotoPreview, PhotoPreviewRef } from "@softsurgery/mobile-components";
+import {
+  PhotoPreview,
+  PhotoPreviewRef,
+  ThreeDotsActionSheet,
+} from "@softsurgery/mobile-components";
+
 import { api } from "@/api";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import * as ImagePicker from "expo-image-picker";
@@ -22,8 +25,8 @@ import { useServerImages } from "@/hooks/content/useServerImages";
 import { Image, ImageSource } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
 import { useUploadMutation } from "@/hooks/content/useUploadMutation";
-import { ThreeDotsActionSheet } from "@softsurgery/mobile-components";
 import { useLuminance } from "@/hooks/useLuminance";
+import { useScreenOrientation } from "@softsurgery/mobile-hooks";
 import { useLoader } from "@softsurgery/contexts";
 
 interface ProfileCoverProps {
@@ -146,6 +149,7 @@ export const ProfileCover = ({
     }
   };
 
+  const { isLandscape } = useScreenOrientation();
   const { isLight: isLightCover } = useLuminance(
     coverSource as ImageSource | undefined,
   );
@@ -153,22 +157,17 @@ export const ProfileCover = ({
 
   return (
     <>
-      <AnimatedPressable
-        entering={FadeIn.duration(400)}
+      <Pressable
         className={cn(
-          "relative w-full h-56 overflow-hidden items-center justify-center bg-primary/25",
+          "relative w-full overflow-hidden items-center justify-center active:opacity-85",
+          isLandscape ? "h-40" : "h-56",
+          !coverSource && "bg-primary/25",
         )}
+        style={{ height: isLandscape ? 160 : 224 }}
         onHoverIn={() => setIsHovered(true)}
         onHoverOut={() => setIsHovered(false)}
-        scaleTo={0.98}
-        springDamping={14}
-        springMass={0.6}
-        withOverlay={true}
-        overlayOpacityTo={0.2}
         onPress={handlePress}
       >
-        {coverExtra}
-
         {/* Cover Image */}
         {coverSource ? (
           <Image
@@ -197,7 +196,9 @@ export const ProfileCover = ({
             bottom: 0,
           }}
         />
-      </AnimatedPressable>
+
+        {coverExtra}
+      </Pressable>
 
       <PhotoPreview
         ref={previewRef}

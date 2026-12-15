@@ -10,11 +10,15 @@ import { JobStatistics } from "./JobStatistics";
 import { JobActions } from "./JobActions";
 import { JobLifecyclePortal } from "./JobLifecyclePortal";
 import { JobWorkPortal } from "./JobWorkPortal";
-import { hslToHex, useColorPalette, useScreenOrientation } from "@softsurgery/mobile-hooks";
+import {
+  hslToHex,
+  useColorPalette,
+  useScreenOrientation,
+} from "@softsurgery/mobile-hooks";
 import { AppHeaderBack } from "@softsurgery/mobile-components";
 import { RequestsList } from "@/components/jobs/requests/RequestList";
 import { useTranslation } from "i18n";
-import { useCurrentUser } from "@/hooks/content/user/useCurrentUser";
+import { useCurrentUser } from "@softsurgery/um";
 import { getJobLifecycleRole } from "@/lib/job-lifecycle";
 
 interface JobManagementInstanceProps {

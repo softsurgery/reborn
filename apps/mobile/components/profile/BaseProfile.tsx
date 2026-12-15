@@ -1,13 +1,17 @@
 import React from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { router } from "expo-router";
-import { View } from "react-native";
+import { ScrollView, useWindowDimensions, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { api } from "@/api";
 import { useFollowSystem } from "@/hooks/content/useFollowSystem";
-import { useCurrentUser } from "@/hooks/content/user/useCurrentUser";
-import { useIdentifiedUser } from "@/hooks/content/user/useIdentifiedUser";
 import { useSocialStat } from "@/hooks/content/user/useSocialStat";
-import { identifyUser, identifyUserAvatar } from "@softsurgery/um";
+import {
+  identifyUser,
+  identifyUserAvatar,
+  useCurrentUser,
+  useIdentifiedUser,
+} from "@softsurgery/um";
 import { ServerErrorResponse, UpdateUserDto } from "@/types";
 import { Text } from "@softsurgery/mobile-ui";
 import { cn } from "@softsurgery/lib";
@@ -26,7 +30,7 @@ import { ProfileStat } from "./ProfileStat";
 import { ProfileTabs } from "./ProfileTabs";
 import { useScrollableElement } from "@/hooks/useScrollableElement";
 import Animated, { FadeInUp } from "react-native-reanimated";
-import { useRTL } from "@softsurgery/mobile-hooks";
+import { useRTL, useScreenOrientation } from "@softsurgery/mobile-hooks";
 import { useLoader } from "@softsurgery/contexts";
 import { useStartConversation } from "@softsurgery/chat-materials/mobile";
 
@@ -46,6 +50,10 @@ export const InspectBaseProfile = ({
   overrideContent = true,
 }: InspectBaseProfileProps) => {
   const isRTL = useRTL();
+  const { isLandscape } = useScreenOrientation();
+  const { width: screenWidth } = useWindowDimensions();
+  const insets = useSafeAreaInsets();
+  const leftPaneWidth = Math.min(Math.round(screenWidth * 0.42), 500);
   const {
     animatedHeaderStyle,
     contentAnimatedStyle,
@@ -228,122 +236,187 @@ export const InspectBaseProfile = ({
     return <BaseProfileSkeleton className={className} />;
   }
 
-  return (
-    <View className={cn("bg-background flex-1", className)}>
-      <Animated.View style={animatedHeaderStyle}>
-        <View className="pb-4" onLayout={onLayout}>
-          <ProfileCover
+  const profileHeaderSection = (
+    <>
+      <ProfileCover
+        user={user}
+        currentUser={currentUser}
+        onRefresh={onRefresh}
+        coverExtra={coverExtra}
+      />
+      <View
+        className={cn("flex-col z-10", isRTL ? "items-end" : "items-start")}
+        style={{
+          marginTop: isLandscape ? -40 : -48,
+          paddingRight: isLandscape ? 16 : 16,
+          paddingLeft: isLandscape ? Math.max(insets.left, 16) : 16,
+        }}
+      >
+        <View
+          className={cn(
+            "w-full items-end justify-between",
+            isRTL ? "flex-row-reverse" : "flex-row",
+          )}
+        >
+          <ProfileAvatar
             user={user}
             currentUser={currentUser}
             onRefresh={onRefresh}
-            coverExtra={coverExtra}
+            size={isLandscape ? 76 : 100}
           />
-          <View
-            className={cn(
-              "flex-col px-4 z-10 -mt-12",
-              isRTL ? "items-end" : "items-start",
-            )}
-          >
-            <View
-              className={cn(
-                "w-full justify-between",
-                isRTL ? "flex-row-reverse" : "flex-row",
-              )}
-            >
-              <ProfileAvatar
-                user={user}
-                currentUser={currentUser}
-                onRefresh={onRefresh}
-              />
-            </View>
+          {!isLandscape && (
+            <ProfileStat
+              user={user}
+              currentUser={currentUser}
+              sendVerifyEmail={sendVerifyEmail}
+              isSendVerifyEmailPending={isSendVerifyEmailPending}
+              isFollowing={isFollowing}
+              onFollowPress={() =>
+                isFollowing ? unfollowUser() : followUser()
+              }
+              onSendMessagePress={() =>
+                startConversation({ users: [user?.id!] })
+              }
+            />
+          )}
+        </View>
 
-            {/* Identity */}
-            <Animated.View
-              entering={FadeInUp.duration(400).delay(150)}
-              className={cn(
-                "flex items-start justify-between mt-3 w-full gap-3",
-                isRTL ? "flex-row-reverse" : "flex-row",
-              )}
+        {/* Identity */}
+        <Animated.View
+          entering={FadeInUp.duration(400).delay(150)}
+          className={cn(
+            "flex flex-col items-start justify-between mt-3 w-full gap-2",
+            isRTL && "items-end",
+          )}
+        >
+          <View className="w-full min-w-0">
+            <Text
+              className="text-lg font-bold text-foreground"
+              numberOfLines={1}
+              ellipsizeMode="tail"
             >
-              <View className="flex-1 min-w-0 pr-2">
-                <Text
-                  className="text-lg font-bold text-foreground"
-                  numberOfLines={1}
-                  ellipsizeMode="tail"
+              {identity}
+            </Text>
+            {id && (
+              <View
+                className={cn(
+                  "flex-col justify-between gap-2",
+                  isRTL ? "items-end" : "items-start",
+                )}
+              >
+                <View
+                  className={cn(
+                    "flex items-center gap-2",
+                    isRTL ? "flex-row-reverse" : "flex-row",
+                  )}
                 >
-                  {identity}
-                </Text>
-                {id && (
-                  <View
-                    className={cn(
-                      "flex-col justify-between gap-2",
-                      isRTL ? "items-end" : "items-start",
-                    )}
+                  <Text
+                    className="text-sm text-muted-foreground"
+                    numberOfLines={1}
+                    ellipsizeMode="tail"
                   >
-                    <View
-                      className={cn(
-                        "flex items-center gap-2",
-                        isRTL ? "flex-row-reverse" : "flex-row",
-                      )}
-                    >
-                      <Text
-                        className="text-sm text-muted-foreground"
-                        numberOfLines={1}
-                        ellipsizeMode="tail"
-                      >
-                        @{user?.username}
-                      </Text>
-                    </View>
-                  </View>
+                    @{user?.username}
+                  </Text>
+                </View>
+                {isLandscape && (
+                  <ProfileStat
+                    user={user}
+                    currentUser={currentUser}
+                    sendVerifyEmail={sendVerifyEmail}
+                    isSendVerifyEmailPending={isSendVerifyEmailPending}
+                    isFollowing={isFollowing}
+                    onFollowPress={() =>
+                      isFollowing ? unfollowUser() : followUser()
+                    }
+                    onSendMessagePress={() =>
+                      startConversation({ users: [user?.id!] })
+                    }
+                  />
                 )}
               </View>
-              <ProfileStat
-                className="-mt-8 mb-4 shrink-0"
-                user={user}
-                currentUser={currentUser}
-                sendVerifyEmail={sendVerifyEmail}
-                isSendVerifyEmailPending={isSendVerifyEmailPending}
-                isFollowing={isFollowing}
-                onFollowPress={() =>
-                  isFollowing ? unfollowUser() : followUser()
-                }
-                onSendMessagePress={() =>
-                  startConversation({ users: [user?.id!] })
-                }
-              />
-            </Animated.View>
+            )}
           </View>
+        </Animated.View>
+      </View>
 
-          <Animated.View entering={FadeInUp.duration(400).delay(220)}>
-            <SocialStat className="w-[70vw] mx-auto mt-4" userId={user?.id} />
-          </Animated.View>
-
-          {/* Bio + Sections */}
-          <View className="flex flex-col">
-            {overrideContent && customContent ? customContent : null}
-          </View>
-        </View>
-      </Animated.View>
-      <Animated.View
-        entering={FadeInUp.duration(450).delay(280)}
-        className={cn("flex-1")}
-        style={contentAnimatedStyle}
-      >
-        {/* Profile Content */}
-        <ProfileTabs
-          user={user}
-          currentUser={currentUser}
-          onRefresh={onRefresh}
-          refreshing={refreshing}
-          experiences={experiences as any}
-          educations={educations as any}
-          skills={skills as any}
-          userSkills={userSkills as any}
-          handleScroll={handleScroll}
-          scrollRef={scrollRef}
-          scrollToTop={scrollToTop}
+      <Animated.View entering={FadeInUp.duration(400).delay(220)}>
+        <SocialStat
+          className={isLandscape ? "w-full px-4 mt-2" : "w-[70vw] mx-auto mt-4"}
+          userId={user?.id}
         />
       </Animated.View>
+
+      {/* Bio + Sections */}
+      <View className="flex flex-col">
+        {overrideContent && customContent ? customContent : null}
+      </View>
+    </>
+  );
+
+  const tabsElement = (
+    <ProfileTabs
+      user={user}
+      currentUser={currentUser}
+      onRefresh={onRefresh}
+      refreshing={refreshing}
+      experiences={experiences as any}
+      educations={educations as any}
+      skills={skills as any}
+      userSkills={userSkills as any}
+      handleScroll={isLandscape ? undefined : handleScroll}
+      scrollRef={scrollRef}
+      scrollToTop={scrollToTop}
+      initialWidth={isLandscape ? screenWidth - leftPaneWidth : undefined}
+    />
+  );
+
+  return (
+    <View
+      className={cn("bg-background flex-1", className)}
+      style={{ flexDirection: isLandscape ? "row" : "column" }}
+    >
+      {isLandscape ? (
+        <>
+          <View
+            className="border-r-2 border-primary/25 dark:border-border"
+            style={{ width: leftPaneWidth }}
+          >
+            <ScrollView
+              showsVerticalScrollIndicator={false}
+              contentContainerStyle={{ paddingBottom: 16 }}
+            >
+              {profileHeaderSection}
+            </ScrollView>
+          </View>
+          <View
+            key="landscape-tabs"
+            className="flex-1"
+            style={{
+              flex: 1,
+              paddingTop: insets.top,
+              paddingRight: insets.right,
+            }}
+          >
+            {tabsElement}
+          </View>
+        </>
+      ) : (
+        <>
+          <Animated.View style={animatedHeaderStyle}>
+            <View className="pb-4" onLayout={onLayout}>
+              {profileHeaderSection}
+            </View>
+          </Animated.View>
+          <Animated.View
+            key="portrait-tabs"
+            entering={FadeInUp.duration(450).delay(280)}
+            className={cn("flex-1")}
+            style={contentAnimatedStyle}
+          >
+            {tabsElement}
+          </Animated.View>
+        </>
+      )}
     </View>
   );
 };

@@ -6,26 +6,26 @@ import { api } from "@/api";
 import { useSkills } from "@/hooks/content/reference-types/useSkills";
 import { useUserSkills } from "@/hooks/content/user/useUserSkills";
 import { cn } from "@softsurgery/lib";
-import { StableSafeAreaView } from "@softsurgery/mobile-components";
-import { ApplicationHeader } from "@softsurgery/mobile-components";
-import { AppHeaderBack } from "@softsurgery/mobile-components";
-import { Text } from "@softsurgery/mobile-ui";
+import {
+  AppHeaderBack,
+  ApplicationHeader,
+  BottomButtonWrapper,
+  StableKeyboardAwareScrollView,
+  StableSafeAreaView,
+} from "@softsurgery/mobile-components";
+import { Text, Icon, Button } from "@softsurgery/mobile-ui";
 import { Loader2 } from "lucide-react-native";
-import { Icon } from "@softsurgery/mobile-ui";
 import * as Haptics from "expo-haptics";
-import { Button } from "@softsurgery/mobile-ui";
 import { useKeyboardVisible } from "@softsurgery/mobile-hooks";
 import { toast } from "sonner-native";
-import { FormBuilder } from "@softsurgery/mobile-form-builder";
 import {
+  FormBuilder,
   FieldVariant,
   FormStructure,
   MultiSelectFieldProps,
 } from "@softsurgery/mobile-form-builder";
-import { StableKeyboardAwareScrollView } from "@softsurgery/mobile-components";
-import { BottomButtonWrapper } from "@softsurgery/mobile-components";
 import { useTranslation } from "i18n";
-import { useCurrentUser } from "@/hooks/content/user/useCurrentUser";
+import { useCurrentUser } from "@softsurgery/um";
 
 interface SkillsManagementProps {
   className?: string;

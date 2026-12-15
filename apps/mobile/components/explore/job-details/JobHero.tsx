@@ -13,14 +13,13 @@ import {
 import { Text } from "@softsurgery/mobile-ui";
 import { useServerImages } from "@/hooks/content/useServerImages";
 import { useColorPalette } from "@softsurgery/mobile-hooks";
-import { timeAgo } from "@softsurgery/mobile-components";
-import { identifyUser, identifyUserAvatar } from "@softsurgery/lib";
-import { cn } from "@softsurgery/lib";
+import { cn, dateUtils } from "@softsurgery/lib";
 import {
   JobPricingType,
   ResponseJobDto,
   ResponseJobMetadataDto,
 } from "@/types";
+import { identifyUser, identifyUserAvatar } from "@softsurgery/um";
 
 interface JobHeroProps {
   className?: string;
@@ -156,7 +155,7 @@ export const JobHero = ({
             {identifyUser(job?.postedBy)}
           </Text>
           <Text className="text-xs text-muted-foreground">
-            · posted {timeAgo(job?.createdAt || new Date())}
+            · posted {dateUtils.timeAgo(job?.createdAt || new Date())}
           </Text>
         </View>
 

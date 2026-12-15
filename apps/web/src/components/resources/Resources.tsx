@@ -14,7 +14,7 @@ import { useResourceDeleteDialog } from "./modal/ResourceDeleteDialog";
 import { useResourcePreviewSheet } from "./modal/ResourcePreviewSheet";
 import { useResourceCreateSheet } from "./modal/ResourceCreateSheet";
 import { ServerErrorResponse, ServerResponse } from "@/types";
-import { useCurrentUser } from "@/hooks/content/User/useCurrentUser";
+import { useCurrentUser } from "@softsurgery/um";
 import { useResourceStore } from "@/hooks/stores/useResourceStore";
 
 interface ResourcesProps {

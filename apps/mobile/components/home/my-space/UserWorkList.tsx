@@ -18,7 +18,7 @@ import { ApplicationHeader } from "@softsurgery/mobile-components";
 import { StableSafeAreaView } from "@softsurgery/mobile-components";
 import { MarkedInput } from "@softsurgery/mobile-components";
 import { useInfiniteJobs } from "@/hooks/content/job/useInfiniteJobs";
-import { useCurrentUser } from "@/hooks/content/user/useCurrentUser";
+import { useCurrentUser } from "@softsurgery/um";
 import { Loader } from "@softsurgery/mobile-components";
 import { JobManagementCard } from "@/components/jobs/job-management/JobManagmentCard";
 import { Icon } from "@softsurgery/mobile-ui";
@@ -204,9 +204,9 @@ export const UserWorkList = ({
             <View style={{ height: searchBarHeight + 16 }} />
           }
           refreshControl={
-            <RefreshControl 
-              refreshing={isRefetching} 
-              onRefresh={refetch} 
+            <RefreshControl
+              refreshing={isRefetching}
+              onRefresh={refetch}
               progressViewOffset={searchBarHeight}
               tintColor={palette.primary}
               colors={[palette.primary]}

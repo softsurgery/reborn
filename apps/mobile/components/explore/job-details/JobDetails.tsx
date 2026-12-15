@@ -1,4 +1,7 @@
-import { useColorPalette } from "@softsurgery/mobile-hooks";
+import {
+  useColorPalette,
+  useScreenOrientation,
+} from "@softsurgery/mobile-hooks";
 import React from "react";
 import {
   NativeScrollEvent,
@@ -13,11 +16,11 @@ import { Text } from "@softsurgery/mobile-ui";
 import { Button } from "@softsurgery/mobile-ui";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { api } from "@/api";
-import { identifyUser } from "@softsurgery/lib";
+import { identifyUser } from "@softsurgery/um";
 import { cn } from "@softsurgery/lib";
 import { JobDetailsSkeleton } from "./JobDetailsSkeleton";
 import { ServerErrorResponse } from "@/types";
-import { useCurrentUser } from "@/hooks/content/user/useCurrentUser";
+import { useCurrentUser } from "@softsurgery/um";
 import { useIsJobSaved } from "@/hooks/content/job/useIsJobSaved";
 import { useJobSaveActions } from "@/hooks/content/job/useJobSaveActions";
 import { useJobViewActions } from "@/hooks/content/job/useJobViewActions";
@@ -26,7 +29,6 @@ import { JobHero } from "./JobHero";
 import { JobClientInformation } from "./JobClientInformation";
 import { JobDetailsBody } from "./JobDetailsBody";
 import { type ActionSheetRef } from "react-native-actions-sheet";
-
 import { CancelApplicationActionSheet } from "./CancelApplicationActionSheet";
 import { toast } from "sonner-native";
 import { useTranslation } from "i18n";
@@ -39,6 +41,7 @@ interface JobDetailsProps {
 
 export const JobDetails = ({ className, id }: JobDetailsProps) => {
   const { palette } = useColorPalette();
+  const { isLandscape } = useScreenOrientation();
   const insets = useSafeAreaInsets();
   const { t } = useTranslation("jobs");
   const { currentUser } = useCurrentUser();
@@ -236,8 +239,13 @@ export const JobDetails = ({ className, id }: JobDetailsProps) => {
 
       {/* Apply Button */}
       <View
-        style={{ paddingBottom: Math.max(insets.bottom, 16) }}
-        className="px-6 pt-5 bg-card border-t border-border"
+        style={{
+          paddingBottom: Math.max(insets.bottom, isLandscape ? 10 : 16),
+        }}
+        className={cn(
+          "px-6 bg-card border-t border-border",
+          isLandscape ? "pt-3" : "pt-5",
+        )}
       >
         {isAssignedWorker ? (
           <Button className="w-full rounded-xl" onPress={openManageJob}>
@@ -301,13 +309,13 @@ export const JobDetails = ({ className, id }: JobDetailsProps) => {
         />
 
         {isAssignedWorker ? (
-          <View className="mt-3">
+          <View className={isLandscape ? "mt-1.5" : "mt-3"}>
             <Text className="text-center text-xs text-muted-foreground">
               {t("details.cta.assignedHint")}
             </Text>
           </View>
         ) : !isOwner ? (
-          <View className="mt-3">
+          <View className={isLandscape ? "mt-1.5" : "mt-3"}>
             <Text className="text-center text-xs text-muted-foreground">
               {t("details.cta.chatHint", {
                 name: identifyUser(job?.postedBy),

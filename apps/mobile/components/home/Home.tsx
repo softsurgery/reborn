@@ -5,24 +5,30 @@ import { Bell, Clock3, Compass, Plus } from "lucide-react-native";
 import { RefreshControl, ScrollView, View } from "react-native";
 import { useTranslation } from "i18n";
 import { api } from "@/api";
-import { StableSafeAreaView } from "@softsurgery/mobile-components";
-import { ApplicationHeader } from "@softsurgery/mobile-components";
-import { Button } from "@softsurgery/mobile-ui";
-import { Icon } from "@softsurgery/mobile-ui";
-import { Separator } from "@softsurgery/mobile-ui";
-import { Skeleton } from "@softsurgery/mobile-ui";
-import { Text } from "@softsurgery/mobile-ui";
-import { useCurrentUser } from "@/hooks/content/user/useCurrentUser";
+import {
+  StableSafeAreaView,
+  ApplicationHeader,
+} from "@softsurgery/mobile-components";
+import {
+  Button,
+  Icon,
+  Separator,
+  Skeleton,
+  Text,
+} from "@softsurgery/mobile-ui";
 import { cn } from "@softsurgery/lib";
 import { JobRequestStatus, ResponseJobRequestDto } from "@/types";
 import { QuickActions } from "./QuickActions";
 import Animated from "react-native-reanimated";
 import { StatCard } from "./StatCard";
 import { useScrollableElement } from "@/hooks/useScrollableElement";
-import { useColorPalette } from "@softsurgery/mobile-hooks";
-import { useRTL } from "@softsurgery/mobile-hooks";
+import {
+  useColorPalette,
+  useRTL,
+  useScreenOrientation,
+} from "@softsurgery/mobile-hooks";
 import { useNotificationContext } from "@softsurgery/notification-materials/mobile";
-import { identifyUser } from "@softsurgery/um";
+import { identifyUser, useCurrentUser } from "@softsurgery/um";
 
 interface HomeProps {
   className?: string;
@@ -33,6 +39,7 @@ export const Home = ({ className }: HomeProps) => {
   const { currentUser, isCurrentUserPending } = useCurrentUser();
   const { count } = useNotificationContext();
   const isRTL = useRTL();
+  const { isLandscape } = useScreenOrientation();
   const { t } = useTranslation("home");
 
   const {
@@ -179,153 +186,182 @@ export const Home = ({ className }: HomeProps) => {
             />
           }
         >
-          <View className="rounded-2xl border border-border bg-card p-4 mt-3">
-            <Text className="text-sm text-muted-foreground">
-              {t("welcomeBack")}
-            </Text>
-
-            <Text className="text-2xl font-semibold">
-              {isCurrentUserPending ? "-" : identifyUser(currentUser)}
-            </Text>
-
-            <Text className="text-sm text-muted-foreground mt-2">
-              {t("welcomeSubtitle")}
-            </Text>
-
-            <View
-              className={cn("flex-row gap-2 mt-4", isRTL && "flex-row-reverse")}
-            >
-              <Button
-                className={cn("flex-1", isRTL && "flex-row-reverse")}
-                size="sm"
-                onPress={() => router.push("/main/my-space/new-job")}
-              >
-                <Icon as={Plus} size={20} color={palette.primaryForeground} />
-                <Text>{t("postJob")}</Text>
-              </Button>
-              <Button
-                className={cn("flex-1", isRTL && "flex-row-reverse")}
-                size="sm"
-                variant="outline"
-                onPress={() => router.push("/main/explore/job-search")}
-              >
-                <Icon as={Compass} size={20} color={palette.foreground} />
-                <Text>{t("explore")}</Text>
-              </Button>
-            </View>
-          </View>
-
           <View
-            className={cn("flex-row gap-2 mt-3", isRTL && "flex-row-reverse")}
+            className={cn(
+              isLandscape
+                ? cn(
+                    "flex-row gap-3 mt-3 mb-6 items-start",
+                    isRTL && "flex-row-reverse",
+                  )
+                : "flex-col",
+            )}
           >
-            <StatCard
-              className="p-3"
-              title={t("stats.myJobs.title")}
-              value={myJobsCount}
-              subtitle={t("stats.myJobs.subtitle")}
-              loading={isJobsPending}
-            />
-            <StatCard
-              className="p-3"
-              title={t("stats.incoming.title")}
-              value={incomingCount}
-              subtitle={t("stats.incoming.subtitle")}
-              loading={isIncomingPending}
-            />
-            <StatCard
-              className="p-3"
-              title={t("stats.pending.title")}
-              value={outgoingPendingCount}
-              subtitle={t("stats.pending.subtitle")}
-              loading={isOutgoingPending}
-            />
-          </View>
-
-          <View className="rounded-2xl border border-border bg-card p-4 mt-3">
-            <QuickActions />
-          </View>
-
-          <View className="rounded-2xl border border-border bg-card p-4 mt-3 mb-6">
-            <View
-              className={cn(
-                "flex-row items-center justify-between",
-                isRTL && "flex-row-reverse",
-              )}
-            >
-              <Text className="text-lg font-semibold">
-                {t("recentActivity.title")}
-              </Text>
-              <Button
-                variant="ghost"
-                size="sm"
-                onPress={() => router.push("/main/my-space/requests")}
-              >
-                <Text className="text-muted-foreground">
-                  {t("recentActivity.viewAll")}
+            <View className={isLandscape ? "flex-1" : "w-full"}>
+              <View className="rounded-2xl border border-border bg-card p-4 mt-3">
+                <Text className="text-sm text-muted-foreground">
+                  {t("welcomeBack")}
                 </Text>
-              </Button>
+
+                <Text className="text-2xl font-semibold">
+                  {isCurrentUserPending ? "-" : identifyUser(currentUser)}
+                </Text>
+
+                <Text className="text-sm text-muted-foreground mt-2">
+                  {t("welcomeSubtitle")}
+                </Text>
+
+                <View
+                  className={cn(
+                    "flex-row gap-2 mt-4",
+                    isRTL && "flex-row-reverse",
+                  )}
+                >
+                  <Button
+                    className={cn("flex-1", isRTL && "flex-row-reverse")}
+                    size="sm"
+                    onPress={() => router.push("/main/my-space/new-job")}
+                  >
+                    <Icon
+                      as={Plus}
+                      size={20}
+                      color={palette.primaryForeground}
+                    />
+                    <Text>{t("postJob")}</Text>
+                  </Button>
+                  <Button
+                    className={cn("flex-1", isRTL && "flex-row-reverse")}
+                    size="sm"
+                    variant="outline"
+                    onPress={() => router.push("/main/explore/job-search")}
+                  >
+                    <Icon as={Compass} size={20} color={palette.foreground} />
+                    <Text>{t("explore")}</Text>
+                  </Button>
+                </View>
+              </View>
+
+              <View
+                className={cn(
+                  "flex-row gap-2 mt-3",
+                  isRTL && "flex-row-reverse",
+                )}
+              >
+                <StatCard
+                  className="p-3"
+                  title={t("stats.myJobs.title")}
+                  value={myJobsCount}
+                  subtitle={t("stats.myJobs.subtitle")}
+                  loading={isJobsPending}
+                />
+                <StatCard
+                  className="p-3"
+                  title={t("stats.incoming.title")}
+                  value={incomingCount}
+                  subtitle={t("stats.incoming.subtitle")}
+                  loading={isIncomingPending}
+                />
+                <StatCard
+                  className="p-3"
+                  title={t("stats.pending.title")}
+                  value={outgoingPendingCount}
+                  subtitle={t("stats.pending.subtitle")}
+                  loading={isOutgoingPending}
+                />
+              </View>
             </View>
 
-            <View className="mt-2">
-              {isJobsPending || isIncomingPending || isOutgoingPending ? (
-                <View className="gap-3 mt-2">
-                  <Skeleton className="h-16 w-full rounded-lg" />
-                  <Skeleton className="h-16 w-full rounded-lg" />
-                  <Skeleton className="h-16 w-full rounded-lg" />
-                </View>
-              ) : recentActivity.length ? (
-                recentActivity.map((item, index) => (
-                  <React.Fragment key={item.id}>
-                    <View className="py-3">
-                      <View
-                        className={cn(
-                          "flex-row items-center justify-between gap-2",
-                          isRTL && "flex-row-reverse",
-                        )}
-                      >
-                        <Text className="font-medium flex-1">{item.title}</Text>
-                        <View
-                          className={cn(
-                            "rounded-full px-2 py-0.5",
-                            getStatusStyles(item.status),
-                          )}
-                        >
-                          <Text className="text-xs font-medium capitalize">
-                            {t(
-                              `recentActivity.status.${item.status.toLowerCase()}`,
-                              item.status,
-                            )}
-                          </Text>
-                        </View>
-                      </View>
-                      <View
-                        className={cn(
-                          "flex-row items-center gap-1 mt-1",
-                          isRTL && "flex-row-reverse",
-                        )}
-                      >
-                        <Icon
-                          as={Clock3}
-                          size={12}
-                          className="text-muted-foreground"
-                        />
-                        <Text className="text-xs text-muted-foreground">
-                          {item.type === "Incoming"
-                            ? t("recentActivity.incomingRequest")
-                            : t("recentActivity.outgoingRequest")}
-                        </Text>
-                      </View>
-                    </View>
-                    {index < recentActivity.length - 1 ? <Separator /> : null}
-                  </React.Fragment>
-                ))
-              ) : (
-                <View className="items-center py-6">
-                  <Text className="text-sm text-muted-foreground">
-                    {t("recentActivity.empty")}
+            <View className={isLandscape ? "flex-1" : "w-full"}>
+              <View className="rounded-2xl border border-border bg-card p-4 mt-3">
+                <QuickActions />
+              </View>
+
+              <View className="rounded-2xl border border-border bg-card p-4 mt-3 mb-6">
+                <View
+                  className={cn(
+                    "flex-row items-center justify-between",
+                    isRTL && "flex-row-reverse",
+                  )}
+                >
+                  <Text className="text-lg font-semibold">
+                    {t("recentActivity.title")}
                   </Text>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onPress={() => router.push("/main/my-space/requests")}
+                  >
+                    <Text className="text-muted-foreground">
+                      {t("recentActivity.viewAll")}
+                    </Text>
+                  </Button>
                 </View>
-              )}
+
+                <View className="mt-2">
+                  {isJobsPending || isIncomingPending || isOutgoingPending ? (
+                    <View className="gap-3 mt-2">
+                      <Skeleton className="h-16 w-full rounded-lg" />
+                      <Skeleton className="h-16 w-full rounded-lg" />
+                      <Skeleton className="h-16 w-full rounded-lg" />
+                    </View>
+                  ) : recentActivity.length ? (
+                    recentActivity.map((item, index) => (
+                      <React.Fragment key={item.id}>
+                        <View className="py-3">
+                          <View
+                            className={cn(
+                              "flex-row items-center justify-between gap-2",
+                              isRTL && "flex-row-reverse",
+                            )}
+                          >
+                            <Text className="font-medium flex-1">
+                              {item.title}
+                            </Text>
+                            <View
+                              className={cn(
+                                "rounded-full px-2 py-0.5",
+                                getStatusStyles(item.status),
+                              )}
+                            >
+                              <Text className="text-xs font-medium capitalize">
+                                {t(
+                                  `recentActivity.status.${item.status.toLowerCase()}`,
+                                  item.status,
+                                )}
+                              </Text>
+                            </View>
+                          </View>
+                          <View
+                            className={cn(
+                              "flex-row items-center gap-1 mt-1",
+                              isRTL && "flex-row-reverse",
+                            )}
+                          >
+                            <Icon
+                              as={Clock3}
+                              size={12}
+                              className="text-muted-foreground"
+                            />
+                            <Text className="text-xs text-muted-foreground">
+                              {item.type === "Incoming"
+                                ? t("recentActivity.incomingRequest")
+                                : t("recentActivity.outgoingRequest")}
+                            </Text>
+                          </View>
+                        </View>
+                        {index < recentActivity.length - 1 ? (
+                          <Separator />
+                        ) : null}
+                      </React.Fragment>
+                    ))
+                  ) : (
+                    <View className="items-center py-6">
+                      <Text className="text-sm text-muted-foreground">
+                        {t("recentActivity.empty")}
+                      </Text>
+                    </View>
+                  )}
+                </View>
+              </View>
             </View>
           </View>
         </ScrollView>

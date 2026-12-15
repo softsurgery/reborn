@@ -7,7 +7,7 @@ import { Loader } from "@softsurgery/mobile-components";
 import { useWorkflowJob } from "@/hooks/content/job/workflow/useWorkflowJob";
 import { useNextWorkflowJob } from "@/hooks/content/job/workflow/useNextWorkflowJob";
 import { useJob } from "@/hooks/content/job/useJob";
-import { useCurrentUser } from "@/hooks/content/user/useCurrentUser";
+import { useCurrentUser } from "@softsurgery/um";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "i18n";
 import { toast } from "sonner-native";
@@ -232,7 +232,9 @@ export const JobLifecyclePortal = ({
             <ActionPressable
               key={event}
               title={t(`management.lifecycle.events.${event}.title`)}
-              description={t(`management.lifecycle.events.${event}.description`)}
+              description={t(
+                `management.lifecycle.events.${event}.description`,
+              )}
               IconComp={EVENT_ICONS[event]}
               onPress={() => openConfirm(event)}
               disabled={isNextJobWorkflowPending}

@@ -1,27 +1,28 @@
 import React from "react";
 import { View } from "react-native";
+import { useCurrentUser } from "@softsurgery/um";
 import { router } from "expo-router";
 import { Loader2 } from "lucide-react-native";
 import { useTranslation } from "i18n";
 import { cn } from "@softsurgery/lib";
-import { ApplicationHeader } from "@softsurgery/mobile-components";
-import { StableSafeAreaView } from "@softsurgery/mobile-components";
-import { StableKeyboardAwareScrollView } from "@softsurgery/mobile-components";
+import {
+  AppHeaderBack,
+  ApplicationHeader,
+  BottomButtonWrapper,
+  StableKeyboardAwareScrollView,
+  StableSafeAreaView,
+} from "@softsurgery/mobile-components";
 import { FormBuilder } from "@softsurgery/mobile-form-builder";
 import { useChangeEmailFormStructure } from "./useChangeEmailFormStructure";
-import { Text } from "@softsurgery/mobile-ui";
-import { useKeyboardVisible } from "@softsurgery/mobile-components";
-import { Button } from "@softsurgery/mobile-ui";
+import { Text, Button, Icon } from "@softsurgery/mobile-ui";
 import * as Haptics from "expo-haptics";
 import { useMutation } from "@tanstack/react-query";
 import { api } from "@/api";
 import { toast } from "sonner-native";
 import { ServerErrorResponse } from "@/types";
-import { Icon } from "@softsurgery/mobile-ui";
-import { BottomButtonWrapper } from "@softsurgery/mobile-components";
-import { AppHeaderBack } from "@softsurgery/mobile-components";
 import { useUserStore } from "@/hooks/stores/useUserStore";
-import { useCurrentUser } from "@/hooks/content/user/useCurrentUser";
+import { useKeyboardVisible } from "@softsurgery/mobile-hooks";
+
 interface ChangeEmailPortalProps {
   className?: string;
 }

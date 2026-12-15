@@ -14,7 +14,7 @@ import { useRouter } from "next/router";
 import { signOut } from "next-auth/react";
 import { identifyUser, identifyUserAvatar } from "@/lib/user.utils";
 import { cn } from "@softsurgery/lib";
-import { useCurrentUser } from "@/hooks/content/User/useCurrentUser";
+import { useCurrentUser } from "@softsurgery/um";
 import { useServerImages } from "@/hooks/content/useServerImages";
 import { useTranslation } from "i18n";
 
@@ -30,7 +30,9 @@ export function UserNav({ className }: UserNavProps) {
   const identity = React.useMemo(() => identifyUser(user), [user]);
   const avatarIdentity = React.useMemo(() => identifyUserAvatar(user), [user]);
 
-  const { uploads: [profilePicture] } = useServerImages({
+  const {
+    uploads: [profilePicture],
+  } = useServerImages({
     ids: [user?.pictureId],
     enabled: !!user?.pictureId,
   });

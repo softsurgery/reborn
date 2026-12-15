@@ -1,7 +1,7 @@
 import React from "react";
 import { View } from "react-native";
 import { ChevronUp } from "lucide-react-native";
-import { StablePressable } from "@softsurgery/mobile-components";
+import { Pressable } from "react-native";
 import { Text } from "@softsurgery/mobile-ui";
 import { cn } from "@softsurgery/lib";
 import { useColorPalette } from "@softsurgery/mobile-hooks";
@@ -89,7 +89,11 @@ export const JobDetailsBody = ({ className, job }: JobDetailsBodyProps) => {
         <Fact label="Work style" value={job?.style} />
         <Fact label="Experience level" value={job?.difficulty} />
         <Fact label="Payment type" value={pricingTypeLabel} />
-        <Fact label="Negotiable" value={job?.negotiablePrice ? "Yes" : "No"} isLast />
+        <Fact
+          label="Negotiable"
+          value={job?.negotiablePrice ? "Yes" : "No"}
+          isLast
+        />
       </View>
 
       {tags.length > 0 && (
@@ -108,7 +112,7 @@ export const JobDetailsBody = ({ className, job }: JobDetailsBodyProps) => {
 
             {/* The overflow reads as one more chip, so the rail stays intact. */}
             {hiddenCount > 0 && (
-              <StablePressable
+              <Pressable
                 className="rounded-full border border-primary px-3 py-1.5 active:opacity-70"
                 onPress={() => setShowAllTags(true)}
               >
@@ -118,12 +122,12 @@ export const JobDetailsBody = ({ className, job }: JobDetailsBodyProps) => {
                 >
                   +{hiddenCount} more
                 </Text>
-              </StablePressable>
+              </Pressable>
             )}
           </View>
 
           {showAllTags && tags.length > COLLAPSED_TAG_COUNT && (
-            <StablePressable
+            <Pressable
               className="mt-3 flex-row items-center gap-1 self-start active:opacity-70"
               onPress={() => setShowAllTags(false)}
             >
@@ -134,7 +138,7 @@ export const JobDetailsBody = ({ className, job }: JobDetailsBodyProps) => {
               >
                 Show less
               </Text>
-            </StablePressable>
+            </Pressable>
           )}
         </View>
       )}

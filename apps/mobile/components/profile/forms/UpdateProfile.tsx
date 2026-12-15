@@ -1,14 +1,16 @@
 import React from "react";
+import { identifyUserAvatar, useCurrentUser } from "@softsurgery/um";
+import { useKeyboardVisible } from "@softsurgery/mobile-hooks";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Button } from "@softsurgery/mobile-ui";
 import { useUserStore } from "@/hooks/stores/useUserStore";
-import { useCurrentUser } from "@/hooks/content/user/useCurrentUser";
 import { ServerErrorResponse, UpdateUserDto } from "@/types";
-import { Text } from "@softsurgery/mobile-ui";
-import { FormBuilder } from "@softsurgery/mobile-form-builder";
+import { Button, Text } from "@softsurgery/mobile-ui";
+import {
+  FormBuilder,
+  mapToSelectOptions,
+} from "@softsurgery/mobile-form-builder";
 import { useUpdateProfileFormStructure } from "./useUpdateProfileFormStructure";
 import { useRegions } from "@/hooks/content/useRegions";
-import { mapToSelectOptions } from "@softsurgery/mobile-form-builder";
 import {
   updateClientSchema,
   updateProfileSchema,
@@ -16,16 +18,16 @@ import {
 import { api } from "@/api";
 import { useUploadMutation } from "@/hooks/content/useUploadMutation";
 import { Upload } from "@/types/upload";
-import { identifyUserAvatar } from "@softsurgery/lib";
-import { StableKeyboardAwareScrollView } from "@softsurgery/mobile-components";
 import { router } from "expo-router";
-import { ApplicationHeader } from "@softsurgery/mobile-components";
 import { cn } from "@softsurgery/lib";
-import { StableSafeAreaView } from "@softsurgery/mobile-components";
-import { useKeyboardVisible } from "@softsurgery/mobile-components";
+import {
+  ApplicationHeader,
+  AppHeaderBack,
+  BottomButtonWrapper,
+  StableKeyboardAwareScrollView,
+  StableSafeAreaView,
+} from "@softsurgery/mobile-components";
 import { toast } from "sonner-native";
-import { AppHeaderBack } from "@softsurgery/mobile-components";
-import { BottomButtonWrapper } from "@softsurgery/mobile-components";
 import { useTranslation } from "i18n";
 import { useServerImages } from "@/hooks/content/useServerImages";
 

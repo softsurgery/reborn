@@ -41,7 +41,7 @@ import {
 import { identifyUser, identifyUserAvatar } from "@softsurgery/lib";
 import { useServerImage } from "@/hooks/content/useServerImage";
 import { useJobRequestActions } from "@/hooks/content/job/useJobRequestActions";
-import { useCurrentUser } from "@/hooks/content/user/useCurrentUser";
+import { useCurrentUser } from "@softsurgery/um";
 import {
   JobPricingType,
   JobRequestStatus,
@@ -60,8 +60,7 @@ const DEFAULT_CURRENCY = "TND";
 const formatPrice = (job?: ResponseJobDto) => {
   if (!job || job.price === undefined || job.price === null) return null;
   const currencyExtras = job.currency?.extras as
-    | { code?: string; symbol?: string }
-    | undefined;
+    { code?: string; symbol?: string } | undefined;
   const code =
     currencyExtras?.symbol ||
     currencyExtras?.code ||

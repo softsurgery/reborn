@@ -1,7 +1,9 @@
-import { useIdentifiedUserEmail } from "./content/user/useIdentifiedUserEmail";
-import { useIdentifiedUserUsername } from "./content/user/useIdentifiedUserUsername";
 import { useAuthStore } from "./stores/useAuthStore";
 import { useDebounce } from "@softsurgery/lib";
+import {
+  useIdentifiedUserEmail,
+  useIdentifiedUserUsername,
+} from "@softsurgery/um";
 import React from "react";
 
 interface useAuthValidationProps {}
