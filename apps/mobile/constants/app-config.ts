@@ -19,4 +19,5 @@ export const APP_CONFIG: AppConfigValue = {
     minScreenSize: 600,
     allowInDev: true,
   },
+  languages: [{ code: "en" }, { code: "fr" }, { code: "ar" }],
 };
