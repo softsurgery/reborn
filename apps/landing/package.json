@@ -5,9 +5,11 @@
   "private": true,
   "scripts": {
     "dev": "dotenv -e .env -- next dev",
-    "build": "dotenv -e .env -- next build",
+    "build": "next build",
     "start": "dotenv -e .env -- next start",
-    "lint": "next lint"
+    "lint": "eslint --fix",
+    "check-types": "tsc --noEmit",
+    "clean": "rm -rf node_modules .next dist build .turbo"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.1",
