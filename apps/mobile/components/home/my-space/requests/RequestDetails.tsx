@@ -1,5 +1,5 @@
 import React from "react";
-import { ActivityIndicator, ScrollView, View } from "react-native";
+import { ActivityIndicator, Pressable, ScrollView, View } from "react-native";
 import { router } from "expo-router";
 import { useJobRequest } from "@/hooks/content/job/useJobRequest";
 import { format } from "date-fns";
@@ -20,7 +20,6 @@ import {
 import { ApplicationHeader } from "@softsurgery/mobile-components";
 import { BottomButtonWrapper } from "@softsurgery/mobile-components";
 import { StableSafeAreaView } from "@softsurgery/mobile-components";
-import { StablePressable } from "@softsurgery/mobile-components";
 import { Text } from "@softsurgery/mobile-ui";
 import { Button } from "@softsurgery/mobile-ui";
 import { Badge } from "@softsurgery/mobile-ui";
@@ -38,18 +37,20 @@ import {
   AvatarFallback,
   AvatarImage,
 } from "@softsurgery/mobile-components";
-import { identifyUser, identifyUserAvatar } from "@softsurgery/lib";
-import { useServerImage } from "@/hooks/content/useServerImage";
+import {
+  identifyUser,
+  identifyUserAvatar,
+  useCurrentUser,
+} from "@softsurgery/um";
+import { useRNServerImages } from "@softsurgery/storage-consumer/mobile";
 import { useJobRequestActions } from "@/hooks/content/job/useJobRequestActions";
-import { useCurrentUser } from "@softsurgery/um";
 import {
   JobPricingType,
   JobRequestStatus,
   ResponseJobDto,
   ResponseJobRequestDto,
 } from "@/types";
-import { cn } from "@softsurgery/lib";
-import { timeAgo } from "@softsurgery/mobile-components";
+import { cn, dateUtils } from "@softsurgery/lib";
 
 interface RequestDetailsProps {
   id: string;
@@ -88,9 +89,10 @@ export const RequestDetails = ({ id }: RequestDetailsProps) => {
   const counterpartyUser = isIncoming ? request?.user : request?.job?.postedBy;
 
   // Counterparty avatar
-  const { upload: counterpartyPicture } = useServerImage({
-    id: counterpartyUser?.pictureId,
-    enabled: !!counterpartyUser?.pictureId,
+  const {
+    uploads: [counterpartyPicture],
+  } = useRNServerImages({
+    ids: [counterpartyUser?.pictureId],
   });
 
   // Job cover image
@@ -99,10 +101,12 @@ export const RequestDetails = ({ id }: RequestDetailsProps) => {
     [request?.job?.uploads],
   );
   const coverUploadId = orderedUploads?.[0]?.uploadId;
-  const { jsx: coverJsx } = useServerImage({
-    id: coverUploadId,
-    enabled: !!coverUploadId,
-    size: { width: 100, height: 100 },
+  const {
+    jsxArray: [coverJsx],
+  } = useRNServerImages({
+    ids: [coverUploadId],
+    imageOptions: { width: 100, height: 100 },
+    wrapperClassName: "rounded-xl",
     className: "rounded-xl",
   });
 
@@ -245,7 +249,9 @@ export const RequestDetails = ({ id }: RequestDetailsProps) => {
             </Badge>
 
             <Text className="text-xs text-muted-foreground font-medium">
-              {request.createdAt ? timeAgo(request.createdAt) : "Recently"}
+              {request.createdAt
+                ? dateUtils.timeAgo(request.createdAt)
+                : "Recently"}
             </Text>
           </View>
 
@@ -266,7 +272,7 @@ export const RequestDetails = ({ id }: RequestDetailsProps) => {
           {isIncoming ? "Applicant Candidate" : "Job Client"}
         </Text>
 
-        <StablePressable
+        <Pressable
           className="flex flex-row items-center justify-between p-3.5 bg-muted/30 rounded-xl border border-border/50 mb-5 active:opacity-80"
           onPress={navigateToCounterpartyProfile}
         >
@@ -275,7 +281,13 @@ export const RequestDetails = ({ id }: RequestDetailsProps) => {
               alt={identifyUser(counterpartyUser)}
               style={{ width: 44, height: 44 }}
             >
-              <AvatarImage source={{ uri: counterpartyPicture ?? "" }} />
+              <AvatarImage
+                source={
+                  typeof counterpartyPicture === "string"
+                    ? { uri: counterpartyPicture }
+                    : counterpartyPicture
+                }
+              />
               <AvatarFallback>
                 <Text className="font-bold text-sm">
                   {identifyUserAvatar(counterpartyUser)}
@@ -318,7 +330,7 @@ export const RequestDetails = ({ id }: RequestDetailsProps) => {
             </Text>
             <Icon as={ChevronRight} size={16} className="text-primary" />
           </View>
-        </StablePressable>
+        </Pressable>
 
         {/* Job Specs Card */}
         <Text className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-2 px-1">
