@@ -1,40 +1,48 @@
-import React from "react";
+import { useApi } from "@softsurgery/contexts";
+import { Button, Text } from "@softsurgery/mobile-ui";
 import { cn } from "@softsurgery/lib";
-import { useMutation } from "@tanstack/react-query";
-import { View } from "react-native";
-import { api } from "@/api";
-import { useAuthStore } from "@/hooks/stores/useAuthStore";
-import { Text } from "@softsurgery/mobile-ui";
-import { FormBuilder } from "@softsurgery/mobile-form-builder";
-import { useSignInFormStructure } from "./useSignInFormStructure";
-import { Button } from "@softsurgery/mobile-ui";
-import { ChevronLeft } from "lucide-react-native";
-import { ApplicationHeader, DividedText } from "@softsurgery/mobile-components";
+import type { ServerErrorResponse } from "@softsurgery/x-materials";
 import { requestSignInDtoSchema } from "@/types/validations/auth.validation";
-import { ServerErrorResponse } from "@/types";
-import { StableKeyboardAwareScrollView } from "@softsurgery/mobile-components";
+import { useMutation } from "@tanstack/react-query";
 import { router } from "expo-router";
+import React from "react";
+import { View } from "react-native";
+import {
+  DividedText,
+  StableKeyboardAwareScrollView,
+  StableSafeAreaView,
+  ApplicationHeader,
+  AppHeaderBack,
+} from "@softsurgery/mobile-components";
+import { FormBuilder } from "@softsurgery/mobile-form-builder";
+import { useSignInFormStructure } from "./useSigninFormStructure";
 import { SSOButtons } from "./SSOButtons";
-import { StableSafeAreaView } from "@softsurgery/mobile-components";
-import { useTranslation } from "i18n";
 import { toast } from "sonner-native";
+import { useTranslation } from "react-i18next";
+import { useLayoutConfig } from "@softsurgery/contexts";
+import { useAuthStore } from "api-client";
 
-interface SignInLayoutProps {
+interface SigninProps {
   className?: string;
 }
 
-export const SignInLayout = ({ className }: SignInLayoutProps) => {
-  const { t } = useTranslation("common");
+export const SigninLayout = ({ className }: SigninProps) => {
+  const { safeAreaClassNames, applicationHeaderClassNames } = useLayoutConfig();
+  const api = useApi();
+  const { t } = useTranslation("auth");
   const authStore = useAuthStore();
+  const resetAuthStore = useAuthStore((s) => s.reset);
 
   const { mutate: SignIn, isPending: isSignInPending } = useMutation({
-    mutationFn: async () => api.auth.signIn(authStore.signInRequest),
+    mutationFn: async () => api.clientAuth.signIn(authStore.signInRequest),
     onSuccess: () => {
-      toast.success("Welcome back!");
       router.replace("/");
     },
     onError: (error: ServerErrorResponse) => {
-      toast.error(error.response?.data.message || "Failed to sign in");
+      toast.error(
+        error.response?.data?.message || t("auth.signIn.toasts.error"),
+        {},
+      );
     },
   });
 
@@ -45,9 +53,9 @@ export const SignInLayout = ({ className }: SignInLayoutProps) => {
 
   React.useEffect(() => {
     return () => {
-      authStore.reset();
+      resetAuthStore();
     };
-  }, []);
+  }, [resetAuthStore]);
 
   const onSignInPress = () => {
     authStore.resetErrors();
@@ -58,65 +66,69 @@ export const SignInLayout = ({ className }: SignInLayoutProps) => {
   };
 
   return (
-    <StableSafeAreaView>
+    <StableSafeAreaView classNames={safeAreaClassNames} className={className}>
       <ApplicationHeader
-        classNames={{ wrapper: "border-b border-border pb-2" }}
+        classNames={{
+          wrapper: applicationHeaderClassNames.wrapper,
+        }}
+        title={t("auth.signIn.headerTitle")}
         titleVariant="large"
+        reverse
         shortcuts={[
           {
             key: "back",
-            icon: ChevronLeft,
-            onPress: () => {
-              router.back();
-            },
+            render: <AppHeaderBack />,
           },
         ]}
       />
-      <View className="flex-1 bg-background">
-        <StableKeyboardAwareScrollView>
+      <View className="flex-1 rounded-b-xl">
+        <StableKeyboardAwareScrollView className="flex-1">
           <View
             className={cn(
-              "flex flex-col flex-1 justify-centers gap-5 p-4 bg-background",
+              "flex flex-col flex-1 justify-center gap-5 p-4 mx-auto",
               className,
             )}
           >
             <View className="my-5">
               <Text className="text-2xl font-extrabold text-center">
-                {t("auth.welcome")}
+                {t("auth.signIn.title")}
               </Text>
               <Text className="text-2xl font-thin text-center">
-                Glad to see you again
+                {t("auth.signIn.subtitle")}
               </Text>
             </View>
 
-            <View className="flex flex-col gap-2 px-2">
+            <View className="flex flex-col gap-2 w-fit">
               <FormBuilder structure={signInFormStructure} />
 
-              <Text className="font-bold ml-auto my-1">Forget Password ?</Text>
+              <Text className="text-base font-bold ml-auto my-1">
+                {t("auth.signIn.forgotPassword")}
+              </Text>
 
               <Button
                 disabled={isSignInPending}
+                variant="default"
                 size="lg"
                 className="relative flex flex-row items-center justify-center rounded-xl h-14"
                 onPress={onSignInPress}
               >
-                <Text className="text-lg font-bold text-primary-foreground">
-                  Continue with E-mail
+                <Text className="text-lg font-bold text-white">
+                  {t("auth.signIn.actions.continueWithEmail")}
                 </Text>
               </Button>
 
-              <DividedText text="OR" />
+              <DividedText text={t("auth.or")} />
 
-              <SSOButtons className="my-1" isSignInPending={isSignInPending} />
+              <SSOButtons isSignInPending={isSignInPending} />
             </View>
 
-            <View className="flex flex-row gap-1 items-center justify-center my-auto">
-              <Text>Don't have an account?</Text>
+            <View className="flex flex-row gap-1 items-center justify-center mb-10">
+              <Text className="text-base">{t("auth.signIn.noAccount")}</Text>
               <Text
-                className="font-bold"
+                className="text-base font-bold"
                 onPress={() => router.push("/auth/sign-up")}
               >
-                Create an account
+                {t("auth.signIn.createAccount")}
               </Text>
             </View>
           </View>

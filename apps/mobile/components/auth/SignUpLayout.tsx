@@ -17,6 +17,7 @@ import { useUploadMutation } from "@/hooks/content/useUploadMutation";
 import { useAuthStore } from "@/hooks/stores/useAuthStore";
 import { useSignUpFormStructure } from "./useSignUpFormStructure";
 import { useAuthValidation } from "@/hooks/useAuthValidation";
+import { useScreenOrientation } from "@softsurgery/mobile-hooks";
 
 interface SignupLayoutProps {
   className?: string;
@@ -24,6 +25,7 @@ interface SignupLayoutProps {
 
 export const SignupLayout = ({ className }: SignupLayoutProps) => {
   const authStore = useAuthStore();
+  const { isLandscape } = useScreenOrientation();
 
   const {
     uploadFiles: uploadProfilePicture,
@@ -101,7 +103,7 @@ export const SignupLayout = ({ className }: SignupLayoutProps) => {
         <View className={cn("flex-1 px-2 bg-background", className)}>
           <Stepper
             classNames={{
-              controlsWrapper: "pb-8",
+              controlsWrapper: isLandscape ? "pb-2" : "pb-8",
             }}
             steps={[
               {

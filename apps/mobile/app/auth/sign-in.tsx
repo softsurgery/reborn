@@ -1,6 +1,5 @@
-import React from "react";
-import { SignInLayout } from "@/components/auth/SignInLayout";
+import { SigninLayout } from "@/components/auth/SignInLayout";
 
 export default function Screen() {
-  return <SignInLayout />;
+  return <SigninLayout />;
 }
