@@ -4,9 +4,7 @@ import { Text } from "@softsurgery/mobile-ui";
 import { cn } from "@softsurgery/lib";
 import { ChevronLeft } from "lucide-react-native";
 import { router } from "expo-router";
-import { useKeyboardVisible } from "@softsurgery/mobile-components";
 import { useExploreFilterStore } from "@/hooks/stores/userExploreFilterStore";
-import { StableKeyboardAwareScrollView } from "@softsurgery/mobile-components";
 import { FormBuilder } from "@softsurgery/mobile-form-builder";
 import { useJobCategories } from "@/hooks/content/reference-types/useJobCategories";
 import { useJobTags } from "@/hooks/content/reference-types/useJobTags";
@@ -14,8 +12,12 @@ import { useExploreFilterFormStructure } from "./useExploreFiltersFormStructure"
 import { mapToSelectOptions } from "@softsurgery/mobile-form-builder";
 import { useSkills } from "@/hooks/content/reference-types/useSkills";
 import { Button } from "@softsurgery/mobile-ui";
-import { StableSafeAreaView } from "@softsurgery/mobile-components";
-import { ApplicationHeader } from "@softsurgery/mobile-components";
+import {
+  ApplicationHeader,
+  StableSafeAreaView,
+  StableKeyboardAwareScrollView,
+} from "@softsurgery/mobile-components";
+import { useKeyboardVisible } from "@softsurgery/mobile-hooks";
 
 interface JobFiltersProps {
   className?: string;
@@ -34,7 +36,7 @@ export const JobFiltersPortal = ({ className }: JobFiltersProps) => {
 
   const { jobCategories, isJobCategoriesPending } = useJobCategories();
   const { jobTags, isJobTagsPending } = useJobTags();
-  const { skills, isFetchSkillsPending } = useSkills();
+  const { skills, isSkillsPending } = useSkills();
 
   const structure = useExploreFilterFormStructure({
     store: exploreFilterStore,
@@ -53,8 +55,7 @@ export const JobFiltersPortal = ({ className }: JobFiltersProps) => {
       labelKey: "label",
       valueKey: "id",
     }),
-    isPending:
-      isJobCategoriesPending || isJobTagsPending || isFetchSkillsPending,
+    isPending: isJobCategoriesPending || isJobTagsPending || isSkillsPending,
   });
 
   const handleApplyFilters = () => {

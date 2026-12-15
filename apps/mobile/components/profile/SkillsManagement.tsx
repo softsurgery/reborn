@@ -14,7 +14,7 @@ import { Loader2 } from "lucide-react-native";
 import { Icon } from "@softsurgery/mobile-ui";
 import * as Haptics from "expo-haptics";
 import { Button } from "@softsurgery/mobile-ui";
-import { useKeyboardVisible } from "@softsurgery/mobile-components";
+import { useKeyboardVisible } from "@softsurgery/mobile-hooks";
 import { toast } from "sonner-native";
 import { FormBuilder } from "@softsurgery/mobile-form-builder";
 import {

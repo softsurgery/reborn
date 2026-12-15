@@ -11,7 +11,7 @@ import { StableSafeAreaView } from "@softsurgery/mobile-components";
 import { StableKeyboardAwareScrollView } from "@softsurgery/mobile-components";
 import { BottomButtonWrapper } from "@softsurgery/mobile-components";
 import { AppHeaderBack } from "@softsurgery/mobile-components";
-import { useKeyboardVisible } from "@softsurgery/mobile-components";
+import { useKeyboardVisible } from "@softsurgery/mobile-hooks";
 import * as Haptics from "expo-haptics";
 import { Icon } from "@softsurgery/mobile-ui";
 import { Loader2 } from "lucide-react-native";

@@ -8,7 +8,6 @@ import { cn } from "@softsurgery/lib";
 import { useAuthPersistStore } from "@softsurgery/hooks/stores";
 import { useCurrentUser } from "@/hooks/content/user/useCurrentUser";
 import { useRTL } from "@softsurgery/mobile-hooks";
-import { identifyUser } from "@softsurgery/lib";
 import { ApplicationHeader } from "@softsurgery/mobile-components";
 import { StableSafeAreaView } from "@softsurgery/mobile-components";
 import { StableScrollView } from "@softsurgery/mobile-components";
@@ -19,6 +18,7 @@ import { Separator } from "@softsurgery/mobile-ui";
 import { Text } from "@softsurgery/mobile-ui";
 import { SettingRow, SettingRowProps } from "./SettingsRow";
 import { AppHeaderBack } from "@softsurgery/mobile-components";
+import { identifyUser } from "@softsurgery/um";
 
 interface SettingsPortalProps {
   className?: string;

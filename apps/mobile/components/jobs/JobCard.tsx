@@ -1,5 +1,5 @@
 import React from "react";
-import { cn } from "@softsurgery/lib";
+import { cn, dateUtils } from "@softsurgery/lib";
 import { View, TouchableOpacity } from "react-native";
 import { Image, ImageSource } from "expo-image";
 import {
@@ -15,7 +15,6 @@ import { JobPricingType, ResponseJobDto } from "@/types";
 import { useQueryClient } from "@tanstack/react-query";
 import * as Haptics from "expo-haptics";
 import { Skeleton } from "@softsurgery/mobile-ui";
-import { timeAgo } from "@softsurgery/mobile-components";
 import { Text } from "@softsurgery/mobile-ui";
 import { useJobSaveActions } from "@/hooks/content/job/useJobSaveActions";
 import { useIsJobSaved } from "@/hooks/content/job/useIsJobSaved";
@@ -30,7 +29,7 @@ import {
   AvatarFallback,
   AvatarImage,
 } from "@softsurgery/mobile-components";
-import { identifyUser, identifyUserAvatar } from "@softsurgery/lib";
+import { identifyUser, identifyUserAvatar } from "@softsurgery/um";
 
 interface JobCardProps {
   className?: string;
@@ -293,7 +292,7 @@ export const JobCard = ({
             </Text>
 
             <Text className="text-xs text-muted-foreground">
-              · {timeAgo(job?.createdAt || new Date())}
+              · {dateUtils.timeAgo(job?.createdAt || new Date())}
             </Text>
           </>
         )}

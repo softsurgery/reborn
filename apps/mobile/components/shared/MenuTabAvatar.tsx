@@ -4,7 +4,7 @@ import { User } from "lucide-react-native";
 import { useColorPalette } from "@softsurgery/mobile-hooks";
 import { useCurrentUser } from "@/hooks/content/user/useCurrentUser";
 import { useServerImages } from "@/hooks/content/useServerImages";
-import { identifyUserAvatar } from "@softsurgery/lib";
+import { identifyUserAvatar } from "@softsurgery/um";
 import {
   Avatar,
   AvatarFallback,

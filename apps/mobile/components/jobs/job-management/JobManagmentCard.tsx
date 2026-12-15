@@ -30,7 +30,7 @@ import { useNextWorkflowJob } from "@/hooks/content/job/workflow/useNextWorkflow
 import { useQueryClient, InfiniteData } from "@tanstack/react-query";
 import { useColorPalette } from "@softsurgery/mobile-hooks";
 import { toast } from "sonner-native";
-import { useLoader } from "@/contexts/LoaderContext";
+import { useLoader } from "@softsurgery/contexts";
 import { useRTL } from "@softsurgery/mobile-hooks";
 import { Skeleton } from "@softsurgery/mobile-ui";
 import { ActionSheetRef } from "react-native-actions-sheet";
@@ -381,9 +381,7 @@ export const JobManagementCard = ({
               numberOfLines={2}
               className="text-xs font-medium text-primary leading-4 mt-0.5"
             >
-              {t(
-                `management.work.next.${getWorkerGuidanceKey(job.status)}`,
-              )}
+              {t(`management.work.next.${getWorkerGuidanceKey(job.status)}`)}
             </Text>
           ) : null}
 
