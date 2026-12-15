@@ -204,10 +204,11 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
               <Link href="/" className="flex items-center gap-2">
                 <div className="flex aspect-square size-8 items-center justify-center">
                   <Image
-                    src="/reborn.svg"
+                    src="/reborn.png"
                     alt="Reborn Logo"
                     width={40}
                     height={40}
+                    className="rounded-lg"
                   />
                 </div>
                 {open && (

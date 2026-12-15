@@ -25,8 +25,8 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       {
-        url: "/reborn.svg",
-        type: "image/svg+xml",
+        url: "/reborn.png",
+        type: "image/png",
       },
     ],
   },

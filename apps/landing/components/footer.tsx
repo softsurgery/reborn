@@ -36,7 +36,7 @@ export default function Footer() {
           <div className="col-span-2 md:col-span-1 space-y-4">
             <Link href="/" className="flex items-center gap-2">
               <div className="w-10 h-10 rounded-lg flex items-center justify-center">
-                <Image src="/reborn.svg" alt="Logo" width={24} height={24} />
+                <Image src="/reborn.png" alt="Logo" width={24} height={24} className="rounded-md" />
               </div>
               <span className="text-lg font-bold">reborn</span>
             </Link>

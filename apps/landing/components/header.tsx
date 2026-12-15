@@ -7,7 +7,7 @@ export default function Header() {
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2 group">
           <div className="w-10 h-10 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
-            <Image src="/reborn.svg" alt="Logo" width={40} height={40} />
+            <Image src="/reborn.png" alt="Logo" width={40} height={40} className="rounded-lg" />
           </div>
           <span className="text-xl font-bold text-foreground hidden sm:inline">
             reborn
