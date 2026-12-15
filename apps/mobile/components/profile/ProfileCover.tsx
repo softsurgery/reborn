@@ -25,8 +25,7 @@ import { useRNServerImages } from "@softsurgery/storage-consumer/mobile";
 import { Image, ImageSource } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
 import { useUploadMutation } from "@/hooks/content/useUploadMutation";
-import { useLuminance } from "@/hooks/useLuminance";
-import { useScreenOrientation } from "@softsurgery/mobile-hooks";
+import { useLuminance, useScreenOrientation } from "@softsurgery/mobile-hooks";
 import { useLoader } from "@softsurgery/contexts";
 
 interface ProfileCoverProps {
