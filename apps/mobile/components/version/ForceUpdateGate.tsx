@@ -135,7 +135,7 @@ export const ForceUpdateGate = () => {
           <View className="items-center">
             {/* Reborn Logo */}
             <Image
-              source={require("~/assets/images/icon.png")}
+              source={require("~/assets/images/reborn.png")}
               style={{ width: 60, height: 60 }}
               contentFit="contain"
             />

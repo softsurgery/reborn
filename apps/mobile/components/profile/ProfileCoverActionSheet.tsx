@@ -66,7 +66,7 @@ export const ProfileCoverActionSheet = React.forwardRef<
             source={
               coverPreviewSource
                 ? coverPreviewSource
-                : require("@/assets/images/partial-react-logo.png")
+                : require("@/assets/images/reborn.png")
             }
             className="w-full h-48 rounded-xl opacity-80"
             resizeMode="cover"
