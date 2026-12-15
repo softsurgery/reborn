@@ -1,9 +1,9 @@
 import React from "react";
 import { useTranslation } from "i18n";
 import { toast } from "sonner-native";
-import { useBiometricAuth } from "@/hooks/useBiometricAuth";
-import { useFinanceStore } from "@/hooks/stores/useFinanceStore";
-import { triggerHaptic } from "@softsurgery/mobile-components";
+import { useBiometricAuth } from "@softsurgery/mobile-hooks";
+import { useFinanceStore } from "@/stores/useFinanceStore";
+import { triggerHaptic } from "@softsurgery/mobile-lib";
 
 export const useFinanceAuth = () => {
   const { t } = useTranslation("finance");
