@@ -3,13 +3,16 @@ const colors = require("tailwindcss/colors");
 
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  darkMode: "media",
+  darkMode: "class",
   content: [
     "./app/**/*.{ts,tsx}",
     "./components/**/*.{ts,tsx}",
     "../../packages/softsurgery-abstractions/mobile-ui/src/**/*.{ts,tsx}",
     "../../packages/softsurgery-abstractions/mobile-components/src/**/*.{ts,tsx}",
     "../../packages/softsurgery-abstractions/mobile-form-builder/src/**/*.{ts,tsx}",
+    "../../packages/softsurgery-abstractions/chat-materials/src/mobile/**/*.{ts,tsx}",
+    "../../packages/softsurgery-abstractions/notification-materials/src/mobile/**/*.{ts,tsx}",
+    "../../packages/softsurgery-abstractions/mobile-monitor/src/**/*.{ts,tsx}",
   ],
   presets: [require("nativewind/preset")],
   theme: {
