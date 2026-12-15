@@ -3,7 +3,7 @@
     "name": "Reborn",
     "slug": "reborn-mobile-app",
     "version": "1.0.0",
-    "orientation": "portrait",
+    "orientation": "default",
     "icon": "assets/images/reborn.png",
     "scheme": "rebornmobileapp",
     "userInterfaceStyle": "automatic",
@@ -55,6 +55,12 @@
       "expo-sharing",
       "expo-status-bar",
       "expo-web-browser",
+      [
+        "expo-screen-orientation",
+        {
+          "initialOrientation": "DEFAULT"
+        }
+      ],
       [
         "expo-local-authentication",
         {
