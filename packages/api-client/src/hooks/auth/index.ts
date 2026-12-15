@@ -4,3 +4,4 @@ export {
   type AuthStore,
   type SsoPendingDraft,
 } from "./useAuthStore";
+export { useAuthValidation } from "./useAuthValidation";
