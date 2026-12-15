@@ -1,7 +1,6 @@
 import { create } from "zustand";
-import { generateDeviceInfo } from "@/lib/device-info";
-import { setDeepValue } from "@/lib/object.lib";
-import {  CreateFeedbackDto } from "@/types";
+import { CreateFeedbackDto } from "api-client";
+import { objectUtils } from "@softsurgery/lib";
 
 interface SendFeedbackData {
   createDto: CreateFeedbackDto;
@@ -11,7 +10,7 @@ interface SendFeedbackData {
 export interface SendFeedbackStore extends SendFeedbackData {
   set: <K extends keyof SendFeedbackData>(
     name: K,
-    value: SendFeedbackData[K]
+    value: SendFeedbackData[K],
   ) => void;
   setNested: <T>(path: string, value: T) => void;
   reset: () => void;
@@ -22,7 +21,7 @@ const initialState: SendFeedbackData = {
     category: undefined,
     message: "",
     rating: 0,
-    device: generateDeviceInfo(),
+    deviceId: undefined,
   },
   errors: {},
 };
@@ -39,10 +38,10 @@ export const useSendFeedbackStore = create<SendFeedbackStore>((set, get) => ({
     const [rootKey, ...restPath] = path.split(".");
     const nestedPath = restPath.join(".");
     set((state) => {
-      const updatedRoot = setDeepValue(
+      const updatedRoot = objectUtils.setDeepValue(
         { ...state[rootKey as keyof SendFeedbackData] },
         nestedPath,
-        value
+        value,
       );
       return {
         ...state,

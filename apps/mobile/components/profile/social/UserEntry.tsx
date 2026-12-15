@@ -3,7 +3,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { Star, UserCheck, UserPlus } from "lucide-react-native";
 import { router } from "expo-router";
 import { Text, Icon } from "@softsurgery/mobile-ui";
-import { UserStore } from "@/hooks/stores/useUserStore";
+import { UserStore } from "@/stores/useUserStore";
 import {
   identifyUser,
   identifyUserAvatar,

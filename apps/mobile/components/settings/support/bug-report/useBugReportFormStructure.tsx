@@ -8,7 +8,7 @@ import {
   TextFieldProps,
 } from "@softsurgery/mobile-form-builder";
 import { useTranslation } from "i18n";
-import { ReportBugStore } from "@/hooks/stores/useReportBugStore";
+import { ReportBugStore } from "@/stores/useReportBugStore";
 
 interface useBugReportFormStructureProps {
   store: ReportBugStore;

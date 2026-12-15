@@ -19,7 +19,7 @@ import React from "react";
 
 import { AppHeaderBack } from "@softsurgery/mobile-components";
 import { BottomButtonWrapper } from "@softsurgery/mobile-components";
-import { useUserStore } from "@/hooks/stores/useUserStore";
+import { useUserStore } from "@/stores/useUserStore";
 interface CreateExperienceProps {
   className?: string;
 }
@@ -29,8 +29,6 @@ export const CreateExperience = ({ className }: CreateExperienceProps) => {
   const isKeyboardVisible = useKeyboardVisible();
   const userStore = useUserStore();
   const queryClient = useQueryClient();
-
-
 
   const { mutate: createExperience, isPending } = useMutation({
     mutationFn: (experience: CreateExperienceDto) =>
@@ -101,7 +99,12 @@ export const CreateExperience = ({ className }: CreateExperienceProps) => {
       {/* Sticky bottom button */}
       {!isKeyboardVisible && (
         <BottomButtonWrapper>
-          <Button size="lg" className="rounded-xl" onPress={handleCreateSubmit} disabled={isPending}>
+          <Button
+            size="lg"
+            className="rounded-xl"
+            onPress={handleCreateSubmit}
+            disabled={isPending}
+          >
             <Text className="text-md font-bold">
               {t("experience.form.actions.create")}
             </Text>

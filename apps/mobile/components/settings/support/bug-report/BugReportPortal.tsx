@@ -14,13 +14,13 @@ import { StableSafeAreaView } from "@softsurgery/mobile-components";
 import { ApplicationHeader } from "@softsurgery/mobile-components";
 import { useTranslation } from "i18n";
 import { createBugSchema } from "@/types/validations/system-reports.validation";
-import { useKeyboardVisible } from "@softsurgery/mobile-components";
+import { useKeyboardVisible } from "@softsurgery/mobile-hooks";
 import { toast } from "sonner-native";
 import { ServerErrorResponse } from "@/types";
 import { Icon } from "@softsurgery/mobile-ui";
 import * as Haptics from "expo-haptics";
 import { AppHeaderBack } from "@softsurgery/mobile-components";
-import { useReportBugStore } from "@/hooks/stores/useReportBugStore";
+import { useReportBugStore } from "@/stores/useReportBugStore";
 import { BottomButtonWrapper } from "@softsurgery/mobile-components";
 interface BugReportPortalProps {
   className?: string;

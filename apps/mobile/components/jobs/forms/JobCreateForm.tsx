@@ -2,7 +2,7 @@ import React from "react";
 import { View } from "react-native";
 import { FormBuilder } from "@softsurgery/mobile-form-builder";
 import { useCreateJobFormStructure } from "./useCreateJobFormStructure";
-import { useJobStore } from "@/hooks/stores/useJobStore";
+import { useJobStore } from "@/stores/useJobStore";
 import { useCurrencies } from "@/hooks/content/useCurrencies";
 import { mapToSelectOptions } from "@softsurgery/mobile-form-builder";
 import { useJobTags } from "@/hooks/content/reference-types/useJobTags";

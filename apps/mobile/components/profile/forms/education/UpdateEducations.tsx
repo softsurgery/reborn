@@ -20,7 +20,7 @@ import { DeleteEducationActionSheet } from "./DeleteEducationActionSheet";
 import { ActionSheetRef } from "react-native-actions-sheet";
 import { useTranslation } from "i18n";
 import { AppHeaderBack } from "@softsurgery/mobile-components";
-import { useUserStore } from "@/hooks/stores/useUserStore";
+import { useUserStore } from "@/stores/useUserStore";
 
 interface UpdateEducationsProps {
   className?: string;

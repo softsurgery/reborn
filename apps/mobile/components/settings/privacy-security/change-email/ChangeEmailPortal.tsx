@@ -20,7 +20,7 @@ import { useMutation } from "@tanstack/react-query";
 import { api } from "@/api";
 import { toast } from "sonner-native";
 import { ServerErrorResponse } from "@/types";
-import { useUserStore } from "@/hooks/stores/useUserStore";
+import { useUserStore } from "@/stores/useUserStore";
 import { useKeyboardVisible } from "@softsurgery/mobile-hooks";
 
 interface ChangeEmailPortalProps {

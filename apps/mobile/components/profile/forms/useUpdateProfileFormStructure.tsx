@@ -10,7 +10,7 @@ import {
   TextareaFieldProps,
   TextFieldProps,
 } from "@softsurgery/mobile-form-builder";
-import { UserStore } from "@/hooks/stores/useUserStore";
+import { UserStore } from "@/stores/useUserStore";
 import { useUploadMutation } from "@/hooks/content/useUploadMutation";
 import { Gender } from "@/types";
 import { useTranslation } from "i18n";
@@ -112,13 +112,9 @@ export const useUpdateProfileFormStructure = ({
     label: t("settings.account.screens.profile.form.email"),
     variant: FieldVariant.EMAIL,
     required: true,
-    placeholder: t(
-      "settings.account.screens.profile.form.placeholders.email",
-    ),
+    placeholder: t("settings.account.screens.profile.form.placeholders.email"),
     disabled: false,
-    description: t(
-      "settings.account.screens.profile.form.descriptions.email",
-    ),
+    description: t("settings.account.screens.profile.form.descriptions.email"),
     error: t(store.errors.email?.[0]),
     props: {
       value: store.updateDto.email,
@@ -135,13 +131,9 @@ export const useUpdateProfileFormStructure = ({
     label: t("settings.account.screens.profile.form.phone"),
     variant: FieldVariant.TEL,
     required: true,
-    placeholder: t(
-      "settings.account.screens.profile.form.placeholders.phone",
-    ),
+    placeholder: t("settings.account.screens.profile.form.placeholders.phone"),
     disabled: false,
-    description: t(
-      "settings.account.screens.profile.form.descriptions.phone",
-    ),
+    description: t("settings.account.screens.profile.form.descriptions.phone"),
     error: t(store.errors.phone?.[0]),
     props: {
       value: store.updateDto?.phone,
@@ -181,9 +173,7 @@ export const useUpdateProfileFormStructure = ({
     variant: FieldVariant.TEXTAREA,
     placeholder: t("settings.account.screens.profile.form.placeholders.bio"),
     disabled: false,
-    description: t(
-      "settings.account.screens.profile.form.descriptions.bio",
-    ),
+    description: t("settings.account.screens.profile.form.descriptions.bio"),
     error: t(store.errors.bio?.[0]),
     props: {
       value: store.updateDto?.bio,
@@ -200,12 +190,8 @@ export const useUpdateProfileFormStructure = ({
     label: t("settings.account.screens.profile.form.region"),
     variant: FieldVariant.SELECT,
     disabled: false,
-    placeholder: t(
-      "settings.account.screens.profile.form.placeholders.region",
-    ),
-    description: t(
-      "settings.account.screens.profile.form.descriptions.region",
-    ),
+    placeholder: t("settings.account.screens.profile.form.placeholders.region"),
+    description: t("settings.account.screens.profile.form.descriptions.region"),
     error: t(store.errors.regionId?.[0]),
     props: {
       options: regions,
@@ -245,12 +231,8 @@ export const useUpdateProfileFormStructure = ({
     label: t("settings.account.screens.profile.form.gender"),
     variant: FieldVariant.SELECT,
     disabled: false,
-    placeholder: t(
-      "settings.account.screens.profile.form.placeholders.gender",
-    ),
-    description: t(
-      "settings.account.screens.profile.form.descriptions.gender",
-    ),
+    placeholder: t("settings.account.screens.profile.form.placeholders.gender"),
+    description: t("settings.account.screens.profile.form.descriptions.gender"),
     error: t(store.errors.gender?.[0]),
     props: {
       value: store.updateDto?.gender?.toString(),

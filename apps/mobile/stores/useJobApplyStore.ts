@@ -1,6 +1,6 @@
-import { setDeepValue } from "@/lib/object.lib";
 import { create } from "zustand";
 import { CreateJobRequestDto } from "@/types";
+import { objectUtils } from "@softsurgery/lib";
 
 interface JobApplyData {
   createDto: CreateJobRequestDto;
@@ -36,7 +36,7 @@ export const useJobApplyStore = create<JobApplyStore>((set) => ({
     const [rootKey, ...restPath] = path.split(".");
     const nestedPath = restPath.join(".");
     set((state) => {
-      const updatedRoot = setDeepValue(
+      const updatedRoot = objectUtils.setDeepValue(
         { ...(state[rootKey as keyof JobApplyData] as any) },
         nestedPath,
         value,

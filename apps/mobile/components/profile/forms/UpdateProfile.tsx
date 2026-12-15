@@ -2,7 +2,7 @@ import React from "react";
 import { identifyUserAvatar, useCurrentUser } from "@softsurgery/um";
 import { useKeyboardVisible } from "@softsurgery/mobile-hooks";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useUserStore } from "@/hooks/stores/useUserStore";
+import { useUserStore } from "@/stores/useUserStore";
 import { ServerErrorResponse, UpdateUserDto } from "@/types";
 import { Button, Text } from "@softsurgery/mobile-ui";
 import {

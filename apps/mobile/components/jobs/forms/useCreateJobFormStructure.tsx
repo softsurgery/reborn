@@ -14,7 +14,7 @@ import {
   TextFieldProps,
   CheckboxFieldProps,
 } from "@softsurgery/mobile-form-builder";
-import { JobStore } from "@/hooks/stores/useJobStore";
+import { JobStore } from "@/stores/useJobStore";
 import { JobDifficulty, JobStyle } from "@/types";
 import { useTranslation } from "i18n";
 

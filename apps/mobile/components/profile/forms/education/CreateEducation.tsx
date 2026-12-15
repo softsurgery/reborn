@@ -13,12 +13,12 @@ import { api } from "@/api";
 import { useTranslation } from "i18n";
 import { createEducationSchema } from "@/types/validations/education.validation";
 import { View } from "react-native";
-import { useKeyboardVisible } from "@softsurgery/mobile-components";
 import { toast } from "sonner-native";
 import React from "react";
 import { AppHeaderBack } from "@softsurgery/mobile-components";
 import { BottomButtonWrapper } from "@softsurgery/mobile-components";
-import { useUserStore } from "@/hooks/stores/useUserStore";
+import { useUserStore } from "@/stores/useUserStore";
+import { useKeyboardVisible } from "@softsurgery/mobile-hooks";
 
 interface CreateEducationProps {
   className?: string;

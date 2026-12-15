@@ -8,7 +8,7 @@ import {
   TextareaFieldProps,
   TextFieldProps,
 } from "@softsurgery/mobile-form-builder";
-import { UserStore } from "@/hooks/stores/useUserStore";
+import { UserStore } from "@/stores/useUserStore";
 import { LocationTypes, WorkTypes } from "@/types";
 import { useTranslation } from "i18n";
 

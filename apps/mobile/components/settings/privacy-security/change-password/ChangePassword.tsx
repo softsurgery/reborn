@@ -11,7 +11,6 @@ import { Icon } from "@softsurgery/mobile-ui";
 import { Text } from "@softsurgery/mobile-ui";
 import { FormBuilder } from "@softsurgery/mobile-form-builder";
 import { useChangePasswordFormStructure } from "./useChangePasswordFormStructure";
-import { useKeyboardVisible } from "@softsurgery/mobile-components";
 import { useMutation } from "@tanstack/react-query";
 import { api } from "@/api";
 import { toast } from "sonner-native";
@@ -19,8 +18,9 @@ import { ServerErrorResponse } from "@/types";
 import * as Haptics from "expo-haptics";
 import { BottomButtonWrapper } from "@softsurgery/mobile-components";
 import { AppHeaderBack } from "@softsurgery/mobile-components";
-import { useUserStore } from "@/hooks/stores/useUserStore";
+import { useUserStore } from "@/stores/useUserStore";
 import { useLogout } from "@/hooks/useLogout";
+import { useKeyboardVisible } from "@softsurgery/mobile-hooks";
 interface ChangePasswordProps {
   className?: string;
 }

@@ -1,4 +1,4 @@
-import { UserStore } from "@/hooks/stores/useUserStore";
+import { UserStore } from "@/stores/useUserStore";
 import { useTranslation } from "i18n";
 import {
   Field,

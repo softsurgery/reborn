@@ -1,7 +1,6 @@
+import { objectUtils } from "@softsurgery/lib";
 import { create } from "zustand";
-import { generateDeviceInfo } from "@/lib/device-info";
-import { setDeepValue } from "@/lib/object.lib";
-import { CreateBugDto } from "@/types";
+import { CreateBugDto } from "api-client";
 
 interface ReportBugData {
   createDto: CreateBugDto;
@@ -11,7 +10,7 @@ interface ReportBugData {
 export interface ReportBugStore extends ReportBugData {
   set: <K extends keyof ReportBugData>(
     name: K,
-    value: ReportBugData[K]
+    value: ReportBugData[K],
   ) => void;
   setNested: <T>(path: string, value: T) => void;
   reset: () => void;
@@ -22,7 +21,7 @@ const initialState: ReportBugData = {
     title: "",
     description: "",
     variant: undefined,
-    device: generateDeviceInfo(),
+    deviceId: undefined,
   },
   errors: {},
 };
@@ -39,10 +38,10 @@ export const useReportBugStore = create<ReportBugStore>((set, get) => ({
     const [rootKey, ...restPath] = path.split(".");
     const nestedPath = restPath.join(".");
     set((state) => {
-      const updatedRoot = setDeepValue(
+      const updatedRoot = objectUtils.setDeepValue(
         { ...state[rootKey as keyof ReportBugData] },
         nestedPath,
-        value
+        value,
       );
       return {
         ...state,

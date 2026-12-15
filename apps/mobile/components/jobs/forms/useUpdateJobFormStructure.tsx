@@ -14,11 +14,8 @@ import {
   TextFieldProps,
   CheckboxFieldProps,
 } from "@softsurgery/mobile-form-builder";
-import { JobStore } from "@/hooks/stores/useJobStore";
-import {
-  JobDifficulty,
-  JobStyle,
-} from "@/types";
+import { JobStore } from "@/stores/useJobStore";
+import { JobDifficulty, JobStyle } from "@/types";
 import { useTranslation } from "i18n";
 
 interface JobUpdateFormStructureProps {
@@ -237,7 +234,10 @@ export const useUpdateJobFormStructure = ({
         rows: [
           { id: 1, fields: [titleField] },
           { id: 2, fields: [descriptionField] },
-          { id: 3, fields: [priceField,pricingTypeField, negotiablePriceField] },
+          {
+            id: 3,
+            fields: [priceField, pricingTypeField, negotiablePriceField],
+          },
           { id: 5, fields: [locationField] },
         ],
       },

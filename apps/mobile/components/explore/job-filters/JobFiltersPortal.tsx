@@ -4,7 +4,7 @@ import { Text } from "@softsurgery/mobile-ui";
 import { cn } from "@softsurgery/lib";
 import { ChevronLeft } from "lucide-react-native";
 import { router } from "expo-router";
-import { useExploreFilterStore } from "@/hooks/stores/userExploreFilterStore";
+import { useExploreFilterStore } from "@/stores/userExploreFilterStore";
 import { FormBuilder } from "@softsurgery/mobile-form-builder";
 import { useJobCategories } from "@/hooks/content/reference-types/useJobCategories";
 import { useJobTags } from "@/hooks/content/reference-types/useJobTags";

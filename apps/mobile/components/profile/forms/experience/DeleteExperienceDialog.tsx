@@ -10,7 +10,7 @@ import { cn } from "@softsurgery/lib";
 import React from "react";
 import { View } from "react-native";
 import { useTranslation } from "i18n";
-import { UserStore } from "@/hooks/stores/useUserStore";
+import { UserStore } from "@/stores/useUserStore";
 
 interface DeleteExperienceDialogProps {
   userStore?: UserStore;

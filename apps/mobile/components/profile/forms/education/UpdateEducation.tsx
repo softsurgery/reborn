@@ -19,7 +19,7 @@ import React from "react";
 
 import { AppHeaderBack } from "@softsurgery/mobile-components";
 import { BottomButtonWrapper } from "@softsurgery/mobile-components";
-import { useUserStore } from "@/hooks/stores/useUserStore";
+import { useUserStore } from "@/stores/useUserStore";
 interface UpdateEducationProps {
   className?: string;
 }
@@ -30,8 +30,6 @@ export const UpdateEducation = ({ className }: UpdateEducationProps) => {
   const userStore = useUserStore();
   const queryClient = useQueryClient();
   const isKeyboardVisible = useKeyboardVisible();
-
-
 
   const { mutate: updateEducation, isPending } = useMutation({
     mutationFn: (data: { id: number; education: UpdateEducationDto }) =>
@@ -103,7 +101,12 @@ export const UpdateEducation = ({ className }: UpdateEducationProps) => {
       </StableKeyboardAwareScrollView>
       {!isKeyboardVisible && (
         <BottomButtonWrapper>
-          <Button size="lg" className="rounded-xl" onPress={handleUpdateSubmit} disabled={isPending}>
+          <Button
+            size="lg"
+            className="rounded-xl"
+            onPress={handleUpdateSubmit}
+            disabled={isPending}
+          >
             <Text className="text-md font-bold">
               {tMenu("education.form.actions.update")}
             </Text>

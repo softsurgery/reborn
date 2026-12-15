@@ -2,7 +2,7 @@ import React from "react";
 import { Pressable, View } from "react-native";
 import { router } from "expo-router";
 import { Text } from "@softsurgery/mobile-ui";
-import { useUserStore } from "@/hooks/stores/useUserStore";
+import { useUserStore } from "@/stores/useUserStore";
 import { cn } from "@softsurgery/lib";
 import { useTranslation } from "i18n";
 import { useRTL } from "@softsurgery/mobile-hooks";

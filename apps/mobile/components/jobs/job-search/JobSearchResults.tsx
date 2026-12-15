@@ -9,7 +9,7 @@ import { Text } from "@softsurgery/mobile-ui";
 import { cn } from "@softsurgery/lib";
 import { ResponseJobDto } from "@/types";
 import { router } from "expo-router";
-import { useJobStore } from "@/hooks/stores/useJobStore";
+import { useJobStore } from "@/stores/useJobStore";
 import { JobSearchResultEntry } from "./JobSearchResultEntry";
 import { JobSearchResultEntrySkeleton } from "./JobSearchResultEntrySkeleton";
 

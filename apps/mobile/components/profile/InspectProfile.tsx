@@ -5,13 +5,12 @@ import { ApplicationHeader } from "@softsurgery/mobile-components";
 import { StableSafeAreaView } from "@softsurgery/mobile-components";
 import { AppHeaderBack } from "@softsurgery/mobile-components";
 import { useScreenOrientation } from "@softsurgery/mobile-hooks";
+import { UserStoreProvider } from "@/stores/useUserStore";
 
 interface InspectProfileProps {
   className?: string;
   id: string;
 }
-
-import { UserStoreProvider } from "@/hooks/stores/useUserStore";
 
 export const InspectProfile = ({ className, id }: InspectProfileProps) => {
   const { isLandscape } = useScreenOrientation();

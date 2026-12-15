@@ -1,4 +1,4 @@
-import { SendFeedbackStore } from "@/hooks/stores/useFeedbackManager";
+import { SendFeedbackStore } from "@/stores/useFeedbackStore";
 import { useColorPalette } from "@softsurgery/mobile-hooks";
 import { hslToHex } from "@softsurgery/mobile-hooks";
 import { useTranslation } from "i18n";
@@ -33,9 +33,7 @@ export const useSendFeedbackFormStructure = ({
     description: t(
       "settings.support.screens.send-feedback.forms.descriptions.message",
     ),
-    error: store.errors.message?.[0]
-      ? t(store.errors.message[0])
-      : undefined,
+    error: store.errors.message?.[0] ? t(store.errors.message[0]) : undefined,
     props: {
       value: store.createDto.message,
       onChangeText: (value: string) => {
@@ -57,9 +55,7 @@ export const useSendFeedbackFormStructure = ({
     description: t(
       "settings.support.screens.send-feedback.forms.descriptions.category",
     ),
-    error: store.errors.category?.[0]
-      ? t(store.errors.category[0])
-      : undefined,
+    error: store.errors.category?.[0] ? t(store.errors.category[0]) : undefined,
     props: {
       value: store.createDto.category,
       onSelect: (value: string) => {
@@ -85,9 +81,7 @@ export const useSendFeedbackFormStructure = ({
     description: t(
       "settings.support.screens.send-feedback.forms.descriptions.rating",
     ),
-    error: store.errors.rating?.[0]
-      ? t(store.errors.rating[0])
-      : undefined,
+    error: store.errors.rating?.[0] ? t(store.errors.rating[0]) : undefined,
     props: {
       color: hslToHex(palette.primary),
       value: store.createDto.rating,

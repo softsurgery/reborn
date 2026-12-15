@@ -15,7 +15,7 @@ import {
 import { ServerErrorResponse, UpdateUserDto } from "@/types";
 import { Text } from "@softsurgery/mobile-ui";
 import { cn } from "@softsurgery/lib";
-import { useUserStore } from "@/hooks/stores/useUserStore";
+import { useUserStore } from "@/stores/useUserStore";
 import { SocialStat } from "./social/SocialStat";
 import { useTranslation } from "i18n";
 import { useExperiences } from "@/hooks/content/user/useExperiences";

@@ -21,7 +21,7 @@ import { useRTL } from "@softsurgery/mobile-hooks";
 import { ExperienceInstance } from "./ExperienceInstance";
 
 import { AppHeaderBack } from "@softsurgery/mobile-components";
-import { useUserStore } from "@/hooks/stores/useUserStore";
+import { useUserStore } from "@/stores/useUserStore";
 
 interface UpdateExperiencesProps {
   className?: string;

@@ -21,12 +21,16 @@ import { StableSafeAreaView } from "@softsurgery/mobile-components";
 import { ApplicationHeader } from "@softsurgery/mobile-components";
 import { router } from "expo-router";
 import { useQueryClient } from "@tanstack/react-query";
-import { useColorPalette, useRTL, useScreenOrientation } from "@softsurgery/mobile-hooks";
+import {
+  useColorPalette,
+  useRTL,
+  useScreenOrientation,
+} from "@softsurgery/mobile-hooks";
 import { Text } from "@softsurgery/mobile-ui";
 import { TransactionList } from "./transaction/TransactionList";
 import { useBalance } from "@/hooks/content/finance/useBalance";
 import { useFinanceAuth } from "@/hooks/content/finance/useFinanceAuth";
-import { useFinanceStore } from "@/hooks/stores/useFinanceStore";
+import { useFinanceStore } from "@/stores/useFinanceStore";
 import { useTranslation } from "i18n";
 import { Icon } from "@softsurgery/mobile-ui";
 import { useNotificationContext } from "@softsurgery/notification-materials/mobile";
@@ -149,7 +153,8 @@ export const FinancePortal = ({ className }: FinancePortalProps) => {
         <View
           className={cn(
             "flex-1 px-4",
-            isLandscape && cn("flex-row gap-4 items-start", isRTL && "flex-row-reverse"),
+            isLandscape &&
+              cn("flex-row gap-4 items-start", isRTL && "flex-row-reverse"),
           )}
         >
           <View className={isLandscape ? "flex-1" : "w-full"}>

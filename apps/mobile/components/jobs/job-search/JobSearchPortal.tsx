@@ -8,7 +8,7 @@ import { JobSearchResults } from "./JobSearchResults";
 import { useDebounce } from "@softsurgery/lib";
 import { LegendList } from "@legendapp/list";
 import { cn } from "@softsurgery/lib";
-import { useJobStore } from "@/hooks/stores/useJobStore";
+import { useJobStore } from "@/stores/useJobStore";
 import { ResponseJobDto } from "@/types";
 import { JobSearchResultEntry } from "./JobSearchResultEntry";
 

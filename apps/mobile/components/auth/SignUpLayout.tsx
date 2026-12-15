@@ -14,10 +14,9 @@ import { toast } from "sonner-native";
 import { useMutation } from "@tanstack/react-query";
 import { api } from "@/api";
 import { useUploadMutation } from "@/hooks/content/useUploadMutation";
-import { useAuthStore } from "@/hooks/stores/useAuthStore";
 import { useSignUpFormStructure } from "./useSignUpFormStructure";
-import { useAuthValidation } from "@/hooks/useAuthValidation";
 import { useScreenOrientation } from "@softsurgery/mobile-hooks";
+import { useAuthStore, useAuthValidation } from "api-client";
 
 interface SignupLayoutProps {
   className?: string;

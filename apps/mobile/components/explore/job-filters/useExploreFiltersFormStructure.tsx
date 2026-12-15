@@ -5,7 +5,7 @@ import {
   MultiSelectFieldProps,
   SelectOption,
 } from "@softsurgery/mobile-form-builder";
-import { ExploreFilterStore } from "@/hooks/stores/userExploreFilterStore";
+import { ExploreFilterStore } from "@/stores/userExploreFilterStore";
 
 interface UseExploreFilterFormStructureProps {
   store: ExploreFilterStore;

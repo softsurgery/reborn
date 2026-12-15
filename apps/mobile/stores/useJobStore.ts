@@ -1,9 +1,8 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
-import { createBaseSlice, BaseActions } from "./useBaseStore";
 import { CreateJobDto, ResponseJobDto, UpdateJobDto } from "@/types";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { ImageFile } from "@softsurgery/mobile-form-builder";
+import { objectUtils } from "@softsurgery/lib";
 
 interface JobStoreData {
   response?: ResponseJobDto;
@@ -12,7 +11,7 @@ interface JobStoreData {
   createDtoErrors: Record<string, string[]>;
   updateDtoErrors: Record<string, string[]>;
 
-  images: ImageFile[];
+  images: any[];
   locationName?: string;
 
   uploads: { id?: number; file: File; progress: number }[];
@@ -20,8 +19,12 @@ interface JobStoreData {
   searchHistory: ResponseJobDto[];
 }
 
-export interface JobStore extends JobStoreData, BaseActions<JobStoreData> {
+export interface JobStore extends JobStoreData {
+  set: <K extends keyof JobStoreData>(name: K, value: JobStoreData[K]) => void;
+  setNested: <T>(path: string, value: T) => void;
+  reset: () => void;
   addJobToSearchHistory: (job: ResponseJobDto) => void;
+  setImageProgressById: (id: number, progress: number) => void;
   setServerImage: (uri: string, serverId: number, progress: number) => void;
 }
 
@@ -52,8 +55,43 @@ const initialState: JobStoreData = {
 
 export const useJobStore = create<JobStore>()(
   persist(
-    (set, get, api) => ({
-      ...createBaseSlice<JobStoreData>(initialState)(set, get, api),
+    (set, get) => ({
+      ...initialState,
+
+      set: (name, value) => {
+        set((state) => ({
+          ...state,
+          [name]: value,
+        }));
+      },
+
+      setNested: (path, value) => {
+        if (!path.includes(".")) {
+          set((state) => ({
+            ...state,
+            [path]: value,
+          }));
+          return;
+        }
+
+        const [rootKey, ...restPath] = path.split(".");
+        const nestedPath = restPath.join(".");
+        set((state) => {
+          const updatedRoot = objectUtils.setDeepValue(
+            { ...(state[rootKey as keyof JobStoreData] as any) },
+            nestedPath,
+            value,
+          );
+          return {
+            ...state,
+            [rootKey]: updatedRoot,
+          };
+        });
+      },
+
+      reset: () => {
+        set({ ...initialState });
+      },
 
       addJobToSearchHistory: (job) => {
         const history = get().searchHistory;

@@ -13,7 +13,7 @@ import { cn } from "@softsurgery/lib";
 import { InfiniteListFooter } from "@/components/shared/InfiniteListFooter";
 import { useInfiniteJobs } from "@/hooks/content/job/useInfiniteJobs";
 import { NotFound } from "@softsurgery/mobile-components";
-import { useExploreFilterStore } from "@/hooks/stores/userExploreFilterStore";
+import { useExploreFilterStore } from "@/stores/userExploreFilterStore";
 import { useColorPalette } from "@softsurgery/mobile-hooks";
 
 interface ExploreCommonProps {

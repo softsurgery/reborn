@@ -8,7 +8,7 @@ import { PointTransaction, FundTransaction } from "@/types";
 import { AppHeaderBack } from "@softsurgery/mobile-components";
 import { useTranslation } from "i18n";
 import { useRTL } from "@softsurgery/mobile-hooks";
-import { useFinanceStore } from "@/hooks/stores/useFinanceStore";
+import { useFinanceStore } from "@/stores/useFinanceStore";
 import React from "react";
 
 interface TransactionDetailsProps {

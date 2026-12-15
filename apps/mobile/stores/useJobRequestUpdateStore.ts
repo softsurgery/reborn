@@ -1,30 +1,32 @@
-import { setDeepValue } from "@/lib/object.lib";
 import { create } from "zustand";
-import { CreateConversationReportDto } from "@/types";
+import { UpdateJobRequestDto } from "@/types";
+import { objectUtils } from "@softsurgery/lib";
 
-interface ConversationReportData {
-  createDto: CreateConversationReportDto;
+interface JobRequestUpdateData {
+  updateDto: UpdateJobRequestDto;
+  rawProposedPrice: string;
   errors: Record<string, string[]>;
 }
 
-export interface ConversationReportStore extends ConversationReportData {
-  set: <K extends keyof ConversationReportData>(
+export interface JobRequestUpdateStore extends JobRequestUpdateData {
+  set: <K extends keyof JobRequestUpdateData>(
     name: K,
-    value: ConversationReportData[K],
+    value: JobRequestUpdateData[K],
   ) => void;
   setNested: <T>(path: string, value: T) => void;
   reset: () => void;
 }
 
-const initialState: ConversationReportData = {
-  createDto: {
-    reason: undefined,
-    description: "",
+const initialState: JobRequestUpdateData = {
+  updateDto: {
+    message: undefined,
+    proposedPrice: undefined,
   },
+  rawProposedPrice: "",
   errors: {},
 };
 
-export const useConversationReportStore = create<ConversationReportStore>(
+export const useJobRequestUpdateStore = create<JobRequestUpdateStore>(
   (set) => ({
     ...initialState,
     set: (name, value) => {
@@ -37,8 +39,8 @@ export const useConversationReportStore = create<ConversationReportStore>(
       const [rootKey, ...restPath] = path.split(".");
       const nestedPath = restPath.join(".");
       set((state) => {
-        const updatedRoot = setDeepValue(
-          { ...state[rootKey as keyof ConversationReportData] },
+        const updatedRoot = objectUtils.setDeepValue(
+          { ...(state[rootKey as keyof JobRequestUpdateData] as any) },
           nestedPath,
           value,
         );

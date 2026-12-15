@@ -1,6 +1,5 @@
 import { createStore, useStore } from "zustand";
 import React, { createContext, useContext, useRef } from "react";
-import { setDeepValue } from "@/lib/object.lib";
 import {
   CreateEducationDto,
   CreateExperienceDto,
@@ -11,6 +10,7 @@ import {
   UpdateExperienceDto,
   UpdateUserDto,
 } from "@/types";
+import { objectUtils } from "@softsurgery/lib";
 
 interface UserData {
   response?: ResponseUserDto;
@@ -134,7 +134,7 @@ export const createUserStore = () =>
           throw new Error(`Cannot set nested path on non-object: ${rootKey}`);
         }
 
-        const updatedRoot = setDeepValue(
+        const updatedRoot = objectUtils.setDeepValue(
           { ...(rootValue as object) },
           nestedPath,
           value,

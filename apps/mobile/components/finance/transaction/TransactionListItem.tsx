@@ -12,7 +12,7 @@ import { Pressable, View } from "react-native";
 import { useTranslation } from "i18n";
 import { useRTL } from "@softsurgery/mobile-hooks";
 
-import { useFinanceStore } from "@/hooks/stores/useFinanceStore";
+import { useFinanceStore } from "@/stores/useFinanceStore";
 import { useFinanceAuth } from "@/hooks/content/finance/useFinanceAuth";
 
 interface TransactionListItemProps {
@@ -126,7 +126,8 @@ export const TransactionListItem = ({
         {detailsVisible ? (
           <>
             {isCredit(item.type) ? "+" : "-"}
-            {item.amount} {item instanceof FundTransaction ? t("tnd") : t("pts")}
+            {item.amount}{" "}
+            {item instanceof FundTransaction ? t("tnd") : t("pts")}
           </>
         ) : (
           "••••"

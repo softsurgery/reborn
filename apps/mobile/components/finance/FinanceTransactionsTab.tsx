@@ -14,7 +14,7 @@ import { usePointTransactions } from "@/hooks/content/finance/useFinance";
 import { PointTransaction } from "@/types";
 import { useColorPalette } from "@softsurgery/mobile-hooks";
 import { useTranslation } from "i18n";
-import { useFinanceStore } from "@/hooks/stores/useFinanceStore";
+import { useFinanceStore } from "@/stores/useFinanceStore";
 
 interface FinanceTransactionsTabProps {
   className?: string;

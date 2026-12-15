@@ -21,7 +21,7 @@ import { Icon } from "@softsurgery/mobile-ui";
 import * as Haptics from "expo-haptics";
 
 import { AppHeaderBack } from "@softsurgery/mobile-components";
-import { useSendFeedbackStore } from "@/hooks/stores/useFeedbackManager";
+import { useSendFeedbackStore } from "@/stores/useFeedbackStore";
 import { BottomButtonWrapper } from "@softsurgery/mobile-components";
 interface SendFeedbackPortalProps {
   className?: string;

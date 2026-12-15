@@ -14,7 +14,7 @@ import * as Haptics from "expo-haptics";
 import { BottomButtonWrapper } from "@softsurgery/mobile-components";
 import { FormBuilder } from "@softsurgery/mobile-form-builder";
 import { useJobApplyFormStructure } from "./useJobApplyFormStructure";
-import { useJobApplyStore } from "@/hooks/stores/useJobApplyStore";
+import { useJobApplyStore } from "@/stores/useJobApplyStore";
 import { StableKeyboardAwareScrollView } from "@softsurgery/mobile-components";
 import { useKeyboardVisible } from "@softsurgery/mobile-components";
 import { cn } from "@softsurgery/lib";

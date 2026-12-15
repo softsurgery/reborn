@@ -1,4 +1,4 @@
-import { JobApplyStore } from "@/hooks/stores/useJobApplyStore";
+import { JobApplyStore } from "@/stores/useJobApplyStore";
 import {
   Field,
   FieldVariant,
@@ -114,7 +114,8 @@ export const useJobApplyFormStructure = ({
       render: () => (
         <View className="bg-muted p-4 rounded-xl border border-border">
           <Text className="text-sm text-muted-foreground text-center">
-            The client has indicated that the price for this job is not negotiable.
+            The client has indicated that the price for this job is not
+            negotiable.
           </Text>
         </View>
       ),
@@ -131,7 +132,8 @@ export const useJobApplyFormStructure = ({
         fields: [
           {
             ...proposedPriceField,
-            description: "The price for this job is fixed and cannot be changed.",
+            description:
+              "The price for this job is fixed and cannot be changed.",
             props: {
               ...proposedPriceField.props,
               value: Number(job?.price) || store.createDto.proposedPrice,

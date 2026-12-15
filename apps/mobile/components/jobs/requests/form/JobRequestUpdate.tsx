@@ -13,7 +13,7 @@ import * as Haptics from "expo-haptics";
 import { BottomButtonWrapper } from "@softsurgery/mobile-components";
 import { FormBuilder } from "@softsurgery/mobile-form-builder";
 import { useJobRequestUpdateFormStructure } from "./useJobRequestUpdateFormStructure";
-import { useJobRequestUpdateStore } from "@/hooks/stores/useJobRequestUpdateStore";
+import { useJobRequestUpdateStore } from "@/stores/useJobRequestUpdateStore";
 import { useKeyboardVisible } from "@softsurgery/mobile-components";
 import { cn } from "@softsurgery/lib";
 import { RequestJobEntry } from "../details/RequestJobEntry";
@@ -123,7 +123,10 @@ export const JobRequestUpdate = ({ className, id }: JobRequestUpdateProps) => {
                 id: Number(id),
                 updateDto: {
                   message: store.updateDto.message?.trim() || undefined,
-                  proposedPrice: request.job?.negotiablePrice === false ? Number(request.job.price) : store.updateDto.proposedPrice,
+                  proposedPrice:
+                    request.job?.negotiablePrice === false
+                      ? Number(request.job.price)
+                      : store.updateDto.proposedPrice,
                 },
               });
             }}
