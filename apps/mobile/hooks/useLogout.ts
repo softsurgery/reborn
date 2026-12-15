@@ -2,11 +2,11 @@ import { useQueryClient } from "@tanstack/react-query";
 import { disconnectAllSockets } from "@/lib/socket";
 import { router } from "expo-router";
 import { useAuthPersistStore } from "@softsurgery/hooks/stores";
-import { useUserStore } from "./stores/useUserStore";
-import { useAuthStore } from "./stores/useAuthStore";
-import { useExploreFilterStore } from "./stores/userExploreFilterStore";
-import { useReportBugStore } from "./stores/useReportBugStore";
-import { useSendFeedbackStore } from "./stores/useFeedbackManager";
+import { useUserStore } from "../stores/useUserStore";
+import { useExploreFilterStore } from "../stores/userExploreFilterStore";
+import { useReportBugStore } from "../stores/useReportBugStore";
+import { useSendFeedbackStore } from "../stores/useFeedbackStore";
+import { useAuthStore } from "api-client";
 
 export const useLogout = () => {
   const queryClient = useQueryClient();
