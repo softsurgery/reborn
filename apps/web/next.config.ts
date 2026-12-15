@@ -1,14 +1,21 @@
 import type { NextConfig } from "next";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { getAllowedDevOrigins } from "../../packages/softsurgery-abstractions/scripts/allowed-dev-origins";
 
 const dir = path.dirname(fileURLToPath(import.meta.url));
 const monorepoRoot = path.resolve(dir, "../..");
-const { version } = require("./package.json");
 
 const nextConfig: NextConfig = {
-  reactStrictMode: true,
+  allowedDevOrigins: getAllowedDevOrigins([
+    "app-dev.reborngig.live",
+    "api-dev.reborngig.live",
+    "landing-dev.reborngig.live",
+  ]),
   transpilePackages: [
+    "@softsurgery/chat-materials",
+    "@softsurgery/map-materials",
+    "@softsurgery/storage-consumer",
     "@softsurgery/ui",
     "@softsurgery/components",
     "@softsurgery/form-builder",
@@ -16,27 +23,16 @@ const nextConfig: NextConfig = {
     "@softsurgery/hooks",
     "@softsurgery/contexts",
     "@softsurgery/lib",
-    "api-client",
+    "@softsurgery/template",
+    "@softsurgery/um",
+    "i18n",
   ],
+  reactStrictMode: true,
+  agentRules: false,
   outputFileTracingRoot: monorepoRoot,
+  output: "standalone",
   turbopack: {
     root: monorepoRoot,
-  },
-  images: {
-    unoptimized: true,
-    remotePatterns: [
-      {
-        protocol: "http",
-        hostname: "**",
-      },
-      {
-        protocol: "https",
-        hostname: "**",
-      },
-    ],
-  },
-  env: {
-    NEXT_PUBLIC_APP_VERSION: version,
   },
 };
 
