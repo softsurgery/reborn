@@ -23,6 +23,7 @@ import { router } from "expo-router";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   useColorPalette,
+  useDynamicListLimit,
   useRTL,
   useScreenOrientation,
 } from "@softsurgery/mobile-hooks";
@@ -36,7 +37,6 @@ import { Icon } from "@softsurgery/mobile-ui";
 import { useNotificationContext } from "@softsurgery/notification-materials/mobile";
 import { triggerHaptic } from "@softsurgery/mobile-lib";
 import { useScrollableElement } from "@/hooks/useScrollableElement";
-import { useDynamicListLimit } from "@/hooks/useDynamicListLimit";
 
 interface FinancePortalProps {
   className?: string;
