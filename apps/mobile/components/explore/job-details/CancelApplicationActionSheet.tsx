@@ -4,7 +4,8 @@ import { Text } from "@softsurgery/mobile-ui";
 import { Button } from "@softsurgery/mobile-ui";
 import { CopyX } from "lucide-react-native";
 import { Icon } from "@softsurgery/mobile-ui";
-import ActionSheet, { type ActionSheetRef } from "react-native-actions-sheet";
+import { type ActionSheetRef } from "react-native-actions-sheet";
+import { AppActionSheet } from "@softsurgery/mobile-components";
 import { useColorScheme } from "nativewind";
 import { THEME } from "@/lib/theme";
 
@@ -21,7 +22,7 @@ export const CancelApplicationActionSheet = React.forwardRef<
   const isDarkColorScheme = colorScheme === "dark";
 
   return (
-    <ActionSheet
+    <AppActionSheet
       ref={ref}
       gestureEnabled
       statusBarTranslucent
@@ -77,6 +78,6 @@ export const CancelApplicationActionSheet = React.forwardRef<
           </Button>
         </View>
       </View>
-    </ActionSheet>
+    </AppActionSheet>
   );
 });

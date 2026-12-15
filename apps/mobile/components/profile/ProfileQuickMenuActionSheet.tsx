@@ -1,5 +1,6 @@
 import React, { forwardRef, useImperativeHandle, useRef } from "react";
-import ActionSheet, { ActionSheetRef } from "react-native-actions-sheet";
+import { ActionSheetRef } from "react-native-actions-sheet";
+import { AppActionSheet } from "@softsurgery/mobile-components";
 import { View, TouchableOpacity, Image } from "react-native";
 import { router } from "expo-router";
 import * as Haptics from "expo-haptics";
@@ -16,7 +17,7 @@ import { Text } from "@softsurgery/mobile-ui";
 import { Icon } from "@softsurgery/mobile-ui";
 import { useCurrentUser } from "@/hooks/content/user/useCurrentUser";
 import { useServerImages } from "@/hooks/content/useServerImages";
-import { identifyUser, identifyUserAvatar } from "@softsurgery/lib";
+import { identifyUser, identifyUserAvatar } from "@softsurgery/um";
 import { useColorPalette } from "@softsurgery/mobile-hooks";
 import {
   Avatar,
@@ -91,7 +92,7 @@ export const ProfileQuickMenuActionSheet = forwardRef<
   ];
 
   return (
-    <ActionSheet
+    <AppActionSheet
       ref={sheetRef}
       gestureEnabled
       statusBarTranslucent
@@ -190,7 +191,7 @@ export const ProfileQuickMenuActionSheet = forwardRef<
           ))}
         </View>
       </View>
-    </ActionSheet>
+    </AppActionSheet>
   );
 });
 

@@ -10,7 +10,7 @@ import { JobStatistics } from "./JobStatistics";
 import { JobActions } from "./JobActions";
 import { JobLifecyclePortal } from "./JobLifecyclePortal";
 import { JobWorkPortal } from "./JobWorkPortal";
-import { hslToHex, useColorPalette } from "@softsurgery/mobile-hooks";
+import { hslToHex, useColorPalette, useScreenOrientation } from "@softsurgery/mobile-hooks";
 import { AppHeaderBack } from "@softsurgery/mobile-components";
 import { RequestsList } from "@/components/jobs/requests/RequestList";
 import { useTranslation } from "i18n";
@@ -27,6 +27,7 @@ export const JobManagementInstance = ({
   className,
 }: JobManagementInstanceProps) => {
   const { palette } = useColorPalette();
+  const { isLandscape } = useScreenOrientation();
   const { t } = useTranslation("jobs");
   const layout = useWindowDimensions();
   const [tabIndex, setTabIndex] = React.useState(0);
@@ -144,9 +145,13 @@ export const JobManagementInstance = ({
           initialLayout={{ width: layout.width }}
           renderTabBar={(props) => (
             <TabBar
+              key={isLandscape ? "landscape" : "portrait"}
               {...props}
               scrollEnabled={isOwner}
               options={tabOptions}
+              tabStyle={{
+                paddingVertical: isLandscape ? 4 : 8,
+              }}
               activeColor={hslToHex(palette.foreground)}
               inactiveColor={hslToHex(palette.mutedForeground)}
               indicatorStyle={{ backgroundColor: palette.primary }}

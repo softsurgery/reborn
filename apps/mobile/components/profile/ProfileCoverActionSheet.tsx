@@ -1,5 +1,6 @@
 import React from "react";
-import ActionSheet, { type ActionSheetRef } from "react-native-actions-sheet";
+import { type ActionSheetRef } from "react-native-actions-sheet";
+import { AppActionSheet } from "@softsurgery/mobile-components";
 import { THEME } from "@/lib/theme";
 import { useColorScheme } from "nativewind";
 import { Image, View } from "react-native";
@@ -39,7 +40,7 @@ export const ProfileCoverActionSheet = React.forwardRef<
     const isDarkColorScheme = colorScheme === "dark";
 
     return (
-      <ActionSheet
+      <AppActionSheet
         ref={ref}
         gestureEnabled
         statusBarTranslucent
@@ -103,7 +104,7 @@ export const ProfileCoverActionSheet = React.forwardRef<
             <Text>{t("menu.actions.cancel")}</Text>
           </Button>
         </View>
-      </ActionSheet>
+      </AppActionSheet>
     );
   },
 );

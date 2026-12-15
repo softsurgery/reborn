@@ -1,5 +1,6 @@
 import React from "react";
-import ActionSheet, { type ActionSheetRef } from "react-native-actions-sheet";
+import { type ActionSheetRef } from "react-native-actions-sheet";
+import { AppActionSheet } from "@softsurgery/mobile-components";
 import { View } from "react-native";
 import { Text } from "@softsurgery/mobile-ui";
 import { Button } from "@softsurgery/mobile-ui";
@@ -25,7 +26,7 @@ export const DeleteJobActionSheet = React.forwardRef<
   const { t } = useTranslation("jobs");
 
   return (
-    <ActionSheet
+    <AppActionSheet
       ref={ref}
       gestureEnabled
       statusBarTranslucent
@@ -93,7 +94,7 @@ export const DeleteJobActionSheet = React.forwardRef<
           </View>
         </View>
       </View>
-    </ActionSheet>
+    </AppActionSheet>
   );
 });
 

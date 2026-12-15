@@ -1,5 +1,6 @@
 import React from "react";
-import ActionSheet, { type ActionSheetRef } from "react-native-actions-sheet";
+import { type ActionSheetRef } from "react-native-actions-sheet";
+import { AppActionSheet } from "@softsurgery/mobile-components";
 import { ActivityIndicator, View } from "react-native";
 import { Text } from "@softsurgery/mobile-ui";
 import { Button } from "@softsurgery/mobile-ui";
@@ -22,7 +23,7 @@ export const WithdrawJobRequestActionSheet = React.forwardRef<
   const { palette } = useColorPalette();
 
   return (
-    <ActionSheet
+    <AppActionSheet
       ref={ref}
       gestureEnabled
       statusBarTranslucent
@@ -82,7 +83,7 @@ export const WithdrawJobRequestActionSheet = React.forwardRef<
           </Button>
         </View>
       </View>
-    </ActionSheet>
+    </AppActionSheet>
   );
 });
 

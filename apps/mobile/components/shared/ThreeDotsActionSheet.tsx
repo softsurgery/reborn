@@ -1,5 +1,6 @@
 import React, { forwardRef } from "react";
-import ActionSheet, { ActionSheetRef } from "react-native-actions-sheet";
+import { ActionSheetRef } from "react-native-actions-sheet";
+import { AppActionSheet } from "@softsurgery/mobile-components";
 import * as Haptics from "expo-haptics";
 import { Keyboard, Pressable, View } from "react-native";
 import { cn } from "@softsurgery/lib";
@@ -57,7 +58,7 @@ export const ThreeDotsActionSheet = forwardRef<
           <Icon as={icon || Ellipsis} size={size || 24} color={"gray"} />
         </Pressable>
       )}
-      <ActionSheet
+      <AppActionSheet
         ref={sheetRef}
         gestureEnabled
         statusBarTranslucent
@@ -125,7 +126,7 @@ export const ThreeDotsActionSheet = forwardRef<
             </Pressable>
           ))}
         </View>
-      </ActionSheet>
+      </AppActionSheet>
     </>
   );
 });
