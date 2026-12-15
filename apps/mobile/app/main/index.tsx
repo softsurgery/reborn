@@ -1,18 +1,21 @@
+import OnBoarding from "@/components/auth/OnBoarding";
+import { useAuthPersistStore } from "@softsurgery/hooks/stores";
 import { router } from "expo-router";
 import React from "react";
 import { ActivityIndicator, View } from "react-native";
-import OnBoarding from "@/components/auth/OnBoarding";
-import { useAuthPersistStore } from "@softsurgery/hooks/stores";
 
 export default function Screen() {
   const { isAuthenticated, isReady: isAuthPersistStoreReady } =
     useAuthPersistStore();
+  const hasRedirected = React.useRef(false);
 
   React.useEffect(() => {
-    if (isAuthenticated && isAuthPersistStoreReady) {
+    if (isAuthenticated && isAuthPersistStoreReady && !hasRedirected.current) {
+      hasRedirected.current = true;
+      if (router.canDismiss()) {
+        router.dismissAll?.();
+      }
       router.replace("/main/(tabs)");
-
-      if (router.canDismiss()) router.dismissAll?.();
     }
   }, [isAuthenticated, isAuthPersistStoreReady]);
 

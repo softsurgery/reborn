@@ -1,5 +1,15 @@
-import { Tabs } from "expo-router";
-import * as Haptics from "expo-haptics";
+import React from "react";
+import { useLayoutConfig } from "@softsurgery/contexts";
+import {
+  hslToHex,
+  useColorPalette,
+  useRTL,
+  useScreenOrientation,
+} from "@softsurgery/mobile-hooks";
+import { Tabs, useSegments } from "expo-router";
+import { ColorValue, GestureResponderEvent, Platform } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useTranslation } from "react-i18next";
 import {
   LayoutGrid,
   LucideIcon,
@@ -7,23 +17,79 @@ import {
   Telescope,
   Wallet,
 } from "lucide-react-native";
-import { useTranslation } from "i18n";
-import { useRTL } from "@softsurgery/mobile-hooks";
-import { ColorValue, GestureResponderEvent } from "react-native";
-import { useColorPalette } from "@softsurgery/mobile-hooks";
-import { Icon } from "@softsurgery/mobile-ui";
+import {
+  MenuTabAvatar,
+  VibratingTabButton,
+} from "@softsurgery/mobile-components";
 import { ActionSheetRef } from "react-native-actions-sheet";
+import { BottomTabBarButtonProps } from "expo-router/build/layouts/TabsClient.js";
+import * as Haptics from "expo-haptics";
 import { ProfileQuickMenuActionSheet } from "@/components/profile/ProfileQuickMenuActionSheet";
-import { MenuTabAvatar } from "@/components/shared/MenuTabAvatar";
-import React from "react";
-import TabButton, { TabButtonProps } from "@/components/shared/TabButton";
-import { BottomTabBarButtonProps } from "expo-router/build/react-navigation/bottom-tabs";
+import { Icon } from "@softsurgery/mobile-ui";
 
 export default function TabLayout() {
   const { palette } = useColorPalette();
+  const { hasBackground } = useLayoutConfig();
+  const segments = useSegments();
+
+  const { isLandscape } = useScreenOrientation();
+  const insets = useSafeAreaInsets();
+  const topPadding = Math.min(insets.bottom, isLandscape ? 10 : 16);
+  const bottomPadding =
+    Platform.OS === "android"
+      ? insets.bottom
+      : Math.min(insets.bottom, isLandscape ? 10 : 16);
+  const bottomHeightExtra =
+    Platform.OS === "android"
+      ? insets.bottom
+      : Math.min(insets.bottom, isLandscape ? 12 : 24);
 
   const isRTL = useRTL();
-  const { t } = useTranslation("common");
+  const { t } = useTranslation("screens");
+
+  const orderedTabs = React.useMemo(() => {
+    const tabs = [
+      {
+        name: "explore",
+        title: "explore",
+        label: t("screens.explore"),
+        icon: Telescope,
+      },
+      {
+        name: "chat",
+        title: "chat",
+        label: t("screens.chat"),
+        icon: MessageCircle,
+      },
+      {
+        name: "index",
+        title: "home",
+        label: t("screens.primary"),
+        icon: LayoutGrid,
+      },
+      {
+        name: "finance",
+        title: "finance",
+        label: t("screens.finance"),
+        icon: Wallet,
+      },
+      {
+        name: "menu",
+        title: t("screens.menu"),
+        customIcon: ({
+          color,
+          focused,
+          size,
+        }: {
+          color: ColorValue;
+          focused: boolean;
+          size: number;
+        }) => <MenuTabAvatar size={size} color={color} focused={focused} />,
+        onLongPress: () => actionSheetRef.current?.show(),
+      },
+    ];
+    return isRTL ? [...tabs].reverse() : tabs;
+  }, [t]);
 
   const actionSheetRef = React.useRef<ActionSheetRef>(null);
 
@@ -36,63 +102,6 @@ export default function TabLayout() {
     };
   };
 
-  const tabsConfig: TabButtonProps[] = [
-    {
-      name: "explore",
-      title: t("screens.explore"),
-      icon: Telescope,
-      iconSize: 28,
-    },
-    {
-      name: "chat",
-      title: t("screens.chat"),
-      icon: MessageCircle,
-      iconSize: 28,
-    },
-    // {
-    //   name: "index",
-    //   customButton: (props: BottomTabBarButtonProps) => {
-    //     const { onPress } = props;
-    //     return (
-    //       <Button
-    //         variant="default"
-    //         className="w-16 h-16 -top-4 rounded-full flex items-center justify-center shadow-lg mx-auto"
-    //         onPress={withHaptic(onPress)}
-    //       >
-    //         <Icon as={Home} size={32} color="white" />
-    //       </Button>
-    //     );
-    //   },
-    //   hideLabel: true,
-    // },
-    {
-      name: "index",
-      title: t("screens.primary"),
-      icon: LayoutGrid,
-      iconSize: 34,
-    },
-    {
-      name: "finance",
-      title: t("screens.finance"),
-      icon: Wallet,
-      iconSize: 28,
-    },
-    {
-      name: "menu",
-      title: t("screens.menu"),
-      customIcon: ({
-        color,
-        focused,
-      }: {
-        color: ColorValue;
-        focused: boolean;
-      }) => <MenuTabAvatar size={32} color={color} focused={focused} />,
-      onLongPress: () => actionSheetRef.current?.show(),
-    },
-  ];
-
-  const orderedTabs = isRTL ? [...tabsConfig].reverse() : tabsConfig;
-
   return (
     <>
       <Tabs
@@ -103,21 +112,28 @@ export default function TabLayout() {
             backgroundColor: "transparent",
           },
           tabBarShowLabel: true,
+          tabBarLabelPosition: isLandscape ? "beside-icon" : "below-icon",
           tabBarActiveTintColor: palette.primary,
           tabBarInactiveTintColor: palette.foreground,
           tabBarStyle: {
-            borderTopEndRadius: 28,
-            borderTopStartRadius: 28,
-            paddingTop: 10,
-            paddingInline: 10,
-            backgroundColor: palette.card,
+            borderTopEndRadius: isLandscape ? 16 : 28,
+            borderTopStartRadius: isLandscape ? 16 : 28,
+            paddingTop: topPadding,
+            paddingBottom: bottomPadding,
+            paddingLeft: Math.max(insets.left, 12),
+            paddingRight: Math.max(insets.right, 12),
+            backgroundColor: hasBackground
+              ? hslToHex(palette.card, 0.4)
+              : palette.card,
             borderColor: palette.border,
             borderTopWidth: 0,
-            height: "9%",
+            height: (isLandscape ? 44 : 66) + bottomHeightExtra,
           },
           tabBarLabelStyle: {
             fontSize: 11,
             fontWeight: "700",
+            marginLeft: isLandscape ? 6 : 0,
+            marginTop: 0,
           },
         }}
       >
@@ -127,32 +143,27 @@ export default function TabLayout() {
             name={tab.name}
             options={{
               title: tab.title,
-              tabBarButton: tab.customButton
-                ? tab.customButton
-                : (props) => (
-                    <TabButton
-                      {...props}
-                      name={tab.name}
-                      onLongPress={tab.onLongPress}
-                    />
-                  ),
+              tabBarButton: (props) => (
+                <VibratingTabButton {...props} isLandscape={isLandscape} />
+              ),
               tabBarIcon: tab.customIcon
                 ? ({ color, focused }) =>
                     tab.customIcon!({
                       color,
                       focused,
-                      size: tab.iconSize || 28,
+                      size: isLandscape ? 22 : 28,
                     })
                 : tab.icon
                   ? ({ color, focused }) => (
                       <Icon
                         as={tab.icon as LucideIcon}
-                        size={tab.iconSize || (focused ? 28 : 24)}
+                        size={
+                          isLandscape ? (focused ? 20 : 18) : focused ? 26 : 23
+                        }
                         color={color}
                       />
                     )
                   : undefined,
-              ...(tab.hideLabel ? { tabBarLabel: () => null } : {}),
             }}
           />
         ))}

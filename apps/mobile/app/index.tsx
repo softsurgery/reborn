@@ -3,18 +3,21 @@ import { router } from "expo-router";
 import { useColorScheme } from "nativewind";
 import * as Font from "expo-font";
 import { setAndroidNavigationBar } from "@softsurgery/mobile-components/lib/android-navigation-bar";
-import { ActivityIndicator, Appearance, Platform } from "react-native";
+import { Appearance, Platform, View } from "react-native";
 import * as SplashScreen from "expo-splash-screen";
 import { usePreferencePersistStore } from "@softsurgery/hooks/stores";
 import { useTranslation } from "i18n";
 import * as Localization from "expo-localization";
+import { useQueryParam } from "@softsurgery/mobile-hooks";
 
 SplashScreen.preventAutoHideAsync();
 
 export default function ScreenRedirect() {
   const { i18n } = useTranslation();
   const { setColorScheme } = useColorScheme();
-  const preferencePersistStore = usePreferencePersistStore();
+  const { isReady, theme, language } = usePreferencePersistStore();
+  const resolvedTheme = useQueryParam("theme", theme);
+  const resolvedLanguage = useQueryParam("lang", language);
 
   const [fontsLoaded] = Font.useFonts({
     "Poppins-Black": require("../assets/fonts/Poppins/Poppins-Black.ttf"),
@@ -40,29 +43,43 @@ export default function ScreenRedirect() {
   const hasBootstrapped = React.useRef(false);
 
   React.useEffect(() => {
-    if (!preferencePersistStore.isReady || hasBootstrapped.current) return;
+    if (!isReady || hasBootstrapped.current) return;
     hasBootstrapped.current = true;
 
-    setTimeout(() => {
-      setColorScheme(preferencePersistStore.theme);
-      if (Platform.OS === "android") {
-        const activeTheme =
-          preferencePersistStore.theme === "system"
-            ? (Appearance.getColorScheme() ?? "light")
-            : preferencePersistStore.theme;
-        setAndroidNavigationBar(activeTheme === "dark" ? "dark" : "light");
-      }
+    if (resolvedTheme !== theme) {
+      usePreferencePersistStore.getState().setTheme(resolvedTheme);
+    }
+    if (resolvedLanguage !== language) {
+      usePreferencePersistStore.getState().setLanguage(resolvedLanguage);
+    }
 
-      let lang = preferencePersistStore.language;
-      if (lang === "system") {
-        lang =
-          (Localization.getLocales()[0]?.languageCode as "en" | "fr" | "ar") ||
-          "en";
-      }
-      i18n.changeLanguage(lang);
-      router.replace("/main");
-    }, 100);
-  }, [preferencePersistStore.isReady, fontsLoaded]);
+    setColorScheme(resolvedTheme);
+    if (Platform.OS === "android") {
+      const activeTheme =
+        resolvedTheme === "system"
+          ? (Appearance.getColorScheme() ?? "light")
+          : resolvedTheme;
+      setAndroidNavigationBar(activeTheme === "dark" ? "dark" : "light");
+    }
 
-  return <ActivityIndicator className="flex-1" size="large" />;
+    let lang = resolvedLanguage;
+    if (lang === "system") {
+      lang =
+        (Localization.getLocales()[0]?.languageCode as "en" | "fr" | "ar") ||
+        "en";
+    }
+    void i18n.changeLanguage(lang);
+    router.replace("/main");
+  }, [
+    isReady,
+    theme,
+    resolvedTheme,
+    language,
+    resolvedLanguage,
+    setColorScheme,
+    i18n,
+    fontsLoaded,
+  ]);
+
+  return <View className="flex-1" />;
 }
