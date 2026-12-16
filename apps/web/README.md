@@ -12,7 +12,7 @@ cp apps/web/.env.example apps/web/.env
 pnpm dev:web
 ```
 
-`pnpm dev:web` starts Next on port **3000**. The dev origin configured in `next.config.ts` is `app-dev.reborngig.live.com`.
+`pnpm dev:web` starts Next on port **3000**. The dev origin configured in `next.config.ts` is `app-dev.reborngig.live`.
 
 | Variable                                                   | Role                                                             |
 | ---------------------------------------------------------- | ---------------------------------------------------------------- |
@@ -20,8 +20,6 @@ pnpm dev:web
 | `NEXT_PUBLIC_BASE_URL`                                     | API base used in the browser                                     |
 | `BASE_URL`                                                 | API base used on the server (NextAuth's `authorize`)             |
 | `NEXTAUTH_URL`, `NEXTAUTH_SECRET`, `NEXTAUTH_DEBUG`        | NextAuth session and debug logging                               |
-| `GITHUB_ID`, `GITHUB_SECRET`, `GITHUB_CALLBACK_URL`        | GitHub OAuth provider                                            |
-| `GOOGLE_ID`, `GOOGLE_SECRET`                               | Google OAuth provider                                            |
 | `GOOGLE_MAPS_API_KEY`, `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY`   | Google Maps integration                                          |
 
 ## Shell
@@ -42,7 +40,7 @@ SessionProvider
 
 `src/lib/api.ts` calls `createApiClient` from `api-client`. The browser uses `NEXT_PUBLIC_BASE_URL`; the server uses `BASE_URL`. `onUnauthorized` signs out through NextAuth and returns to `/auth`. Feature code imports `api` and calls a resource (`api.admin.*`, `api.auth`, `api.upload`, etc.).
 
-NextAuth lives at `pages/api/auth/[...nextauth].ts`. Credentials sign-in goes through the API, while GitHub and Google are configured as NextAuth OAuth providers.
+NextAuth lives at `pages/api/auth/[...nextauth].ts` using `CredentialsProvider` (credentials sign-in goes through the API; backoffice has no sign-up or OAuth SSO).
 
 ## Routes
 
