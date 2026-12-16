@@ -4,6 +4,7 @@ import {
   Field,
   FieldVariant,
   FormStructure,
+  PasswordFieldProps,
 } from "@softsurgery/mobile-form-builder";
 import type { AuthStore } from "api-client/hooks/auth";
 
@@ -40,7 +41,7 @@ export const useSignInFormStructure = ({
   };
 
   //password
-  const passwordField: Field = {
+  const passwordField: Field<PasswordFieldProps> = {
     id: "password",
     label: t("auth.signIn.labels.password"),
     description: t("auth.signIn.descriptions.password"),

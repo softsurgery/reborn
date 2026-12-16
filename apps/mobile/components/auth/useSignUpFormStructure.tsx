@@ -6,13 +6,22 @@ import {
   FieldVariant,
   FormStructure,
   PasswordFieldProps,
+  PictureFieldProps,
   TextFieldProps,
+  type UploadFileInput,
+  type UploadProgressCallback,
 } from "@softsurgery/mobile-form-builder";
-import { AuthStore } from "@/hooks/stores/useAuthStore";
+import { identifyUserAvatar } from "@softsurgery/um";
+import {
+  validateFirstName,
+  validateLastName,
+} from "api-client/hooks/auth/useAuthValidation";
+import type { AuthStore } from "api-client/hooks/auth";
 
 interface useSignUpFormStructureProps {
   store: AuthStore;
   isPending?: boolean;
+  includeCredentials?: boolean;
   usernameValidation: {
     usernameError: string | null;
     isUsernameTaken: boolean;
@@ -24,10 +33,12 @@ interface useSignUpFormStructureProps {
     isCheckingEmail: boolean;
   };
   uploadPicture: (options: {
-    files: File[];
+    files: UploadFileInput[];
     onProgress: (progress: number) => void;
   }) => void;
   isProfilePictureUploadPending: boolean;
+  onPickStart?: () => void;
+  onPickEnd?: () => void;
 }
 
 export const useSignUpFormStructure = ({
@@ -35,6 +46,11 @@ export const useSignUpFormStructure = ({
   usernameValidation: { usernameError, isUsernameTaken, isCheckingUsername },
   emailValidation: { emailError, isEmailTaken, isCheckingEmail },
   isPending,
+  includeCredentials = true,
+  uploadPicture,
+  isProfilePictureUploadPending,
+  onPickStart,
+  onPickEnd,
 }: useSignUpFormStructureProps) => {
   const { t } = useTranslation("auth");
 
@@ -45,10 +61,6 @@ export const useSignUpFormStructure = ({
     description: t("auth.signUp.descriptions.firstName"),
     placeholder: t("auth.signUp.placeholders.firstName"),
     variant: FieldVariant.TEXT,
-    className:
-      store.signUpRequest.firstName && !store.signUpRequestErrors.firstName?.[0]
-        ? "border border-green-500"
-        : "",
     error: store.signUpRequestErrors?.firstName?.[0]
       ? t(store.signUpRequestErrors.firstName[0])
       : undefined,
@@ -56,7 +68,10 @@ export const useSignUpFormStructure = ({
       value: store.signUpRequest.firstName,
       onChangeText: (text: string) => {
         store.setNested("signUpRequest.firstName", text);
-        store.setNested("signUpRequestErrors.firstName", []);
+        if (store.signUpRequestErrors?.firstName?.length) {
+          const err = validateFirstName(text);
+          store.setNested("signUpRequestErrors.firstName", err ? [err] : []);
+        }
       },
       editable: !isPending,
     },
@@ -69,10 +84,6 @@ export const useSignUpFormStructure = ({
     description: t("auth.signUp.descriptions.lastName"),
     placeholder: t("auth.signUp.placeholders.lastName"),
     variant: FieldVariant.TEXT,
-    className:
-      store.signUpRequest.lastName && !store.signUpRequestErrors.lastName?.[0]
-        ? "border border-green-500"
-        : "",
     error: store.signUpRequestErrors?.lastName?.[0]
       ? t(store.signUpRequestErrors.lastName[0])
       : undefined,
@@ -80,7 +91,10 @@ export const useSignUpFormStructure = ({
       value: store.signUpRequest.lastName,
       onChangeText: (text: string) => {
         store.setNested("signUpRequest.lastName", text);
-        store.setNested("signUpRequestErrors.lastName", []);
+        if (store.signUpRequestErrors?.lastName?.length) {
+          const err = validateLastName(text);
+          store.setNested("signUpRequestErrors.lastName", err ? [err] : []);
+        }
       },
       editable: !isPending,
     },
@@ -96,12 +110,6 @@ export const useSignUpFormStructure = ({
         : t("auth.signUp.descriptions.emailAvailable");
 
   const emailFieldClassName = cn(
-    !emailError &&
-      !isCheckingEmail &&
-      !isEmailTaken &&
-      store.signUpRequest.email
-      ? "border border-green-500"
-      : "",
     !isCheckingEmail && isEmailTaken ? "border border-red-500" : "",
   );
 
@@ -109,9 +117,11 @@ export const useSignUpFormStructure = ({
     store.signUpRequest.email.length > 0
       ? (emailError ? t(emailError) : "") ||
         (isEmailTaken ? t("auth.signUp.errors.emailTaken") : "")
-      : "";
+      : store.signUpRequestErrors?.email?.[0]
+        ? t(store.signUpRequestErrors.email[0])
+        : "";
 
-  const emailField: Field = {
+  const emailField: Field<EmailFieldProps> = {
     id: "email",
     label: t("auth.signUp.labels.email"),
     description: emailFieldDescription,
@@ -140,9 +150,6 @@ export const useSignUpFormStructure = ({
 
   const usernameFieldClassName = cn(
     "w-full",
-    !isCheckingUsername && !isUsernameTaken && store.signUpRequest.username
-      ? "border border-green-500"
-      : "",
     !isCheckingUsername && isUsernameTaken ? "border border-red-500" : "",
   );
 
@@ -150,7 +157,9 @@ export const useSignUpFormStructure = ({
     store.signUpRequest.username.length > 0
       ? (usernameError ? t(usernameError) : "") ||
         (isUsernameTaken ? t("auth.signUp.errors.usernameTaken") : "")
-      : "";
+      : store.signUpRequestErrors?.username?.[0]
+        ? t(store.signUpRequestErrors.username[0])
+        : "";
 
   const usernameField: Field<TextFieldProps> = {
     id: "username",
@@ -171,16 +180,12 @@ export const useSignUpFormStructure = ({
   };
 
   // password
-  const passwordField: Field = {
+  const passwordField: Field<PasswordFieldProps> = {
     id: "password",
     label: t("auth.signUp.labels.password"),
     description: t("auth.signUp.descriptions.password"),
     placeholder: t("auth.signUp.placeholders.password"),
     variant: FieldVariant.PASSWORD,
-    className:
-      store.signUpRequest.password && !store.signUpRequestErrors.password?.[0]
-        ? "border border-green-500"
-        : "",
     error: store.signUpRequestErrors?.password?.[0]
       ? t(store.signUpRequestErrors.password[0])
       : undefined,
@@ -195,17 +200,12 @@ export const useSignUpFormStructure = ({
   };
 
   // confirmPassword
-  const confirmPasswordField: Field = {
+  const confirmPasswordField: Field<PasswordFieldProps> = {
     id: "confirmPassword",
     label: t("auth.signUp.labels.confirmPassword"),
     description: t("auth.signUp.descriptions.confirmPassword"),
     placeholder: t("auth.signUp.placeholders.confirmPassword"),
     variant: FieldVariant.PASSWORD,
-    className:
-      store.utilities.confirmPassword &&
-      !store.signUpRequestErrors.confirmPassword?.[0]
-        ? "border border-green-500"
-        : "",
     error: store.signUpRequestErrors?.confirmPassword?.[0]
       ? t(store.signUpRequestErrors.confirmPassword[0])
       : undefined,
@@ -230,14 +230,70 @@ export const useSignUpFormStructure = ({
         rows: [
           {
             id: 1,
-            fields: [
-              firstnameField,
-              lastnameField,
-              emailField,
-              usernameField,
-              passwordField,
-              confirmPasswordField,
-            ],
+            fields: includeCredentials
+              ? [
+                  firstnameField,
+                  lastnameField,
+                  emailField,
+                  usernameField,
+                  passwordField,
+                  confirmPasswordField,
+                ]
+              : [firstnameField, lastnameField],
+          },
+        ],
+      },
+    ],
+  };
+
+  const pictureField: Field<PictureFieldProps> = {
+    id: "picture",
+    label: t("auth.signUp.labels.picture"),
+    variant: FieldVariant.PICTURE,
+    description: t("auth.signUp.descriptions.picture"),
+    className: "h-40 w-40 border border-border rounded-full my-2",
+    wrapperClassName: "flex flex-row items-center justify-center",
+    fieldClassName: "flex flex-col items-center justify-center",
+    props: {
+      image: store?.utilities.picture,
+      progress: store?.utilities.progress,
+      alt: identifyUserAvatar({
+        username: store.signUpRequest.username,
+        firstName: store.signUpRequest.firstName,
+        lastName: store.signUpRequest.lastName,
+      }),
+      editable: !isProfilePictureUploadPending && !isPending,
+      onPickStart,
+      onPickEnd,
+      onFileChange: (value: UploadFileInput) => {
+        store.setNested("utilities.picture", value);
+      },
+      onUpload: (
+        file: UploadFileInput,
+        onProgress?: UploadProgressCallback,
+      ) => {
+        store.setNested("utilities.progress", 0);
+        uploadPicture({
+          files: [file],
+          onProgress: (progress: number) => {
+            store.setNested("utilities.progress", progress);
+            onProgress?.(progress);
+          },
+        });
+      },
+    },
+  };
+
+  const profilePictureFieldset: FormStructure = {
+    title: t("auth.signUp.steps.picture.title"),
+    description: t("auth.signUp.descriptions.picture"),
+    fieldsets: [
+      {
+        title: "",
+        rows: [
+          {
+            id: 1,
+            fields: [pictureField],
           },
         ],
       },
@@ -246,5 +302,6 @@ export const useSignUpFormStructure = ({
 
   return {
     signUpFormStructure,
+    profilePictureFieldset,
   };
 };

@@ -34,6 +34,16 @@ export default function AuthLayout() {
         }}
       />
       <Stack.Screen
+        name="sso-complete"
+        options={{
+          title: "",
+          headerShown: false,
+          headerRight: () => <ThemeToggle />,
+          animation: "fade",
+          animationDuration: 200,
+        }}
+      />
+      <Stack.Screen
         name="legal"
         options={{
           title: "Legal",
