@@ -6,6 +6,7 @@ import { AuthModule } from '@softsurgery/nsa-auth/auth.module';
 import { AuthController } from '@softsurgery/nsa-auth/controllers/auth.controller';
 import { LoggerModule } from '@softsurgery/nsa-logger/logger.module';
 import { ClientAuthController } from '@softsurgery/nsa-auth/controllers/client-auth.controller';
+import { ClientCustomAuthController } from 'src/modules/users/controllers/custom-auth.controller';
 import { JobController } from 'src/modules/job-management/controllers/job.controller';
 import { JobManagementModule } from 'src/modules/job-management/job-management.module';
 import { JobRequestController } from 'src/modules/job-management/controllers/job-request.controller';
@@ -45,6 +46,7 @@ import { CurrentUserController } from 'src/modules/users/controllers/current-use
     //auth
     AuthController,
     ClientAuthController,
+    ClientCustomAuthController,
     CurrentUserController,
     ExperienceController,
     EducationController,

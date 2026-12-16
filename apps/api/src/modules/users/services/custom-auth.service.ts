@@ -1,6 +1,7 @@
 import { BadRequestException, Inject, Injectable } from '@nestjs/common';
 import { UserService } from './user.service';
 import { RequestClientSpecializedSignUpDto } from '../dtos/custom-auth/request-client-specialized-signup.dto';
+import { RequestSpecializedCompleteOAuthDto } from '../dtos/custom-auth/request-specialized-complete-oauth.dto';
 import { BasicRoles } from '@softsurgery/nsa-um/enums/basic-roles.enum';
 import { MailService } from '@softsurgery/nsa-mail/services/mail.service';
 import { ClientAuthService } from '@softsurgery/nsa-auth/services/client-auth.service';
@@ -16,17 +17,17 @@ import { UserEntity } from '../entities/user.entity';
 @Injectable()
 export class CustomAuthService extends ClientAuthService {
   constructor(
-    protected readonly userService: UserService,
-    protected readonly mailService: MailService,
     protected readonly userRepository: UserRepository,
+    protected readonly userService: UserService,
     protected readonly jwtService: JwtService,
     protected readonly configService: ConfigService,
-    protected readonly configurationNamespaceService: ConfigurationNamespaceService,
+    protected readonly mailService: MailService,
     protected readonly storageService: StorageService,
     @Inject(CONFIGURATION_NAMESPACES)
     configurationNamespaces: Record<string, string>,
     @Inject(STORAGE_SYSTEMATICS_TOKEN)
     storageSystematics: Record<string, string>,
+    protected readonly configurationNamespaceService: ConfigurationNamespaceService,
   ) {
     super(
       userRepository,
@@ -46,7 +47,7 @@ export class CustomAuthService extends ClientAuthService {
   ): Promise<UserEntity | null> {
     const { ...rest } = request;
     try {
-      const result = (await this.userService.save({
+      const result = (await this.userService.extendedSave({
         ...rest,
         roleId: BasicRoles.User,
         isActive: true,
@@ -56,5 +57,9 @@ export class CustomAuthService extends ClientAuthService {
     } catch (error) {
       throw new BadRequestException(`User registration failed: ${error}`);
     }
+  }
+
+  async extendedCompleteOAuth(request: RequestSpecializedCompleteOAuthDto) {
+    return super.completeOAuth(request);
   }
 }

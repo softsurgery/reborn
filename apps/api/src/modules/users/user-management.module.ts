@@ -1,4 +1,6 @@
 import { Global, Module, OnModuleInit } from '@nestjs/common';
+import { AuthModule } from '@softsurgery/nsa-auth/auth.module';
+import { MailModule } from '@softsurgery/nsa-mail/mail.module';
 import {
   USER_REPOSITORY,
   USER_SERVICE,
@@ -47,6 +49,7 @@ import { UserBlockService } from './services/user-block.service';
 import { UserBlockRepository } from './repositories/user-block.repository';
 import { UserBlockEntity } from './entities/user-block.entity';
 import { UserConfigurationService } from './services/user-configuration.service';
+import { CustomAuthService } from './services/custom-auth.service';
 
 @Global()
 @Module({
@@ -54,6 +57,7 @@ import { UserConfigurationService } from './services/user-configuration.service'
   providers: [
     //services
     UserService,
+    CustomAuthService,
     UserUploadService,
     UserStorageFolderService,
     UserBlockService,
@@ -91,6 +95,7 @@ import { UserConfigurationService } from './services/user-configuration.service'
     USER_ENTITY,
     //services
     UserService,
+    CustomAuthService,
     UserUploadService,
     UserStorageFolderService,
     UserBlockService,
@@ -130,10 +135,12 @@ import { UserConfigurationService } from './services/user-configuration.service'
       ExperienceEntity,
       EducationEntity,
     ]),
+    MailModule,
     StorageModule,
     ReferenceTypesModule,
     ConfigurationsModule,
     SessionModule,
+    AuthModule,
   ],
 })
 export class UserManagementModule implements OnModuleInit {
