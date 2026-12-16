@@ -2,8 +2,6 @@ import { cn } from "@softsurgery/lib";
 import { Button } from "@softsurgery/ui";
 import { Input } from "@softsurgery/ui";
 import { Label } from "@softsurgery/ui";
-import { GithubButton } from "./GithubButton";
-import { GoogleButton } from "./GoogleButton";
 import { signIn } from "next-auth/react";
 import React from "react";
 import { useRouter } from "next/router";
@@ -21,17 +19,14 @@ export function AuthenticationForm({ className }: AuthenticationFormProps) {
 
   const { mutate: signInMutator, isPending: isSignInPending } = useMutation({
     mutationFn: async (data: {
-      method: "credentials" | "github" | "google";
-      usernameOrEmail?: string;
-      password?: string;
+      usernameOrEmail: string;
+      password: string;
     }) => {
-      const result = await signIn(data.method, {
+      const result = await signIn("credentials", {
         redirect: false,
         callbackUrl: "/",
-        ...(data.method === "credentials" && {
-          usernameOrEmail: data.usernameOrEmail,
-          password: data.password,
-        }),
+        usernameOrEmail: data.usernameOrEmail,
+        password: data.password,
       });
       if (result?.error) {
         throw new Error(result.error);
@@ -58,7 +53,7 @@ export function AuthenticationForm({ className }: AuthenticationFormProps) {
   });
 
   const handleSignIn = () => {
-    signInMutator({ method: "credentials", usernameOrEmail, password });
+    signInMutator({ usernameOrEmail, password });
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -120,29 +115,7 @@ export function AuthenticationForm({ className }: AuthenticationFormProps) {
         <Button type="submit" className="w-full" disabled={isSignInPending}>
           Login
         </Button>
-
-        <div className="relative text-center text-sm after:absolute after:inset-0 after:top-1/2 after:z-0 after:flex after:items-center after:border-t after:border-border">
-          <span className="relative z-10 bg-background px-2 text-muted-foreground">
-            Or continue with
-          </span>
-        </div>
-
-        <GithubButton
-          onClick={() => signInMutator({ method: "github" })}
-          disabled={isSignInPending}
-        />
-        <GoogleButton
-          onClick={() => signInMutator({ method: "google" })}
-          disabled={isSignInPending}
-        />
       </form>
-
-      <div className="text-center text-sm">
-        Don&apos;t have an account?{" "}
-        <a href="#" className="underline underline-offset-4">
-          Sign up
-        </a>
-      </div>
     </div>
   );
 }

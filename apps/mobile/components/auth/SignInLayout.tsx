@@ -20,7 +20,7 @@ import { SSOButtons } from "./SSOButtons";
 import { toast } from "sonner-native";
 import { useTranslation } from "i18n";
 import { useLayoutConfig } from "@softsurgery/contexts";
-import { useAuthStore } from "api-client";
+import { useAuthStore } from "api-client/hooks/auth";
 import { useRTL } from "@softsurgery/mobile-hooks";
 
 interface SigninProps {

@@ -7,7 +7,7 @@ import { Button, Text } from "@softsurgery/mobile-ui";
 import { router } from "expo-router";
 import { useTranslation } from "i18n";
 import { AcceptTerms } from "./AcceptTerms";
-import { useSSO } from "api-client";
+import { useSSO } from "api-client/hooks/auth";
 import { useRTL } from "@softsurgery/mobile-hooks";
 
 export interface SSOButtonsProps {

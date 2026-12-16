@@ -6,7 +6,7 @@ import { useUserStore } from "../stores/useUserStore";
 import { useExploreFilterStore } from "../stores/userExploreFilterStore";
 import { useReportBugStore } from "../stores/useReportBugStore";
 import { useSendFeedbackStore } from "../stores/useFeedbackStore";
-import { useAuthStore } from "api-client";
+import { useAuthStore } from "api-client/hooks/auth";
 
 export const performLogout = () => {
   const queryClient = useQueryClient();

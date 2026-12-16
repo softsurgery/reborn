@@ -21,7 +21,7 @@ import {
   useIsPickingPicture,
   useScreenOrientation,
 } from "@softsurgery/mobile-hooks";
-import { useAuthStore, useAuthValidation } from "api-client";
+import { useAuthStore, useAuthValidation } from "api-client/hooks/auth";
 import {
   validateFirstName,
   validateLastName,
